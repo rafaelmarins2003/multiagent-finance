@@ -84,24 +84,65 @@ uv run python scripts/generate_workload.py --output data/workload.json
 
 ## Baselines experimentais
 
-Cinco baselines compartilham o mesmo schema de saída (`PortfolioDiagnosisOutput`):
+Seis baselines compartilham o mesmo schema de saída (`PortfolioDiagnosisOutput`).
+Topologia e rota são dimensões **independentes**, para que uma comparação entre
+dois braços varie uma coisa só:
 
-- **B1** — LLM única ingênua.
-- **B2** — LLM única com raciocínio estruturado + self-consistency (`n=5`).
-- **B3** — multiagente sequencial sem debate.
-- **B4-H** — multiagente com debate, modelo homogêneo (`B4H_LLM`).
-- **B4-R** — multiagente com debate, roteamento heterogêneo por papel.
+| Baseline | Topologia | Debate | Rota |
+|---|---|---|---|
+| B1 | LLM única, prompt direto | — | modelo único |
+| B2 | LLM única + self-consistency (`n=5`) | — | modelo único |
+| B3-H (`b3h`) | especialistas + moderador | não | homogênea (`B4H_LLM`) |
+| B3-R (`b3r`) | especialistas + moderador | não | heterogênea (`*_LLM` por papel) |
+| B4-H (`b4h`) | especialistas + debate + moderador | sim | homogênea |
+| B4-R (`b4r`) | especialistas + debate + moderador | sim | heterogênea |
 
-Executar sobre um snapshot ou workload:
+`b3` foi retirado: ele resolvia a rota a partir do ambiente e executou
+heterogêneo enquanto `b4h` executou homogêneo, de modo que a comparação
+publicada entre os dois variava debate **e** roteamento ao mesmo tempo.
+
+Pares de ablação limpos: `b3r` × `b4r` e `b3h` × `b4h` isolam o debate;
+`b4h` × `b4r` e `b3h` × `b3r` isolam o roteamento; `b1` × `b2` isola
+self-consistency.
 
 ```bash
 uv run python scripts/run_baselines.py --snapshot data/snapshots/snap.json
-uv run python scripts/run_baselines.py --workload data/workload.json --baselines b1 b2 b3 b4h b4r
+
+# imprime o mapa papel -> modelo de cada braço e aborta se o par declarado
+# como ablação diferir em mais de uma dimensão
+uv run python scripts/run_baselines.py \
+  --workload data/workload.json \
+  --baselines b1 b2 b3h b3r b4h b4r \
+  --check-ablation b3r b4r debate \
+  --check-ablation b4h b4r route \
+  --dry-run
 ```
 
 Resultados saem em `data/results/baselines_<timestamp>.json` e cada execução
 é registrada em `TRACE_DB_PATH` (prompt, resposta bruta, resposta parseada,
-latência, modelos, hash de input).
+latência, modelos, hash de input, rota resolvida por papel).
+
+## Reprodução das tabelas e figuras
+
+Um comando regenera todos os artefatos do artigo a partir dos traces
+versionados. Nenhum número do manuscrito é digitado à mão.
+
+```bash
+uv run python scripts/reproduce_paper.py \
+  --experiment config/experiments/legacy_enriched.toml \
+  --sensitivity
+```
+
+- `config/tariffs.toml` guarda as tarifas por token com fonte e data de acesso;
+  preço não pode ser embutido em código. Um modelo presente nos traces sem
+  tarifa declarada **aborta** o cálculo (saída 2) em vez de sumir da conta.
+- `config/experiments/*.toml` declara quais resultados e traces compõem cada
+  experimento, em vez de uma lista de globs dentro do script.
+- Falhas explícitas: caso ausente em um braço (3), execuções com envelopes
+  incompatíveis agregadas na mesma métrica (4), métrica não declarada (5),
+  chamada bem-sucedida sem contagem de tokens (6).
+- `--sensitivity` recomputa o custo em cada cenário de tarifa e informa se a
+  ordem entre os braços muda.
 
 ## Micro-benchmark de modelos
 
@@ -117,12 +158,15 @@ uv run python scripts/benchmark_models.py --route-preset b4r --output data/bench
 ```
 src/mafin/
   agents/        # Technical, Sentiment, Fundamental, Macro, Risk, Bull, Bear, Moderator
+  analysis/      # Tarifas, carga de experimentos, métricas e emissão de tabelas/figuras
   baselines/     # B1/B2 (LLM única) + runner unificado para B1–B4R
   data/          # Portfolio, snapshot, workload, providers (yfinance, BCB, Brave)
   debate/        # Convergência lexical e orquestração de rodadas
   graph/         # Build do LangGraph, GraphState, instrumentação de métricas
   llm/           # Wrapper ChatOllama (local ou Ollama Cloud)
   tracing/       # SQLiteTraceStore + TraceContext por execução
-scripts/         # smoke, generate_snapshot, generate_workload, run_baselines, benchmark_models
+config/          # tariffs.toml e definições de experimento (versionados)
+scripts/         # smoke, generate_snapshot, generate_workload, run_baselines,
+                 # benchmark_models, reproduce_paper
 tests/           # Suite unitária (pytest, offline)
 ```

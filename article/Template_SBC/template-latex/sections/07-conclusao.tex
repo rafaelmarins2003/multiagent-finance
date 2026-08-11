@@ -1,0 +1,33 @@
+\section{Conclusão}
+
+Apresentamos uma arquitetura multiagente baseada em LLMs para
+diagnóstico personalizado de carteiras financeiras. A proposta combina
+agentes especialistas, debate adversarial, moderação estruturada e
+roteamento heterogêneo de modelos, mantendo a saída restrita a
+diagnóstico (sem recomendação de compra ou venda).
+
+O ponto mais interessante do trabalho está, em nossa visão, na
+avaliação. O sistema é comparado contra baselines fortes, incluindo
+agente único com self-consistency e multiagente sem debate, o que
+permite separar ganhos reais de personalização e cobertura de risco
+de melhorias apenas textuais. A validação estrutural, sem dados
+externos, expôs com clareza como cada modo trata lacunas de evidência.
+A comparação principal, feita sobre 20 carteiras enriquecidas, trouxe
+diferenças mais informativas entre os modos: custo monetário, latência,
+conclusividade, detalhamento e concordância com consenso. Nesse cenário
+financeiro, B1 foi o mais barato (US\$\,0{,}0286 por caso), B2 o mais
+detalhista em número de fatores, B3 o melhor equilíbrio geral, e B4-R
+reduziu custo e latência em relação a B4-H.
+
+A conclusão honesta, portanto, não é a de que o debate adversarial já
+supere os baselines em precisão financeira. Na execução enriquecida,
+B3 ofereceu o melhor equilíbrio entre concordância com consenso,
+diagnósticos conclusivos e custo monetário. B4-R, por sua vez, reduziu
+custo e latência em relação a B4-H, mas não melhorou a proxy de
+acurácia. A conclusão mais defensável é outra: a arquitetura proposta
+permite avaliar a hipótese do debate de forma controlada, rastreável e
+comparável, e o benefício do debate ainda precisa ser demonstrado por
+métricas mais fortes do que as deste artigo. Ficam como próximos
+passos a avaliação contrafactual por perfil, a verificação factual
+automática, a calibração de LLM-as-judge com anotação humana e a
+comparação contra desempenho posterior das carteiras em mercado real.

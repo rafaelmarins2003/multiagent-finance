@@ -1,0 +1,129 @@
+\subsection{Workload}
+
+O workload reúne 43 carteiras de ações brasileiras coletadas de fontes
+públicas e organizadas em formato estruturado. Cada carteira traz pesos
+normalizados, setores e metadados de origem. No agregado, são 88 tickers
+únicos, distribuídos entre três perfis de investidor (conservador, moderado e
+agressivo), com mais carteiras moderadas do que conservadoras ou agressivas.
+As carteiras são consumidas pela arquitetura proposta e pelos baselines
+exatamente na mesma forma estruturada, sem ajuste específico por abordagem.
+
+O estudo usa duas execuções com objetivos distintos. A primeira é uma
+validação estrutural sobre as 43 carteiras, usando somente carteira e perfil.
+Ela serve para verificar se as variantes executam de forma comparável e para
+observar como cada uma trata lacunas de informação; não é, por si só,
+evidência de qualidade financeira. A segunda é a comparação principal entre
+técnicas. Nela, um subconjunto de 20 carteiras é enriquecido com preços via
+\texttt{yfinance}, notícias e sinais textuais via Brave Search API, e
+indicadores macroeconômicos obtidos de fontes públicas. É essa execução
+enriquecida que sustenta as conclusões sobre custo, detalhamento,
+conclusividade e proxy de acurácia entre B1, B2, B3, B4-H e B4-R.
+
+\subsection{Baselines}
+
+Cinco variantes entram na comparação:
+
+\begin{itemize}
+  \item \textbf{B1}: LLM única ingênua, com prompt direto.
+  \item \textbf{B2}: LLM única com raciocínio estruturado e
+  self-consistency, com número de amostras calibrado para se aproximar
+  do orçamento de chamadas dos baselines multiagente.
+  \item \textbf{B3}: sistema multiagente com especialistas e moderador,
+  sem debate adversarial.
+  \item \textbf{B4-H}: arquitetura proposta completa, com debate, usando
+  um modelo homogêneo em todos os papéis.
+  \item \textbf{B4-R}: arquitetura proposta completa, com debate e
+  roteamento heterogêneo de modelos por papel.
+\end{itemize}
+
+Todos os baselines recebem a mesma entrada congelada e produzem o mesmo
+formato de saída (classificação, justificativa, fatores positivos, fatores
+negativos, confiança e alinhamento ao perfil). Essa uniformidade é necessária
+para que as métricas sejam computadas exatamente da mesma forma em todos os
+casos. B1, B2 e B3 funcionam como pontos de referência de exigência crescente,
+de modo que B4-H e B4-R precisam superar não só o baseline ingênuo, mas também
+variantes propositadamente fortes de agente único e de multiagente sem debate.
+
+A inclusão de baselines propositadamente fortes responde diretamente à crítica
+de \citet{zhang2025stop}: sem um agente único submetido a orçamento de
+computação equivalente, ganhos atribuídos ao debate podem refletir apenas maior
+alocação de recursos. Por isso, o número de amostras de \textit{self-consistency}
+de B2 é calibrado para se aproximar do orçamento de chamadas das variantes
+multiagente, e B3 entra como ponto intermediário do desenho experimental, que
+separa o efeito do debate em si do efeito da mera decomposição em papéis.
+
+\subsection{Métricas}
+
+As métricas se organizam em três grupos. As operacionais cobrem taxa de
+sucesso final, latência fim a fim, número de chamadas LLM, tentativas com erro
+transitório ou de parsing, tokens consumidos por baseline e custo monetário
+por análise.
+
+Os experimentos foram executados via Ollama Cloud, cuja cobrança é baseada em
+utilização de infraestrutura e não em tarifa pública fixa por token. Reportar
+custo a partir dessa medida tornaria a comparação dependente de uma política
+específica de provedor e dificilmente replicável por outros grupos. Optamos,
+portanto, por reportar o custo como uma estimativa contrafactual em dólares,
+calculada a partir dos preços oficiais por token publicados pelos provedores
+originais dos três modelos avaliados. Os três têm tarifa pública disponível.
+Para \texttt{deepseek-v4-pro}, a tarifa oficial é US\$\,1{,}74 por milhão de
+tokens de entrada e US\$\,3{,}48 por milhão de tokens de saída
+\citep{deepseekpricing2026}. Para \texttt{minimax-m2.7}, a tarifa oficial é
+US\$\,0{,}299 e US\$\,1{,}20 por milhão de tokens de entrada e saída
+\citep{minimaxpricing2026}. Para \texttt{nemotron-3-super-120b-a12b}, adotamos
+como referência a tarifa pública listada pela NVIDIA por meio de seu parceiro
+DeepInfra: US\$\,0{,}10 e US\$\,0{,}50 por milhão de tokens de entrada e saída
+\citep{nvidiapricing2026}. A estimativa em dólares é computada agente a agente,
+com base na proporção real de tokens de entrada e saída registrados por
+execução. O número reportado não corresponde, portanto, ao valor pago a Ollama
+Cloud no experimento real; é uma estimativa contrafactual do custo de executar
+os mesmos prompts diretamente nas APIs oficiais dos provedores. Essa escolha
+torna a métrica replicável por qualquer leitor com acesso às tarifas públicas,
+e independente do modelo de cobrança do provedor de execução usado neste
+estudo.
+
+As métricas estruturadas incluem a distribuição de classificações produzida
+por cada baseline, a taxa de diagnósticos conclusivos e uma medida de
+concordância com consenso. Essa concordância é usada como proxy de acurácia.
+Para cada carteira, computamos a classe majoritária entre os cinco baselines e
+medimos se cada baseline concordou com essa maioria; casos empatados saem do
+denominador. A métrica é deliberadamente limitada: ela não mede acerto
+financeiro real, e sim consistência relativa entre modos de execução sob a
+mesma entrada. As métricas textuais incluem quantidade média de fatores
+positivos e negativos por diagnóstico e tamanho médio da justificativa.
+
+Nesta etapa do estudo não há ground truth humano nem comparação contra retorno
+futuro das carteiras. Por isso, a sensibilidade contrafactual à personalização,
+a consistência entre execuções e a avaliação textual com anotação humana ficam
+listadas, de modo explícito, como próximos passos experimentais. Em particular,
+a personalização será avaliada por casos contrafactuais: a mesma carteira
+diagnosticada sob perfis conservador, moderado e agressivo, com todas as demais
+entradas constantes. A expectativa é que classificação e justificativa se
+desloquem na direção compatível com cada perfil --- uma carteira de alta
+volatilidade deve aparecer mais frequentemente como \textit{atenção} ou
+\textit{risco elevado} sob perfil conservador do que sob perfil agressivo ---,
+e a frequência com que esse deslocamento se realiza funcionaria como medida
+direta de sensibilidade à personalização, separando comportamento personalizado
+de mera variação textual entre execuções. Essa separação evita tratar fluidez
+textual ou assertividade aparente como prova de superioridade financeira.
+
+\subsection{Implementação e rastreabilidade}
+
+A arquitetura é implementada em Python. Usamos LangGraph para orquestrar o
+estado compartilhado entre agentes, e Pydantic para os schemas de entrada e
+saída. As chamadas aos modelos passam por uma camada de abstração que permite
+trocar provedores sem alterar a lógica dos agentes. Cada chamada LLM é
+encapsulada por um envelope que registra o agente de origem, o baseline em
+execução, o caso analisado, o modelo utilizado e o tempo de resposta.
+
+A execução completa grava em SQLite, por caso e por baseline, informações
+detalhadas de cada chamada LLM: agente, modelo, prompt enviado, resposta bruta,
+resposta parseada, status, latência, tokens de entrada e de saída
+separadamente, e erro quando aplicável. Os registros servem a dois propósitos.
+O primeiro é a auditoria posterior, com consolidação quantitativa dos
+resultados, e inclui a recomputação do custo em dólares quando os preços
+oficiais mudam, sem necessidade de novas chamadas LLM. O segundo é distinguir
+comportamento do sistema de comportamento do provedor. Quando um baseline
+apresenta variação anômala entre execuções, podemos inspecionar diretamente os
+registros das chamadas e identificar se a variação decorre de erros de parsing,
+respostas atípicas do modelo ou mudanças sistemáticas na arquitetura.

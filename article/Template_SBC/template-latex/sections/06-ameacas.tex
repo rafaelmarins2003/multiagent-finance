@@ -1,0 +1,33 @@
+\section{Ameaças à Validade}
+\label{sec:ameacas}
+
+Várias ameaças à validade merecem registro explícito. As carteiras vêm
+de fontes públicas e talvez não representem bem a distribuição real de
+carteiras de investidores. Os perfis no workload, além disso, não estão
+balanceados (há mais carteiras moderadas do que conservadoras ou
+agressivas). A validação estrutural, sem dados externos, naturalmente
+favorece diagnósticos inconclusivos nos sistemas que tratam ausência de
+evidência com mais rigor; ela deve ser lida como avaliação estrutural,
+e não como comparação principal de qualidade financeira.
+
+A comparação enriquecida cobriu 20 carteiras. É a base da comparação
+entre técnicas, mas ainda é uma amostra pequena para sustentar
+afirmação de superioridade estatística de uma arquitetura sobre outra.
+Soma-se a isso o fato de que parte da execução enriquecida precisou
+ser feita com concorrência reduzida por instabilidade temporária do
+provedor, o que afeta diretamente as métricas de latência. Modelos
+acessados via provedor externo também podem mudar de comportamento ao
+longo do tempo, mesmo com entradas e prompts congelados; é uma das
+razões pelas quais o pipeline guarda os traces completos. A acurácia
+proxy por consenso, por sua vez, pode favorecer abordagens que se
+comportam de modo semelhante à maioria, sem garantir que a maioria
+esteja correta financeiramente. E ainda não há, nesta versão,
+avaliação humana, LLM-as-judge calibrado, verificação detalhada de
+erro factual nem comparação contra retorno futuro das carteiras.
+
+Para mitigar parte desses riscos, o pipeline registra todas as chamadas
+e respostas em SQLite, congela as entradas, compara múltiplos baselines,
+reporta erros de parsing e separa métricas operacionais de métricas de
+qualidade. As conclusões deste artigo precisam, ainda assim, ser lidas
+como evidência inicial sobre o comportamento da arquitetura, e não como
+validação definitiva de desempenho financeiro.

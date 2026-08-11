@@ -72,5 +72,6 @@ article/**/*.pdf
 article/**/*.toc
 !article/my_template/figures/
 !article/my_template/figures/*.pdf
+!article/my_template/figures/**/*.pdf
 article/my_template/README.md
 article/my_template/PROJECT_REVIEW.md

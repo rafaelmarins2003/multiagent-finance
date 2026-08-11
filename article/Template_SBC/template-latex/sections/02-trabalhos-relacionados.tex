@@ -1,0 +1,52 @@
+\section{Trabalhos Relacionados}
+\label{sec:trabalhos-relacionados}
+
+\subsection{Sistemas multiagente com LLMs em finanças}
+
+A última safra de trabalhos sobre agentes baseados em LLMs em finanças cobre
+uma faixa relativamente estreita do problema. TradingAgents
+\citep{tradingagents2024} organiza analistas de notícias, técnicos, gerentes
+de risco e traders em fluxos que convergem para decisões operacionais de
+mercado. FinCon \citep{fincon2024} introduz reforço verbal conceitual como
+mecanismo de revisão das próprias conclusões dos agentes a partir de sinais
+contextuais. AlphaAgents \citep{alphaagents2025} foca em construção de
+carteiras de ações via cooperação entre múltiplos agentes baseados em LLMs.
+HedgeAgents \citep{hedgeagents2025} discute uma abordagem multiagente voltada
+ao apoio à decisão em fundos. Apesar das diferenças de fluxo e de domínio, o
+padrão recorrente é o mesmo: decompor a tarefa em papéis especializados e
+combinar as saídas em uma decisão final de execução.
+
+Nosso recorte difere desse padrão. Em vez de seleção de ativos ou decisão de
+compra e venda, tratamos o problema como diagnóstico personalizado de uma
+carteira já existente, condicionado ao perfil declarado pelo usuário. Esse
+deslocamento muda a unidade de avaliação e as métricas relevantes. A
+Seção~\ref{sec:resultados} retoma essa comparação de forma sistemática
+(Tabela~\ref{tab:relacionados}), contrastando tarefa, técnica e foco de
+avaliação de cada trabalho com os deste artigo.
+
+\subsection{Debate multiagente e avaliação}
+
+O debate entre múltiplos agentes baseados em LLMs tem sido proposto como
+caminho para melhorar raciocínio, robustez e verificação cruzada de respostas.
+Evidências recentes, porém, vêm pondo parte desses ganhos em xeque.
+\citet{zhang2025stop} mostram que, quando o baseline de agente único recebe
+orçamento computacional equivalente, com prompts melhores e
+\textit{self-consistency}, boa parte da vantagem atribuída ao debate
+desaparece. O ponto é especialmente relevante em domínios caros como o
+financeiro, onde cada chamada adicional a uma LLM se traduz em mais latência e
+mais custo por análise. Essa lição orienta diretamente o desenho experimental
+adotado neste trabalho, detalhado na Seção~\ref{sec:metodologia}, que compara
+a arquitetura proposta contra baselines fortes de agente único e de
+multiagente sem debate.
+
+\subsection{Personalização em diagnóstico financeiro}
+
+A personalização aparece com frequência como característica desejável em
+sistemas financeiros baseados em LLMs, mas raramente como dimensão de
+avaliação em si. O padrão usual é passar o perfil do usuário como mais um campo
+da entrada e seguir adiante, sem verificar se a saída de fato muda quando o
+perfil muda. O risco é claro: quando o sistema produz diagnósticos genéricos
+sobre a carteira, indiferentes ao perfil declarado, a personalização vira
+ornamento. Tratar a sensibilidade ao perfil como objeto explícito de avaliação
+é, portanto, uma lacuna que este trabalho procura endereçar; a
+Seção~\ref{sec:metodologia} descreve como essa dimensão é avaliada.

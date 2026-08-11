@@ -1,0 +1,52 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+% Cole aqui pacotes adicionais que vocês usavam no outro projeto (ex: tabularray, xcolor)
+\usepackage{tabularray}
+\usepackage{xcolor}
+\definecolor{meuverde}{HTML}{6ECF42}
+\usepackage{natbib}
+
+
+\sloppy
+
+\title{Diagnóstico Personalizado de Carteiras Financeiras com Sistemas Multiagente baseados em LLMs}
+
+\author{Rafael Marins Florenzano\inst{1}, Rian Maia de Freitas\inst{1}, Caio Marques Silva\inst{2}}
+
+\address{Universidade de Fortaleza (UNIFOR)\\
+  Av. Washington Soares, 1321, Edson Queiroz -- Fortaleza -- CE -- Brasil
+  \email{\{rafaelmarins2003@edu.unifor.br, riann19@edu.unifor.br, caiomarques@unifor.br}\}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Although LLM-based multi-agent systems have been proposed for financial analysis, their actual performance gains over strong single-agent baselines remain uncertain. This paper proposes an architecture for personalized portfolio diagnosis that integrates expert agents, moderated adversarial Bull/Bear debate, heterogeneous model routing, and structured outputs. We evaluate the solution against four baselines using Brazilian portfolios. In the scenario with enriched market data, the multi-agent baseline without debate presented the best balance between consensus agreement, conclusive diagnoses, and proxy cost. Furthermore, heterogeneous routing reduced cost and latency compared to homogeneous debate, although there were still no clear gains in proxy accuracy.
+
+\end{abstract}
+
+\begin{resumo} 
+Embora sistemas multiagente baseados em LLMs sejam propostos para análise financeira, seus ganhos reais sobre baselines fortes de agente único permanecem incertos. Este artigo propõe uma arquitetura para diagnóstico personalizado de carteiras que integra agentes especialistas, debate adversarial Bull/Bear com moderação, roteamento heterogêneo de modelos e saídas estruturadas. Avaliamos a solução contra quatro baselines utilizando carteiras brasileiras. No cenário com dados de mercado enriquecidos, o baseline multiagente sem debate apresentou o melhor equilíbrio entre concordância de consenso, diagnósticos conclusivos e custo proxy. Além disso, o roteamento heterogêneo reduziu custo e latência frente ao debate homogêneo, embora ainda sem ganhos claros em acurácia proxy.
+  % Cole aqui o restante do seu Resumo em português do arquivo antigo
+\end{resumo}
+
+% === AQUI COMEÇA A PUXAR O SEU TEXTO ===
+\input{sections/01-introducao.tex}
+\input{sections/02-trabalhos-relacionados.tex}
+\input{sections/03-arquitetura.tex}
+\input{sections/04-metodologia.tex}
+\input{sections/05-resultados.tex}
+\input{sections/06-ameacas.tex}
+\input{sections/07-conclusao.tex}
+% ======================================
+
+\bibliographystyle{plainnat}
+\bibliography{refs} % Isso garante que ele leia o seu arquivo refs.bib
+
+\end{document}

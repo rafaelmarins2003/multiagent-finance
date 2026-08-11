@@ -1,0 +1,21 @@
+% gerado por scripts/reproduce_paper.py em 2026-08-11T23:00:38.386911+00:00
+% experimento: legacy_enriched (20 casos, braços: b1, b2, b3, b4h, b4r)
+% commit: b08af16c9f59c74ee897f659313296d1a405c737 (working tree sujo)
+% tarifas: config/tariffs.toml v2026-08-11 cenário default
+% ATENÇÃO envelope heterogêneo em llm_max_concurrency: Onze casos rodaram com LLM_MAX_CONCURRENCY=3 e dez com 1, por sobrecarga do provedor durante a execução. A concorrência muda se as amostras de self-consistency e os especialistas do grafo executam em paralelo, então as latências destes dois grupos não são comparáveis entre si. Registrado como defeito D13; experimentos novos devem rodar sob envelope único.
+\begin{table*}[!t]
+\centering
+\caption{Métricas operacionais por modo de execução.}
+\label{tab:operacional}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\hline
+Modo & Casos (n) & Chamadas (n) & Tentativas com erro (n) & Latência média (s) & Latência P50 (s) & Latência P95 (s) & Tokens por caso (tokens) \\
+\hline
+B1 & 20 & 27 & 7 & 43.4 & 23.1 & 125.1 & 15850 \\
+B2 & 20 & 133 & 33 & 191.9 & 137.4 & 563.0 & 79427 \\
+B3 (rota heterogênea) & 20 & 142 & 22 & 263.4 & 246.1 & 369.6 & 31512 \\
+B4-H & 20 & 199 & 39 & 439.3 & 341.0 & 814.3 & 49160 \\
+B4-R & 20 & 178 & 18 & 342.5 & 311.2 & 578.1 & 49360 \\
+\hline
+\end{tabular}
+\end{table*}

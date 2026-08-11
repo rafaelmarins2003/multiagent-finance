@@ -1,0 +1,57 @@
+# Tarifas públicas por token, versionadas (RAF-20 / defeitos D3 e D4).
+#
+# O custo reportado é uma estimativa contrafactual: quanto custaria executar os
+# mesmos prompts nas APIs oficiais dos provedores. O Ollama Cloud, usado na
+# execução, cobra por utilização de infraestrutura e não por token.
+#
+# Toda vez que um preço mudar, edite este arquivo, incremente `version` e
+# recompute com `scripts/reproduce_paper.py`. Nenhuma tarifa pode ser embutida
+# em código Python.
+
+version = "2026-08-11"
+description = "Tarifas oficiais por milhão de tokens vigentes na redação do artigo."
+
+[[models]]
+model = "deepseek-v4-pro"
+input_usd_per_mtok = 1.74
+output_usd_per_mtok = 3.48
+source_url = "https://api-docs.deepseek.com/quick_start/pricing"
+source_kind = "model_owner"
+accessed = "2026-05-12"
+note = "Preço de tabela. Ver cenário `deepseek_discount` para a tarifa promocional."
+
+[[models]]
+model = "minimax-m2.7"
+input_usd_per_mtok = 0.299
+output_usd_per_mtok = 1.20
+source_url = "https://platform.minimax.io/docs/guides/pricing-paygo"
+source_kind = "model_owner"
+accessed = "2026-05-12"
+
+[[models]]
+model = "nemotron-3-super"
+input_usd_per_mtok = 0.10
+output_usd_per_mtok = 0.50
+source_url = "https://deepinfra.com/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B"
+source_kind = "reseller"
+accessed = "2026-05-12"
+note = "A NVIDIA não publica tarifa direta; este é um listing de terceiro e precisa ser identificado como tal na legenda."
+
+# Cenários de sensibilidade. Cada um sobrescreve preços do conjunto base.
+# Uma conclusão de custo que muda de ordem entre cenários é dependente de tarifa
+# e precisa ser reportada como tal.
+
+[scenarios.deepseek_discount]
+description = "Tarifa promocional da DeepSeek usada pelo script de análise original."
+[scenarios.deepseek_discount.overrides.deepseek-v4-pro]
+input_usd_per_mtok = 0.435
+output_usd_per_mtok = 0.87
+
+[scenarios.uniform_cheap]
+description = "Todos os papéis num modelo barato: isola quanto do custo vem da escolha de modelo."
+[scenarios.uniform_cheap.overrides.deepseek-v4-pro]
+input_usd_per_mtok = 0.10
+output_usd_per_mtok = 0.50
+[scenarios.uniform_cheap.overrides."minimax-m2.7"]
+input_usd_per_mtok = 0.10
+output_usd_per_mtok = 0.50

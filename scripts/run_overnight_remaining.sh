@@ -24,7 +24,9 @@ run_batch() {
     DEBATE_MIN_ROUNDS="${DEBATE_MIN_ROUNDS:-1}" \
     python scripts/run_baselines.py \
       --workload examples/portfolios/portfolios.json \
-      --baselines b1 b2 b3 b4h b4r \
+      --baselines b1 b2 b3h b3r b4h b4r \
+      --check-ablation b3r b4r debate \
+      --check-ablation b4h b4r route \
       --offset-cases "${offset}" \
       --limit-cases "${limit}" \
       --self-consistency-samples 5 \

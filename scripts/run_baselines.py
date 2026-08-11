@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
@@ -11,8 +12,17 @@ from typing import Any, cast
 
 from mafin.baselines import BASELINE_NAMES, run_baseline
 from mafin.baselines.runner import BaselineName
-from mafin.config import DEFAULT_LLM, LLM_MAX_CONCURRENCY, TRACE_DB_PATH
+from mafin.config import (
+    DEFAULT_LLM,
+    LLM_MAX_CONCURRENCY,
+    TRACE_DB_PATH,
+    check_ablation_pair,
+    get_baseline_spec,
+    resolve_baseline_route,
+)
 from mafin.data.snapshot import PortfolioDataSnapshot
+
+ABLATION_FACTORS = ("debate", "route", "self_consistency")
 
 
 def parse_args() -> argparse.Namespace:
@@ -32,10 +42,15 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--single-model", default=DEFAULT_LLM)
     parser.add_argument("--self-consistency-samples", type=int, default=5)
     parser.add_argument(
-        "--b3-route-preset",
-        choices=["env", "local", "b4h", "b4r"],
-        default="b4r",
-        help="Model route used by B3, which has specialists but no debate.",
+        "--check-ablation",
+        nargs=3,
+        action="append",
+        metavar=("FIRST", "SECOND", "FACTOR"),
+        default=[],
+        help=(
+            "Verify that two baselines differ only in FACTOR "
+            f"({'|'.join(ABLATION_FACTORS)}) before running. Aborts if they do not."
+        ),
     )
     parser.add_argument("--trace-db", type=Path, default=Path(TRACE_DB_PATH))
     parser.add_argument("--no-trace", action="store_true")
@@ -136,6 +151,51 @@ def load_cases(args: argparse.Namespace) -> list[dict[str, Any]]:
     return cases
 
 
+def resolved_routes(
+    baselines: list[BaselineName],
+    *,
+    single_model: str,
+) -> dict[str, dict[str, Any]]:
+    return {
+        baseline: resolve_baseline_route(baseline, single_model=single_model)
+        for baseline in baselines
+    }
+
+
+def format_routes(routes: dict[str, dict[str, Any]]) -> str:
+    lines = []
+    for baseline, route in routes.items():
+        spec = get_baseline_spec(baseline)
+        lines.append(
+            f"{baseline}: topology={route['topology']} debate={route['debate']} "
+            f"self_consistency={route['self_consistency']} route={route['route_kind']} "
+            f"-- {spec.description}"
+        )
+        lines.extend(f"    {role:<12} {model}" for role, model in route["roles"].items())
+    return "\n".join(lines)
+
+
+def verify_ablation_pairs(
+    pairs: list[list[str]],
+    *,
+    single_model: str,
+) -> list[str]:
+    """Return one message per violated pair; empty means every pair is clean."""
+    failures = []
+    for first, second, factor in pairs:
+        if factor not in ABLATION_FACTORS:
+            failures.append(
+                f"{first} vs {second}: unknown ablation factor {factor!r} "
+                f"(expected one of {', '.join(ABLATION_FACTORS)})"
+            )
+            continue
+        violations = check_ablation_pair(first, second, factor, single_model=single_model)  # type: ignore[arg-type]
+        if violations:
+            joined = "; ".join(violations)
+            failures.append(f"{first} vs {second} is not a clean {factor} ablation: {joined}")
+    return failures
+
+
 def summarize_results(results: list[dict[str, Any]]) -> dict[str, Any]:
     status_by_baseline: dict[str, Counter] = defaultdict(Counter)
     classification_by_baseline: dict[str, Counter] = defaultdict(Counter)
@@ -171,6 +231,7 @@ def main() -> None:
     output_path = args.output or default_output_path()
     cases = load_cases(args)
     trace_db_path = None if args.no_trace else str(args.trace_db)
+    routes = resolved_routes(baselines, single_model=args.single_model)
 
     plan = {
         "input": str(args.snapshot or args.workload),
@@ -182,11 +243,22 @@ def main() -> None:
         "baselines": baselines,
         "single_model": args.single_model,
         "self_consistency_samples": args.self_consistency_samples,
-        "b3_route_preset": args.b3_route_preset,
+        "model_routes": routes,
+        "checked_ablations": args.check_ablation,
         "llm_max_concurrency": LLM_MAX_CONCURRENCY,
         "trace_db": trace_db_path,
         "output": str(output_path),
     }
+
+    print("Resolved model routes:")
+    print(format_routes(routes))
+
+    failures = verify_ablation_pairs(args.check_ablation, single_model=args.single_model)
+    if failures:
+        for failure in failures:
+            print(f"ABLATION CHECK FAILED: {failure}", file=sys.stderr)
+        raise SystemExit(2)
+
     if args.dry_run:
         print(json.dumps({"dry_run": True, "plan": plan}, ensure_ascii=False, indent=2))
         return
@@ -202,7 +274,6 @@ def main() -> None:
                 trace_db_path=trace_db_path,
                 single_model=args.single_model,
                 self_consistency_samples=args.self_consistency_samples,
-                b3_route_preset=args.b3_route_preset,
             )
             result["input_kind"] = case["input_kind"]
             result["source"] = case["source"]
