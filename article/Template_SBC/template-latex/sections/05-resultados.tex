@@ -1,0 +1,316 @@
+\section{Resultados}
+\label{sec:resultados}
+
+Os resultados vêm de duas execuções com papéis distintos. A primeira é
+uma validação estrutural sobre as 43 carteiras do workload, sem dados
+externos: apenas carteira e perfil. Ela serve para confirmar
+reprodutibilidade, observar o tratamento de lacunas e medir o custo
+operacional das variantes. A segunda é a comparação principal entre
+técnicas no escopo financeiro, e usa 20 carteiras enriquecidas com
+preços, fundamentos, notícias e indicadores macroeconômicos quando
+disponíveis. As conclusões sobre qual modo teve melhor desempenho, qual
+foi mais detalhado e qual foi mais barato saem dessa execução
+enriquecida, sempre com a mesma entrada para todos os baselines.
+
+\subsection{Validação estrutural sem enriquecimento externo}
+
+A validação processou 43 carteiras em cinco baselines, totalizando 215
+diagnósticos. Todos os baselines terminaram com status \texttt{ok},
+sem falha final de execução. A Tabela~\ref{tab:classificacoes-estrutural}
+mostra a distribuição de classificações produzidas por cada abordagem.
+
+\begin{table*}[!t]
+\centering
+\caption{Métricas operacionais na validação estrutural com 43 carteiras. P50 e P95 são percentis de latência fim a fim.}
+\label{tab:operacional-estrutural}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\hline
+Baseline & OK & Chamadas & Erros & Média (s) & P50 (s) & P95 (s) & Tokens/caso \\
+\hline
+
+B1   & 43 & {\textcolor{meuverde}{43}} & {\textcolor{meuverde}{0}} & {\textcolor{meuverde}{16.6}} & {\textcolor{meuverde}{7.1}} & {\textcolor{meuverde}{68.6}} & {\textcolor{meuverde}{1\,162}} \\
+B2   & 43 & 215 & {\textcolor{meuverde}{0}} & 31.5 & 16.0 & 106.2 & 6\,147 \\
+B3   & 43 & 217 & 2 & 43.1 & 34.4 & 108.2 & 9\,525 \\
+B4-H & 43 & 303 & 2 & 96.3 & 68.2 & 287.6 & 21\,879 \\
+B4-R & 43 & 302 & 1 & 129.7 & 113.2 & 252.6 & 21\,467 \\
+
+\hline
+\end{tabular}
+\end{table*}
+
+A leitura imediata é direta. Os baselines multiagente foram bem mais
+conservadores em ausência de dados externos. B3, B4-H e B4-R
+classificaram a esmagadora maioria dos casos como \textit{inconclusiva},
+enquanto B1 e B2 produziram mais classificações afirmativas. Essa
+assimetria não deve ser lida como vantagem automática de B1 ou B2. Os
+prompts proíbem inventar dados ausentes, e \textit{inconclusiva} é, em
+muitos casos, a resposta correta quando a entrada contém apenas
+tickers, pesos, setores e perfil do usuário.
+
+O achado importa para o objetivo do trabalho. O sistema proposto não
+foi desenhado para sempre emitir opinião forte; foi desenhado para
+separar diagnóstico suportado por evidência de incerteza informacional.
+A alta taxa de inconclusivos nos modos multiagente indica que a
+decomposição em papéis e a moderação final expõem mais as lacunas de
+dados do que os baselines de agente único.
+
+\begin{table*}[!t]
+\centering
+\caption{Métricas operacionais na validação estrutural com 43 carteiras. P50 e P95 são percentis de latência fim a fim.}
+\label{tab:operacional-estrutural}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\hline
+Baseline & OK & Chamadas & Erros & Média (s) & P50 (s) & P95 (s) & Tokens/caso \\
+\hline
+
+B1 &
+\textcolor{meuverde}{43} &
+\textcolor{meuverde}{43} &
+\textcolor{meuverde}{0} &
+\textcolor{meuverde}{16.6} &
+\textcolor{meuverde}{7.1} &
+\textcolor{meuverde}{68.6} &
+\textcolor{meuverde}{1\,162} \\
+
+B2 & 43 & 215 & 0 & 31.5 & 16.0 & 106.2 & 6\,147 \\
+B3 & 43 & 217 & 2 & 43.1 & 34.4 & 108.2 & 9\,525 \\
+B4-H & 43 & 303 & 2 & 96.3 & 68.2 & 287.6 & 21\,879 \\
+B4-R & 43 & 302 & 1 & 129.7 & 113.2 & 252.6 & 21\,467 \\
+
+\hline
+\end{tabular}
+\end{table*}
+
+A Tabela~\ref{tab:operacional-estrutural} mostra o custo operacional
+de cada variante. B1 é o mais barato, como esperado: faz uma única
+chamada por caso. B2 sobe o custo ao usar cinco amostras de
+self-consistency. B3 tem custo próximo ao de B2 em número de chamadas,
+mas distribui o trabalho entre agentes especializados. B4-H e B4-R são
+as variantes mais caras, naturalmente, porque envolvem especialistas,
+debate Bull/Bear e moderação final. Esse acréscimo de custo é uma
+limitação prática da proposta e precisa, em qualquer cenário de
+adoção, ser compensado por ganhos em qualidade estruturada,
+auditabilidade ou controle de incerteza.
+
+\subsection{Comparação principal com dados externos}
+
+Para comparar os modos em um cenário financeiro mais realista, um
+subconjunto de 20 carteiras foi executado com dados coletados
+automaticamente: preços e fundamentos via \texttt{yfinance}, notícias
+via Brave Search API e indicadores macroeconômicos de fontes públicas
+quando disponíveis. Houve uma falha pontual de B4-H em um caso da
+primeira rodada enriquecida, especificamente na carteira
+\texttt{xp-top-acoes-2025-11}; ela foi reexecutada com sucesso e
+substituída por um resultado válido. A análise abaixo trabalha com os
+100 resultados finais válidos, mantendo a entrada idêntica entre todos
+os baselines.
+
+\begin{table*}[!t]
+\centering
+\caption{Distribuição de classificações no subconjunto enriquecido com 20 carteiras.}
+\label{tab:classificacao-enriquecido}
+\begin{tabular}{@{}lrrrrr@{}}
+\hline
+Baseline & Estável & Atenção & Risco elevado & Desalinhada & Inconclusiva \\
+\hline
+B1   & 3 & 17 & 0 & 0 & 0 \\
+B2   & 1 & 18 & 1 & 0 & 0 \\
+B3   & 0 & 14 & {\textcolor{meuverde}{6}} & 0 & 0 \\
+B4-H & 0 & 9  & 5 & 1 & 5 \\
+B4-R & 0 & 6  & {\textcolor{meuverde}{6}} & 0 & 8 \\
+\hline
+\end{tabular}
+\end{table*}
+
+Nesse cenário, B1, B2 e B3 produzem diagnósticos conclusivos em todos
+os casos. B3, B4-H e B4-R, por sua vez, emitem mais classificações de
+\textit{risco elevado}, o que é relevante para o escopo financeiro:
+indica maior sensibilidade a fatores negativos da carteira. B4-H e
+B4-R seguem mais cautelosos que os baselines de agente único e
+preservam uma fração de diagnósticos inconclusivos mesmo após o
+enriquecimento. A comparação central passa, então, a se concentrar nos
+trade-offs entre técnicas: custo, conclusividade, detalhamento e
+concordância com consenso, todos sob a mesma entrada enriquecida.
+
+\begin{table*}[!t]
+\centering
+\caption{Métricas operacionais no subconjunto enriquecido com 20 carteiras. P50 e P95 são percentis de latência fim a fim.}
+\label{tab:operacional-enriquecido}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\hline
+Baseline & OK & Chamadas & Erros & Média (s) & P50 (s) & P95 (s) & Tokens/caso \\
+\hline
+B1 &
+20 &
+\textcolor{meuverde}{27} &
+\textcolor{meuverde}{7} &
+\textcolor{meuverde}{43.4} &
+\textcolor{meuverde}{23.1} &
+\textcolor{meuverde}{125.1} &
+\textcolor{meuverde}{15\,850} \\
+
+B2 & 20 & 133 & 33 & 191.9 & 137.4 & 563.0 & 79\,427 \\
+B3 & 20 & 142 & 22 & 212.7 & 209.0 & 367.2 & 31\,748 \\
+B4-H & 20 & 199 & 39 & 354.0 & 288.9 & 753.4 & 49\,160 \\
+B4-R & 20 & 178 & 18 & 297.9 & 292.2 & 443.9 & 49\,360 \\
+\hline
+\end{tabular}
+\end{table*}
+
+O custo em tokens cresce bastante no subconjunto enriquecido, porque os
+prompts passam a incluir dados de mercado, fundamentos, notícias e
+macroeconomia. B2 fica especialmente caro: replica a entrada enriquecida
+em cinco amostras. B4-H e B4-R também têm custo elevado, mas distribuem
+a entrada entre papéis especializados e mantêm registro detalhado por
+agente. A coluna de erros representa tentativas com falha transitória
+ou de parsing antes da resposta final válida; nenhum dos 100 diagnósticos
+do subconjunto enriquecido terminou em falha final.
+
+\subsection{Comparação direta entre modos de execução}
+
+A Tabela~\ref{tab:comparacao-modos} compara os modos em termos de custo,
+detalhamento e proxy de acurácia. O custo é a estimativa contrafactual
+em dólares por caso, calculada com base nas tarifas oficiais por token
+de DeepSeek, MiniMax e NVIDIA descritas na Seção~\ref{sec:metodologia}. A
+acurácia proxy é a concordância com a classificação majoritária entre
+os cinco baselines no mesmo caso, com dois casos empatados excluídos
+da métrica (resta um denominador de 18). Essa coluna não deve ser
+lida como acerto financeiro real, e sim como medida de consistência
+relativa entre abordagens que receberam a mesma entrada.
+
+\begin{table*}[!t]
+\centering
+\caption{Comparação dos modos no subconjunto enriquecido. O custo é a estimativa contratual em dólares por caso, computada a partir das tarifas oficiais por token dos provedores originais dos modelos (DeepSeek, MiniMax e NVIDIA).}
+\label{tab:comparacao-modos}
+\begin{tabular}{@{}lrrrrr@{}}
+\hline
+Baseline & Concl. (\%) & Acur. proxy (\%) & Fatores & Palavras & USD/caso \\
+\hline
+B1 &
+\textcolor{meuverde}{100.0} &
+61.1 &
+9.9 &
+68.1 &
+\textcolor{meuverde}{0.0286} \\
+
+B2 &
+\textcolor{meuverde}{100.0} &
+77.8 &
+\textcolor{meuverde}{20.0} &
+87.1 &
+0.1434 \\
+
+B3 &
+\textcolor{meuverde}{100.0} &
+\textcolor{meuverde}{100.0} &
+9.8 &
+\textcolor{meuverde}{102.1} &
+0.0530 \\
+
+B4-H & 75.0 & 77.8 & 8.4 & 99.0 & 0.0998 \\
+B4-R & 60.0 & 61.1 & 8.8 & 93.5 & 0.0715 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.49\textwidth]{figures/cost_proxy.pdf}
+\includegraphics[width=.49\textwidth]{figures/accuracy_proxy.pdf}
+\caption{Custo monetário por caso (USD, contrafactual via tarifas oficiais dos provedores) e acurácia proxy no subconjunto enriquecido. A acurácia proxy mede concordância com o consenso dos cinco baselines, e não acerto financeiro real.}
+\label{fig:custo-acuracia}
+\end{figure*}
+
+O quadro que emerge é mais informativo do que o sugerido apenas pela
+distribuição de classificações. B1 é o modo mais barato e rápido
+(US\$\,0{,}0286 por caso), mas sua concordância com o consenso é baixa.
+B2 melhora a concordância e tem a maior quantidade média de fatores,
+ao custo de US\$\,0{,}1434 por caso, o mais alto entre os cinco modos
+(cinco amostras sobre uma entrada enriquecida e longa). B3 aparece como
+o melhor ponto de equilíbrio nesta rodada: chega a 100\% de
+concordância com o consenso, mantém todos os diagnósticos conclusivos
+e custa US\$\,0{,}0530 por caso, mais barato que B2, B4-H e B4-R.
+
+O contraste entre B4-H e B4-R é especialmente importante para a
+proposta. B4-R custa US\$\,0{,}0715 por caso contra US\$\,0{,}0998 de
+B4-H, uma redução de cerca de 28\%, e também reduz latência P95 e
+tentativas com erro. O roteamento heterogêneo se mostra, portanto,
+útil como mecanismo de controle de custo monetário, sustentado pelas
+tarifas oficiais por token dos três modelos. Em paralelo, contudo,
+B4-R apresentou taxa de diagnósticos conclusivos menor e concordância
+com o consenso também menor. Nesta rodada, a heterogeneidade entregou
+eficiência, mas não entregou acurácia proxy adicional.
+
+\subsection{Comparação com trabalhos relacionados}
+\label{subsec:relacionados}
+
+A Tabela~\ref{tab:relacionados} posiciona a proposta frente aos trabalhos
+multiagente em finanças discutidos na Seção~\ref{sec:trabalhos-relacionados}.
+A comparação direta de números absolutos não é possível, porque esses
+trabalhos atacam tarefas distintas e adotam protocolos de avaliação próprios:
+TradingAgents, FinCon, AlphaAgents e HedgeAgents avaliam desempenho de
+negociação ou de construção de carteira, tipicamente por indicadores de
+retorno e risco de mercado, ao passo que nosso objeto é a adequação de uma
+carteira existente ao perfil declarado. A diferença mais relevante, contudo, é
+metodológica: nenhum desses trabalhos compara o sistema multiagente contra um
+baseline de agente único submetido ao mesmo orçamento de computação, lacuna
+apontada por \citet{zhang2025stop}.
+
+\begin{table*}[!t]
+\centering
+\small
+\caption{Posicionamento da proposta frente a trabalhos multiagente em finanças. O foco de avaliação resume o tipo de métrica reportado por cada trabalho; a última coluna indica se há comparação contra baseline forte de agente único sob orçamento de computação equivalente.}
+\label{tab:relacionados}
+\begin{tabular}{@{}p{2.3cm}p{2.2cm}p{3.3cm}p{3.6cm}p{1.7cm}@{}}
+\hline
+Trabalho & Tarefa & Técnica principal & Foco de avaliação & Baseline forte de agente único \\
+\hline
+TradingAgents \citep{tradingagents2024} & Decisão de trading & Agentes de notícias, técnico, risco e trader em fluxo & Retorno e indicadores de negociação & Não \\
+\hline
+FinCon \citep{fincon2024} & Decisão financeira & Multiagente com reforço verbal conceitual & Desempenho de decisão de investimento & Não \\
+\hline
+AlphaAgents \citep{alphaagents2025} & Construção de carteira & Cooperação entre agentes LLM & Desempenho da carteira de ações & Não \\
+\hline
+HedgeAgents \citep{hedgeagents2025} & Trading com hedge & Multiagente com balanceamento de exposição & Desempenho de negociação & Não \\
+\hline
+Proposta (este artigo) & Diagnóstico personalizado de carteira & Especialistas, debate Bull/Bear e roteamento heterogêneo & Concordância de consenso, conclusividade, custo (USD/caso) e latência & Sim (B1, B2, B3) \\
+\hline
+\end{tabular}
+\end{table*}
+
+Nossa avaliação é construída em torno desse controle. Sob entrada idêntica e
+baselines fortes, o multiagente sem debate (B3) ofereceu o melhor equilíbrio
+entre concordância de consenso (100\%), conclusividade (100\%) e custo
+(US\$\,0{,}0530 por caso), enquanto o debate não trouxe ganho claro de acurácia
+proxy: B4-H e B4-R ficaram em 77,8\% e 61,1\% de concordância,
+respectivamente, a custo mais alto. O aporte da proposta está, portanto, menos
+em superar os trabalhos anteriores em desempenho de mercado --- métrica que
+sequer compartilhamos --- e mais em oferecer uma avaliação controlada,
+rastreável e honesta do ganho real do debate, em uma tarefa de diagnóstico
+personalizado ainda pouco explorada na literatura.
+
+\subsection{Discussão dos resultados}
+
+A leitura conjunta desses números sustenta algumas afirmações. A
+arquitetura é operacionalmente viável: todos os baselines executam
+sobre o mesmo formato de entrada, produzem a mesma estrutura de saída
+e registram rastros auditáveis. A comparação financeira deve ser feita
+no cenário enriquecido, porque só nele todos os baselines recebem
+evidência de preço, fundamentos, notícias e macroeconomia em pé de
+igualdade. Nesse cenário, o debate adversarial não mostrou ganho claro
+de acurácia proxy sobre os baselines fortes: B3 superou B4-H e B4-R no
+trade-off entre consenso, conclusividade e custo. E o roteamento
+heterogêneo de B4-R ofereceu, sim, ganho de custo monetário em relação
+a B4-H, mas acompanhado de mais cautela e menor concordância com o
+consenso.
+
+A leitura honesta desses resultados é o que importa para a narrativa
+do trabalho. Não dá para afirmar, a partir desta evidência, que o
+debate multiagente é automaticamente melhor. O que está sustentado é
+que a decomposição em agentes ajuda a estruturar e auditar o
+diagnóstico financeiro, que B3 foi o melhor modo de execução nesta
+rodada enriquecida, e que o roteamento por papel pode reduzir custo
+monetário frente a uma versão homogênea. A validação de qualidade
+econômica propriamente dita, de erro factual detalhado e de
+sensibilidade contrafactual por perfil permanece como trabalho a fazer
+antes de qualquer afirmação de superioridade financeira de B4.

@@ -1,0 +1,21 @@
+% gerado por scripts/reproduce_paper.py em 2026-08-11T23:00:38.386911+00:00
+% experimento: legacy_enriched (20 casos, braços: b1, b2, b3, b4h, b4r)
+% commit: b08af16c9f59c74ee897f659313296d1a405c737 (working tree sujo)
+% tarifas: config/tariffs.toml v2026-08-11 cenário default
+% ATENÇÃO envelope heterogêneo em llm_max_concurrency: Onze casos rodaram com LLM_MAX_CONCURRENCY=3 e dez com 1, por sobrecarga do provedor durante a execução. A concorrência muda se as amostras de self-consistency e os especialistas do grafo executam em paralelo, então as latências destes dois grupos não são comparáveis entre si. Registrado como defeito D13; experimentos novos devem rodar sob envelope único.
+\begin{table*}[!t]
+\centering
+\caption{Conclusividade, detalhamento e custo por modo de execução. Estimativa contrafactual a partir das tarifas públicas por token (tabela 2026-08-11, cenário default). Para nemotron-3-super, a tarifa vem de listing de revendedor, não do provedor do modelo. Conclusividade: Não é qualidade: um inconclusivo por ausência de evidência é a resposta correta. Reportar sempre com a distribuição de causas. Fatores por diagnóstico: Limitada a 20 pela agregação de self-consistency; um braço no teto está saturado, não mais detalhado.}
+\label{tab:comparacao}
+\begin{tabular}{@{}lrrrrr@{}}
+\hline
+Modo & Conclusividade (\%) & Fatores por diagnóstico (n) & Diagnósticos no teto de fatores (\%) & Palavras na justificativa (palavras) & Custo por caso (USD) \\
+\hline
+B1 & 100.0 & 9.9 & 0.0 & 68.0 & 0.0287 \\
+B2 & 100.0 & 20.0 & 100.0 & 87.1 & 0.1435 \\
+B3 (rota heterogênea) & 100.0 & 9.8 & 0.0 & 102.1 & 0.0533 \\
+B4-H & 75.0 & 8.4 & 0.0 & 99.0 & 0.0998 \\
+B4-R & 60.0 & 8.8 & 0.0 & 93.5 & 0.0649 \\
+\hline
+\end{tabular}
+\end{table*}

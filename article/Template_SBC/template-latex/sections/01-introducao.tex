@@ -1,0 +1,43 @@
+\section{Introdução}
+\label{sec:intro}
+
+Grandes Modelos de Linguagem (do inglês, \textit{Large Language Models} --
+LLMs) têm assumido papel crescente em aplicações financeiras, da leitura de
+notícias e da interpretação de indicadores à construção de teses de
+investimento. Mais recentemente, esses modelos passaram a ser organizados em
+sistemas multiagente, nos quais papéis especializados cooperam e, por vezes,
+debatem entre si antes de produzir uma decisão. Propostas como TradingAgents
+\citep{tradingagents2024}, FinCon \citep{fincon2024}, AlphaAgents
+\citep{alphaagents2025} e HedgeAgents \citep{hedgeagents2025}, todas
+publicadas nos últimos dois anos, ilustram o ritmo acelerado dessa agenda de
+pesquisa.
+
+O rigor experimental, contudo, nem sempre acompanhou esse crescimento. É comum
+atribuir ganhos à presença de múltiplos agentes ou à introdução de debate sem
+comparar o sistema a um baseline de agente único submetido ao mesmo orçamento
+de computação. \citet{zhang2025stop} mostram que, quando esse cuidado é
+tomado --- com prompts melhores e \textit{self-consistency} no agente único
+---, boa parte da vantagem atribuída ao debate desaparece. Sem essa
+comparação, torna-se difícil distinguir se o ganho veio da arquitetura
+multiagente ou apenas de uma LLM mais capaz acompanhada de prompts mais bem
+elaborados.
+
+O ponto é particularmente sensível em finanças, domínio em que decisões mal
+embasadas têm custo elevado e cada chamada adicional a uma LLM se traduz em
+mais latência e mais despesa por análise \citep{zhang2025stop,
+hedgeagents2025}. Uma resposta fluente e bem articulada pode esconder erros
+factuais sobre os ativos, diagnósticos descolados do perfil do investidor ou
+cobertura insuficiente dos fatores de risco que realmente importam. Soma-se a
+isso o fato de a literatura priorizar a recomendação de ativos e a decisão de
+compra e venda \citep{tradingagents2024, alphaagents2025, hedgeagents2025},
+deixando em segundo plano uma pergunta corriqueira para quem investe: dada uma
+carteira já existente, ela está alinhada ao perfil declarado pelo investidor?
+
+Neste artigo, abordamos justamente esse recorte. Propomos uma arquitetura
+multiagente baseada em LLMs para diagnóstico personalizado de carteiras, que
+classifica a situação da carteira em relação ao perfil do usuário e a
+acompanha de uma justificativa textual, sem emitir recomendação de compra,
+venda ou rebalanceamento. Para que afirmações sobre o efeito da arquitetura
+tenham peso, ela é avaliada contra baselines fortes --- de agente único com
+raciocínio estruturado e \textit{self-consistency} e de multiagente sem debate
+---, todos submetidos exatamente à mesma entrada e ao mesmo formato de saída.

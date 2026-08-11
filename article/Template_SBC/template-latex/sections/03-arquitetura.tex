@@ -1,0 +1,142 @@
+\section{Metodologia}
+\label{sec:metodologia}
+
+Esta seção apresenta a arquitetura multiagente proposta e o desenho
+experimental usado para avaliá-la. A arquitetura é organizada em torno de uma
+ideia simples: o diagnóstico personalizado de carteira deve ser tratado como
+uma tarefa de classificação justificada, e não como uma decisão de execução em
+mercado. O sistema recebe entrada estruturada, ativa agentes especialistas com
+papéis financeiros distintos, promove um debate adversarial entre leituras
+contrastantes e produz uma saída padronizada que classifica a situação da
+carteira em relação ao perfil do usuário. Compra, venda e rebalanceamento
+ficam explicitamente fora do escopo. Esse recorte é proposital e tem três
+efeitos práticos: permite que o sistema sinalize incerteza de forma explícita,
+separa risco observado de lacuna de dados, e torna possível avaliar a proposta
+com métricas que não dependem de execução em mercado real. A
+Figura~\ref{fig:metodologia} resume o fluxo geral.
+
+\begin{figure*}[!t]
+    \centering
+    % Lembre-se de colocar a extensão correta do arquivo (.pdf ou .png)
+    \includegraphics[width=0.95\textwidth]{Template_SBC/template-latex/sections/Metodologia.pdf}
+    \caption{Visão geral da arquitetura multiagente para diagnóstico personalizado de carteiras, detalhando as fases de entrada, orquestração, análise especializada, debate adversarial e síntese final.}
+    \label{fig:metodologia}
+\end{figure*}
+
+\subsection{Entrada, estado compartilhado e saída}
+
+A entrada do sistema combina três blocos de informação. O primeiro descreve a
+carteira, com tickers, pesos normalizados e setores. O segundo descreve o
+perfil do usuário: tolerância a risco, horizonte e objetivo declarado. O
+terceiro reúne dados financeiros externos quando disponíveis (preços,
+fundamentos, notícias e indicadores macroeconômicos). A separação não é
+acidental. A arquitetura precisa seguir operacional mesmo sob ausência parcial
+de dados externos, registrando as lacunas no log em vez de inferir o que não
+foi observado.
+
+Internamente, a execução é orquestrada por um estado compartilhado. Esse
+estado armazena a entrada original, as análises produzidas por cada
+especialista, as rodadas de debate, o diagnóstico final e os metadados de
+execução. Cada agente lê o estado e devolve apenas uma atualização parcial,
+nunca sobrescrevendo resultado de outro papel. Essa decisão também facilita a
+comparação contra os baselines: o mesmo estado inicial pode ser consumido por
+uma LLM única, por um conjunto de especialistas sem debate ou pela arquitetura
+completa, sem variação de entrada entre as variantes.
+
+A saída final é um objeto estruturado com cinco campos: classificação discreta,
+justificativa textual, fatores positivos, fatores negativos e confiança. As
+classes possíveis são \textit{estável}, \textit{atenção}, \textit{risco
+elevado}, \textit{desalinhada} e \textit{inconclusiva}. A classe
+\textit{inconclusiva} merece destaque. Ela existe justamente para oferecer ao
+sistema uma saída legítima quando a evidência disponível não sustenta nenhuma
+das outras quatro classes, em lugar de forçar um diagnóstico que pareça seguro
+sem base informacional. Nas métricas, as respostas inconclusivas devidamente
+justificadas por ausência de dados recebem tratamento distinto das
+classificações afirmativas, sob pena de penalizar o sistema justamente por
+reconhecer seus próprios limites.
+
+\subsection{Agentes especialistas}
+
+O diagnóstico é decomposto em cinco perspectivas financeiras complementares. O
+agente técnico resume sinais de preço, médias móveis, volatilidade e
+tendência, quando esses dados estão disponíveis. O agente de sentimento
+interpreta notícias, eventos e evidências textuais que são explicitamente
+fornecidas no contexto. O agente fundamentalista olha valuation, dividendos,
+margens, lucro e dívida. O agente macroeconômico cobre fatores agregados
+relevantes para a carteira, como ciclo de juros e condições setoriais amplas.
+Por fim, o agente de risco avalia concentração, exposição setorial e
+alinhamento da carteira ao perfil informado.
+
+Uma regra central dos prompts merece atenção explícita. A decomposição não
+pressupõe que cada especialista terá evidência suficiente para concluir.
+Ausência de fundamentos, por exemplo, não pode ser tratada como fundamento
+ruim. Lacuna de dados é coisa diferente de risco observado, e os prompts dos
+especialistas explicitam essa distinção. Sem ela, agentes individuais tendem a
+preencher o vazio com inferências assertivas, escondendo a fragilidade do
+diagnóstico em texto bem formulado. O comportamento mais conservador da
+arquitetura sob ausência de dados externos, que aparece com clareza na
+validação estrutural reportada adiante, é consequência direta dessa regra.
+
+Todos os agentes devolvem saídas estruturadas via schemas Pydantic. O schema
+esperado é enviado no prompt e a resposta é validada localmente. Respostas que
+não obedecem ao schema são registradas como erro de parsing e não compõem o
+diagnóstico final, evitando que saídas malformadas contaminem as métricas. A
+taxa de sucesso de parsing é reportada como métrica operacional explícita para
+todos os baselines, como indicador da confiabilidade do sistema em uso
+contínuo.
+
+\subsection{Debate adversarial}
+
+O debate é composto por dois agentes contrastantes. O agente Bull constrói a
+leitura favorável mais forte compatível com os dados observados; o agente
+Bear, a leitura crítica mais forte. Ambos recebem instruções explícitas para
+não recomendar compra, venda ou rebalanceamento, e para não converter lacunas
+informacionais em perdas financeiras inventadas. O moderador recebe as duas
+leituras junto com as análises dos especialistas e produz a síntese final,
+atribuindo à classificação um nível de confiança coerente com o grau de
+convergência entre as fontes.
+
+A intenção do debate não é decidir por votação. É explicitar incertezas e
+fatores contrastantes. Cabe ao Bull organizar evidências favoráveis e
+mitigadores; cabe ao Bear tornar visíveis riscos, fragilidades e pressupostos
+pouco sustentados. No fundo, o debate funciona como um mecanismo de auditoria
+interna. Quando Bull e Bear convergem, a confiança do diagnóstico aumenta.
+Quando divergem fortemente, há razão técnica para uma classificação
+intermediária (\textit{atenção}) ou para uma \textit{inconclusiva}.
+
+O debate é limitado por um número máximo de rodadas e por uma medida
+determinística de convergência lexical entre rodadas, calculada sobre a
+interseção dos fatores citados por Bull e Bear. A configuração avaliada neste
+artigo usa uma rodada por caso. Essa escolha é prática: mantém o custo
+adicional do debate diretamente visível no número de chamadas, em tokens e em
+latência, todos registrados por execução, em vez de inflar a comparação com
+mais rodadas que tornariam a leitura do trade-off menos limpa.
+
+\subsection{Roteamento de modelos}
+\label{subsec:roteamento}
+
+Avaliamos duas variantes da arquitetura com debate. A variante B4-H emprega o
+mesmo modelo em todos os papéis, isolando o efeito da arquitetura em relação ao
+modelo subjacente. A variante B4-R utiliza roteamento heterogêneo, combinando
+modelos distintos para especialistas, debate e moderação. O limite de
+concorrência é configurável e foi ajustado conforme a estabilidade do
+provedor. Na validação estrutural, usamos até três chamadas simultâneas; parte
+da rodada enriquecida foi reduzida para uma chamada por vez depois de respostas
+temporárias de sobrecarga do serviço. Essa diferença é registrada nos logs e
+entra nas métricas operacionais de latência e chamadas, sem alterar a entrada
+compartilhada entre baselines.
+
+Na configuração avaliada, B4-H utiliza \texttt{deepseek-v4-pro} em todos os
+papéis. Em B4-R, os agentes técnico e de risco utilizam
+\texttt{nemotron-3-super-120b-a12b}; sentimento, fundamentos, macroeconomia e
+moderação utilizam \texttt{deepseek-v4-pro}; Bull e Bear utilizam
+\texttt{minimax-m2.7}. A escolha reflete o perfil de preço público dos três
+modelos. Pelas tarifas oficiais por token, \texttt{deepseek-v4-pro} é o mais
+caro do trio (US\$\,1{,}74 de entrada e US\$\,3{,}48 de saída por milhão de
+tokens), \texttt{minimax-m2.7} fica em posição intermediária (US\$\,0{,}299 e
+US\$\,1{,}20), e \texttt{nemotron-3-super-120b-a12b} é o mais barato
+(US\$\,0{,}10 e US\$\,0{,}50)
+\citep{deepseekpricing2026,minimaxpricing2026,nvidiapricing2026}. A escolha não
+pretende ser ótima em sentido absoluto. Ela operacionaliza uma hipótese
+específica: papéis diferentes podem se beneficiar de modelos com perfis
+distintos, e B4-H atua como controle homogêneo dessa hipótese.

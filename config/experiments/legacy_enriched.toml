@@ -1,0 +1,51 @@
+# Execução enriquecida que sustentou as tabelas do artigo submetido ao ENIAC 2026.
+#
+# Este arquivo existe para que a execução publicada continue reproduzível pelo
+# pipeline novo, e para que suas limitações fiquem registradas em vez de ficarem
+# implícitas na lista de globs que estava embutida no script antigo.
+#
+# Não use este experimento como base de novas conclusões: os braços foram
+# executados sob concorrência diferente, o debate rodou com uma única rodada
+# (a convergência nunca foi avaliada) e b3 resolveu a rota heterogênea enquanto
+# b4h resolveu a homogênea, confundindo debate e roteamento.
+
+name = "legacy_enriched"
+title = "Subconjunto enriquecido de 20 carteiras (execução ENIAC 2026)"
+pre_manifest = true
+
+arms = ["b1", "b2", "b3", "b4h", "b4r"]
+
+results = [
+    "data/results/enriched_20260512T054520Z_*.json",
+    "data/results/retry_enriched_xp_top_acoes_b4h.json",
+    "data/results/enriched_real_full_remaining_retry_20260512T131305Z_*.json",
+]
+
+traces = [
+    "data/traces/enriched_20260512T054520Z_*.sqlite3",
+    "data/traces/retry_enriched_xp_top_acoes_b4h.sqlite3",
+    "data/traces/enriched_real_full_remaining_retry_20260512T131305Z_*.sqlite3",
+]
+
+strip_case_prefixes = ["enriched_"]
+strip_case_suffixes = ["_retry"]
+
+allow_envelope_mismatch = true
+envelope_mismatch_reason = """
+Onze casos rodaram com LLM_MAX_CONCURRENCY=3 e dez com 1, por sobrecarga do \
+provedor durante a execução. A concorrência muda se as amostras de \
+self-consistency e os especialistas do grafo executam em paralelo, então as \
+latências destes dois grupos não são comparáveis entre si. Registrado como \
+defeito D13; experimentos novos devem rodar sob envelope único."""
+
+notes = """
+Um caso de b4h (xp-top-acoes-2025-11) falhou na primeira rodada e foi \
+reexecutado; o pipeline mantém a execução bem-sucedida e registra a \
+substituição em superseded_runs."""
+
+[arm_labels]
+b1 = "B1"
+b2 = "B2"
+b3 = "B3 (rota heterogênea)"
+b4h = "B4-H"
+b4r = "B4-R"

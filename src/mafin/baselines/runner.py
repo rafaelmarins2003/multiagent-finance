@@ -6,19 +6,27 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
 from contextvars import copy_context
-from typing import Any, Literal
+from typing import Any
 
 from mafin.baselines.single import (
     SingleShotDiagnosisAgent,
     aggregate_self_consistency,
 )
-from mafin.config import DEFAULT_LLM, LLM_MAX_CONCURRENCY, TRACE_DB_PATH, get_model_route
+from mafin.config import (
+    BASELINE_NAMES,
+    DEFAULT_LLM,
+    LLM_MAX_CONCURRENCY,
+    TRACE_DB_PATH,
+    BaselineName,
+    get_baseline_route,
+    get_baseline_spec,
+    resolve_baseline_route,
+)
 from mafin.graph.build import build_graph
 from mafin.tracing import SQLiteTraceStore, trace_run
 from mafin.tracing.store import stable_hash
 
-BaselineName = Literal["b1", "b2", "b3", "b4h", "b4r"]
-BASELINE_NAMES: tuple[BaselineName, ...] = ("b1", "b2", "b3", "b4h", "b4r")
+__all__ = ["BASELINE_NAMES", "BaselineName", "run_baseline"]
 
 
 def _prepare_state(state: dict[str, Any]) -> dict[str, Any]:
@@ -70,21 +78,6 @@ def _execution_summary_from_agent_metrics(
     }
 
 
-def _route_for_baseline(
-    baseline: BaselineName,
-    *,
-    single_model: str,
-    b3_route_preset: str,
-) -> dict[str, str]:
-    if baseline in {"b1", "b2"}:
-        return {"single": single_model, "preset": baseline}
-    if baseline == "b3":
-        return get_model_route(b3_route_preset).as_dict()
-    if baseline == "b4h":
-        return get_model_route("b4h").as_dict()
-    return get_model_route("b4r").as_dict()
-
-
 def _run_single_llm(
     *,
     baseline: BaselineName,
@@ -92,7 +85,7 @@ def _run_single_llm(
     model: str,
     self_consistency_samples: int,
 ) -> dict[str, Any]:
-    if baseline == "b1":
+    if not get_baseline_spec(baseline).self_consistency:
         agent = SingleShotDiagnosisAgent(model=model, structured_reasoning=False)
         started = time.perf_counter()
         output = agent.run_diagnosis(state)
@@ -157,17 +150,13 @@ def _run_graph_baseline(
     *,
     baseline: BaselineName,
     state: dict[str, Any],
-    b3_route_preset: str,
 ) -> dict[str, Any]:
-    if baseline == "b3":
-        route = get_model_route(b3_route_preset)
-        graph = build_graph(routes=route, enable_debate=False, variant="b3")
-    elif baseline == "b4h":
-        route = get_model_route("b4h")
-        graph = build_graph(routes=route, enable_debate=True, variant="b4h")
-    else:
-        route = get_model_route("b4r")
-        graph = build_graph(routes=route, enable_debate=True, variant="b4r")
+    spec = get_baseline_spec(baseline)
+    graph = build_graph(
+        routes=get_baseline_route(baseline),
+        enable_debate=spec.enable_debate,
+        variant=baseline,
+    )
     return graph.invoke(state, config={"max_concurrency": LLM_MAX_CONCURRENCY})
 
 
@@ -180,19 +169,13 @@ def run_baseline(
     trace_db_path: str | None = TRACE_DB_PATH,
     single_model: str = DEFAULT_LLM,
     self_consistency_samples: int = 5,
-    b3_route_preset: str = "b4r",
     raise_errors: bool = False,
 ) -> dict[str, Any]:
-    if baseline not in BASELINE_NAMES:
-        raise ValueError(f"Unknown baseline: {baseline!r}")
+    spec = get_baseline_spec(baseline)
 
     prepared_state = _prepare_state(state)
     resolved_run_id = run_id or f"{case_id}_{baseline}_{uuid.uuid4().hex[:10]}"
-    model_route = _route_for_baseline(
-        baseline,
-        single_model=single_model,
-        b3_route_preset=b3_route_preset,
-    )
+    model_route = resolve_baseline_route(baseline, single_model=single_model)
     store = SQLiteTraceStore(trace_db_path) if trace_db_path else None
     if store:
         store.create_run(
@@ -221,19 +204,17 @@ def run_baseline(
     )
     try:
         with trace_context:
-            if baseline in {"b1", "b2"}:
+            if spec.topology == "single":
                 result = _run_single_llm(
                     baseline=baseline,
                     state=prepared_state,
                     model=single_model,
-                    self_consistency_samples=self_consistency_samples,
+                    self_consistency_samples=(
+                        self_consistency_samples if spec.self_consistency else 1
+                    ),
                 )
             else:
-                result = _run_graph_baseline(
-                    baseline=baseline,
-                    state=prepared_state,
-                    b3_route_preset=b3_route_preset,
-                )
+                result = _run_graph_baseline(baseline=baseline, state=prepared_state)
     except Exception as exc:
         status = "error"
         error = f"{type(exc).__name__}: {exc}"
@@ -251,7 +232,7 @@ def run_baseline(
             "case_id": case_id,
             "status": status,
             "error": error,
-            "model_route": result.get("model_route", model_route),
+            "model_route": model_route,
             "execution_variant": result.get("execution_variant", baseline),
         }
     )

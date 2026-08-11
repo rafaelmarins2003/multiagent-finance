@@ -73,7 +73,10 @@ for request in "${REQUEST_DIR}"/*.json; do
       python scripts/run_baselines.py \
         --snapshot "${snapshot}" \
         --case-id "enriched_${case_id}" \
-        --baselines b1 b2 b3 b4h b4r \
+        --baselines b1 b2 b3h b3r b4h b4r \
+        --check-ablation b3r b4r debate \
+        --check-ablation b3h b4h debate \
+        --check-ablation b4h b4r route \
         --self-consistency-samples 5 \
         --trace-db "data/traces/enriched_${RUN_ID}_${case_id}.sqlite3" \
         --output "data/results/enriched_${RUN_ID}_${case_id}.json" \
