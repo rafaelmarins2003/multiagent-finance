@@ -129,6 +129,32 @@ METRICS: dict[str, MetricDef] = {
             "Fração de diagnósticos que atingiram o teto da agregação.",
         ),
         MetricDef(
+            "ungrounded_mention_rate",
+            "Menções infundadas",
+            "%",
+            1,
+            "Fração das menções verificáveis que não constam do snapshot que o agente recebeu. "
+            "Medida conservadora: conversões de unidade e agregações óbvias contam como "
+            "ancoradas, e afirmações comparativas saem do denominador. É um piso da taxa de "
+            "alucinação, não uma estimativa central.",
+            caveat_in_caption=True,
+        ),
+        MetricDef(
+            "ungrounded_ticker_count",
+            "Tickers inexistentes citados",
+            "n",
+            0,
+            "Códigos de negociação ausentes da carteira e dos dados externos recuperados.",
+        ),
+        MetricDef(
+            "uncheckable_mention_rate",
+            "Menções não verificáveis",
+            "%",
+            1,
+            "Afirmações comparativas e limites de intervalo, que uma consulta ao snapshot não "
+            "decide. Reportadas para que o denominador da taxa anterior seja auditável.",
+        ),
+        MetricDef(
             "justification_words_avg",
             "Palavras na justificativa",
             "palavras",

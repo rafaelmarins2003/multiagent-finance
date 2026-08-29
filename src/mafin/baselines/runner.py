@@ -169,6 +169,7 @@ def run_baseline(
     trace_db_path: str | None = TRACE_DB_PATH,
     single_model: str = DEFAULT_LLM,
     self_consistency_samples: int = 5,
+    manifest_id: str | None = None,
     raise_errors: bool = False,
 ) -> dict[str, Any]:
     spec = get_baseline_spec(baseline)
@@ -185,6 +186,7 @@ def run_baseline(
             input_hash=stable_hash(prepared_state),
             model_route=model_route,
             metadata={"self_consistency_samples": self_consistency_samples},
+            manifest_id=manifest_id,
         )
 
     started = time.perf_counter()
@@ -197,7 +199,7 @@ def run_baseline(
             baseline=baseline,
             case_id=case_id,
             db_path=trace_db_path,
-            metadata={"model_route": model_route},
+            metadata={"model_route": model_route, "manifest_id": manifest_id},
         )
         if store
         else nullcontext()
@@ -233,6 +235,7 @@ def run_baseline(
             "status": status,
             "error": error,
             "model_route": model_route,
+            "manifest_id": manifest_id,
             "execution_variant": result.get("execution_variant", baseline),
         }
     )

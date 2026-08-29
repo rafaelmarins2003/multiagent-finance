@@ -119,8 +119,28 @@ uv run python scripts/run_baselines.py \
 ```
 
 Resultados saem em `data/results/baselines_<timestamp>.json` e cada execução
-é registrada em `TRACE_DB_PATH` (prompt, resposta bruta, resposta parseada,
-latência, modelos, hash de input, rota resolvida por papel).
+é registrada em `TRACE_DB_PATH`: **texto do prompt e do system prompt**, resposta
+bruta, resposta parseada, latência, tempo de backoff, tokens, modelos, hash de
+input e rota resolvida por papel.
+
+## Manifesto de execução
+
+Toda invocação grava um manifesto — no trace e no JSON de resultados — com tudo
+que pode mudar um número: commit e estado do working tree, rota por papel de
+cada braço, configuração de debate, amostras de self-consistency, concorrência,
+política de retentativa, `num_predict`, temperatura, host do provedor, hash do
+arquivo de entrada, semente de seleção, índice de repetição e a janela de
+execução. Campo obrigatório ausente é erro, não string vazia.
+
+```bash
+# duas execuções entram na mesma tabela?
+uv run python scripts/compare_runs.py data/results/a.json data/results/b.json
+```
+
+Sai com código 4 quando um campo que muda a medição diverge. Nas execuções do
+artigo submetido isso dispara de imediato: metade dos casos rodou com
+`LLM_MAX_CONCURRENCY=3` e metade com `1`, e as duas metades foram agregadas na
+mesma tabela de latência.
 
 ## Reprodução das tabelas e figuras
 

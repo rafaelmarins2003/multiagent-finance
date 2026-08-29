@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-08-11T23:00:38.386911+00:00",
+  "generated_at": "2026-08-12T03:00:26.508173+00:00",
   "generator": "scripts/reproduce_paper.py",
   "git": {
-    "commit": "b08af16c9f59c74ee897f659313296d1a405c737",
+    "commit": "9c1784e48566b38c74c6348c5f53616573bed072",
     "dirty": true
   },
   "experiment": "legacy_enriched",

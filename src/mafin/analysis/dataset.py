@@ -23,15 +23,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-COMPARABILITY_FIELDS = (
-    "llm_max_concurrency",
-    "self_consistency_samples",
-    "single_model",
-    "debate_max_rounds",
-    "debate_min_rounds",
-    "structured_output_max_retries",
-    "git_commit",
-)
+from mafin.tracing.manifest import COMPARABILITY_BREAKING_FIELDS
+
+# Uma lista só, definida junto do manifesto, serve tanto para execuções novas
+# quanto para o `plan` legado: os nomes de campo coincidem de propósito.
+COMPARABILITY_FIELDS = COMPARABILITY_BREAKING_FIELDS
 
 
 class DatasetError(RuntimeError):

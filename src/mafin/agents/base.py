@@ -120,10 +120,16 @@ def _retry_after_seconds(error: Exception) -> float | None:
     return STRUCTURED_OUTPUT_RETRY_BASE_SECONDS
 
 
-def _sleep_before_retry(error: Exception, attempt: int) -> None:
+def _sleep_before_retry(error: Exception, attempt: int) -> float:
+    """Dorme o backoff e devolve quanto dormiu.
+
+    O tempo esperando o provedor entra na latência fim a fim, mas não é
+    propriedade da arquitetura; registrá-lo por chamada é o que permite
+    reportar latência com e sem ele (D13).
+    """
     base_delay = _retry_after_seconds(error)
     if base_delay is None or base_delay <= 0:
-        return
+        return 0.0
     delay = min(STRUCTURED_OUTPUT_RETRY_MAX_SECONDS, base_delay * (2 ** (attempt - 1)))
     delay += random.uniform(0.0, min(3.0, delay * 0.1))
     print(
@@ -132,6 +138,7 @@ def _sleep_before_retry(error: Exception, attempt: int) -> None:
         flush=True,
     )
     time.sleep(delay)
+    return delay
 
 
 class Agent(ABC):
@@ -326,6 +333,7 @@ class Agent(ABC):
         )
 
         last_error: Exception | None = None
+        pending_backoff = 0.0
         for attempt in range(1, STRUCTURED_OUTPUT_MAX_RETRIES + 1):
             strict_prompt = base_prompt
             if attempt > 1:
@@ -361,6 +369,7 @@ class Agent(ABC):
                     parsed_response=_model_to_jsonable(parsed),
                     usage_metadata=_usage_metadata(msg),
                     response_metadata=_response_metadata(msg),
+                    backoff_seconds=pending_backoff,
                 )
                 return parsed
             except Exception as exc:
@@ -377,9 +386,10 @@ class Agent(ABC):
                     error=f"{type(exc).__name__}: {exc}",
                     usage_metadata=_usage_metadata(msg),
                     response_metadata=_response_metadata(msg),
+                    backoff_seconds=pending_backoff,
                 )
                 if attempt < STRUCTURED_OUTPUT_MAX_RETRIES:
-                    _sleep_before_retry(exc, attempt)
+                    pending_backoff = _sleep_before_retry(exc, attempt)
 
         raise RuntimeError(f"Failed to parse structured output for {self.role}.") from last_error
 
@@ -397,6 +407,7 @@ class Agent(ABC):
         error: str | None = None,
         usage_metadata: dict[str, Any] | None = None,
         response_metadata: dict[str, Any] | None = None,
+        backoff_seconds: float = 0.0,
     ) -> None:
         context = get_trace_context()
         if context is None:
@@ -419,6 +430,7 @@ class Agent(ABC):
             error=error,
             usage_metadata=usage_metadata,
             response_metadata=response_metadata,
+            backoff_seconds=backoff_seconds,
         )
 
     @abstractmethod

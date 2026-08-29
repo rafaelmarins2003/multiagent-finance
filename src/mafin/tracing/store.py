@@ -27,6 +27,21 @@ def _json_or_none(value: Any) -> str | None:
     return stable_json(value)
 
 
+MAX_STORED_PROMPT_CHARS = 200_000
+
+# Colunas acrescentadas depois que bancos já existiam. `ensure_schema` as aplica
+# por migração para que traces antigos continuem legíveis.
+_ADDED_COLUMNS = {
+    "experiment_runs": (("manifest_id", "TEXT"),),
+    "llm_calls": (
+        ("system_prompt", "TEXT"),
+        ("prompt", "TEXT"),
+        ("prompt_truncated", "INTEGER"),
+        ("backoff_seconds", "REAL"),
+    ),
+}
+
+
 class SQLiteTraceStore:
     def __init__(self, db_path: str | Path):
         self.db_path = Path(db_path)
@@ -37,6 +52,12 @@ class SQLiteTraceStore:
             conn.executescript(
                 """
                 PRAGMA journal_mode=WAL;
+
+                CREATE TABLE IF NOT EXISTS run_manifests (
+                    manifest_id TEXT PRIMARY KEY,
+                    created_at TEXT NOT NULL,
+                    manifest_json TEXT NOT NULL
+                );
 
                 CREATE TABLE IF NOT EXISTS experiment_runs (
                     run_id TEXT PRIMARY KEY,
@@ -96,6 +117,47 @@ class SQLiteTraceStore:
                 CREATE INDEX IF NOT EXISTS idx_results_baseline ON baseline_results(baseline);
                 """
             )
+            self._migrate(conn)
+
+    @staticmethod
+    def _migrate(conn: sqlite3.Connection) -> None:
+        for table, columns in _ADDED_COLUMNS.items():
+            existing = {row[1] for row in conn.execute(f"PRAGMA table_info({table})")}
+            for name, column_type in columns:
+                if name not in existing:
+                    conn.execute(f"ALTER TABLE {table} ADD COLUMN {name} {column_type}")
+
+    def record_manifest(self, manifest: dict[str, Any]) -> None:
+        """Grava o manifesto da invocação uma vez, compartilhado por seus runs."""
+        self.ensure_schema()
+        with sqlite3.connect(self.db_path, timeout=30) as conn:
+            conn.execute(
+                "INSERT OR REPLACE INTO run_manifests (manifest_id, created_at, manifest_json) "
+                "VALUES (?, ?, ?)",
+                (manifest["manifest_id"], utc_now_iso(), stable_json(manifest)),
+            )
+
+    def fetch_call_inputs(self, run_id: str, call_id: int) -> dict[str, Any]:
+        """Reconstrói o que o modelo recebeu, sem passar pelo código que montou.
+
+        Este é o teste real de auditabilidade: se o prompt não puder ser lido do
+        trace, reexecutar uma chamada exige o snapshot mais a versão exata do
+        código, que é o acoplamento que o trace deveria eliminar (D19).
+        """
+        with sqlite3.connect(f"file:{self.db_path}?mode=ro", uri=True) as conn:
+            conn.row_factory = sqlite3.Row
+            row = conn.execute(
+                "SELECT * FROM llm_calls WHERE run_id = ? AND id = ?", (run_id, call_id)
+            ).fetchone()
+        if row is None:
+            raise KeyError(f"Chamada {call_id} não encontrada em {run_id}.")
+        record = dict(row)
+        if record.get("prompt") is None:
+            raise KeyError(
+                f"Chamada {call_id} de {run_id} é anterior ao armazenamento de prompt (D19): "
+                "só o hash foi gravado, e o texto não é recuperável."
+            )
+        return record
 
     def create_run(
         self,
@@ -106,6 +168,7 @@ class SQLiteTraceStore:
         input_hash: str | None,
         model_route: dict[str, Any] | None,
         metadata: dict[str, Any] | None = None,
+        manifest_id: str | None = None,
     ) -> None:
         self.ensure_schema()
         with sqlite3.connect(self.db_path, timeout=30) as conn:
@@ -113,9 +176,9 @@ class SQLiteTraceStore:
                 """
                 INSERT OR REPLACE INTO experiment_runs (
                     run_id, baseline, case_id, created_at, input_hash,
-                    model_route_json, metadata_json
+                    model_route_json, metadata_json, manifest_id
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     run_id,
@@ -125,6 +188,7 @@ class SQLiteTraceStore:
                     input_hash,
                     _json_or_none(model_route),
                     _json_or_none(metadata),
+                    manifest_id,
                 ),
             )
 
@@ -148,10 +212,15 @@ class SQLiteTraceStore:
         error: str | None = None,
         usage_metadata: dict[str, Any] | None = None,
         response_metadata: dict[str, Any] | None = None,
+        backoff_seconds: float = 0.0,
     ) -> None:
         usage_metadata = usage_metadata or {}
         raw_response_json = _json_or_none(raw_response)
         response_chars = len(raw_response_json or "")
+        # O hash continua sendo do texto completo: truncar é uma decisão de
+        # armazenamento e não pode alterar a identidade do prompt.
+        stored_prompt = prompt[:MAX_STORED_PROMPT_CHARS]
+        truncated = len(prompt) > MAX_STORED_PROMPT_CHARS
         with sqlite3.connect(self.db_path, timeout=30) as conn:
             conn.execute(
                 """
@@ -161,9 +230,11 @@ class SQLiteTraceStore:
                     prompt_hash, prompt_chars, system_prompt_hash,
                     system_prompt_chars, response_chars, raw_response_json,
                     parsed_response_json, error, input_tokens, output_tokens,
-                    total_tokens, response_metadata_json, created_at
+                    total_tokens, response_metadata_json, created_at,
+                    system_prompt, prompt, prompt_truncated, backoff_seconds
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+                        ?, ?, ?, ?)
                 """,
                 (
                     run_id,
@@ -189,6 +260,10 @@ class SQLiteTraceStore:
                     usage_metadata.get("total_tokens"),
                     _json_or_none(response_metadata),
                     utc_now_iso(),
+                    system_prompt,
+                    stored_prompt,
+                    int(truncated),
+                    round(float(backoff_seconds), 6),
                 ),
             )
 

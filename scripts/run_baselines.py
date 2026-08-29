@@ -14,13 +14,13 @@ from mafin.baselines import BASELINE_NAMES, run_baseline
 from mafin.baselines.runner import BaselineName
 from mafin.config import (
     DEFAULT_LLM,
-    LLM_MAX_CONCURRENCY,
     TRACE_DB_PATH,
     check_ablation_pair,
     get_baseline_spec,
     resolve_baseline_route,
 )
 from mafin.data.snapshot import PortfolioDataSnapshot
+from mafin.tracing import SQLiteTraceStore, build_manifest
 
 ABLATION_FACTORS = ("debate", "route", "self_consistency")
 
@@ -51,6 +51,18 @@ def parse_args() -> argparse.Namespace:
             "Verify that two baselines differ only in FACTOR "
             f"({'|'.join(ABLATION_FACTORS)}) before running. Aborts if they do not."
         ),
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="Case selection seed, recorded in the run manifest.",
+    )
+    parser.add_argument(
+        "--repetition",
+        type=int,
+        default=1,
+        help="Repetition index, so repeated runs of one configuration stay distinguishable.",
     )
     parser.add_argument("--trace-db", type=Path, default=Path(TRACE_DB_PATH))
     parser.add_argument("--no-trace", action="store_true")
@@ -88,6 +100,7 @@ def _case_from_snapshot(snapshot_path: Path, case_id: str | None) -> list[dict[s
             "case_id": case_id or snapshot.snapshot_id,
             "source": str(snapshot_path),
             "input_kind": "snapshot",
+            "as_of": snapshot.as_of_date,
             "state": snapshot.to_graph_state(),
         }
     ]
@@ -149,6 +162,14 @@ def load_cases(args: argparse.Namespace) -> list[dict[str, Any]]:
     if not cases:
         raise ValueError("No cases matched the provided input/filter.")
     return cases
+
+
+def snapshot_as_of(cases: list[dict[str, Any]]) -> str | None:
+    """Data de referência dos dados externos, quando a entrada é um snapshot."""
+    dates = {case.get("as_of") for case in cases if case.get("as_of")}
+    if len(dates) == 1:
+        return str(dates.pop())
+    return None
 
 
 def resolved_routes(
@@ -233,22 +254,27 @@ def main() -> None:
     trace_db_path = None if args.no_trace else str(args.trace_db)
     routes = resolved_routes(baselines, single_model=args.single_model)
 
-    plan = {
-        "input": str(args.snapshot or args.workload),
-        "input_kind": "snapshot" if args.snapshot else "workload",
-        "case_id_filter": args.case_id,
-        "offset_cases": args.offset_cases,
-        "case_count": len(cases),
-        "case_ids": [case["case_id"] for case in cases],
-        "baselines": baselines,
-        "single_model": args.single_model,
-        "self_consistency_samples": args.self_consistency_samples,
-        "model_routes": routes,
-        "checked_ablations": args.check_ablation,
-        "llm_max_concurrency": LLM_MAX_CONCURRENCY,
-        "trace_db": trace_db_path,
-        "output": str(output_path),
-    }
+    manifest = build_manifest(
+        started_at=datetime.now(UTC).isoformat(),
+        input_path=str(args.snapshot or args.workload),
+        input_kind="snapshot" if args.snapshot else "workload",
+        baselines=list(baselines),
+        model_routes=routes,
+        single_model=args.single_model,
+        self_consistency_samples=args.self_consistency_samples,
+        case_ids=[case["case_id"] for case in cases],
+        case_selection_seed=args.seed,
+        repetition_index=args.repetition,
+        snapshot_as_of=snapshot_as_of(cases),
+        trace_db=trace_db_path,
+        output_path=str(output_path),
+        notes={
+            "case_id_filter": args.case_id,
+            "offset_cases": args.offset_cases,
+            "checked_ablations": args.check_ablation,
+        },
+    )
+    plan = manifest.as_dict()
 
     print("Resolved model routes:")
     print(format_routes(routes))
@@ -263,6 +289,9 @@ def main() -> None:
         print(json.dumps({"dry_run": True, "plan": plan}, ensure_ascii=False, indent=2))
         return
 
+    if trace_db_path:
+        SQLiteTraceStore(trace_db_path).record_manifest(manifest.as_dict())
+
     results = []
     for case in cases:
         for baseline in baselines:
@@ -274,6 +303,7 @@ def main() -> None:
                 trace_db_path=trace_db_path,
                 single_model=args.single_model,
                 self_consistency_samples=args.self_consistency_samples,
+                manifest_id=manifest.manifest_id,
             )
             result["input_kind"] = case["input_kind"]
             result["source"] = case["source"]
@@ -281,9 +311,10 @@ def main() -> None:
             results.append(result)
             print(f"{case['case_id']} / {baseline}: {result['status']}")
 
+    manifest.finished_at = datetime.now(UTC).isoformat()
     payload = {
-        "created_at": datetime.now(UTC).isoformat(),
-        "plan": plan,
+        "created_at": manifest.finished_at,
+        "run_manifest": manifest.as_dict(),
         "summary": summarize_results(results),
         "results": results,
     }
