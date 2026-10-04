@@ -6,7 +6,7 @@
 \usepackage{booktabs,tabularx}
 \usepackage[hidelinks]{hyperref}
 
-% Keep true until the final results and claim audit are complete.
+% Keep true until author confirmation and final author review are complete.
 \newif\ifworkingdraft
 \workingdrafttrue
 \newcommand{\pending}[1]{\ifworkingdraft\par\noindent\textbf{Draft status:} #1\par\fi}
@@ -45,8 +45,8 @@ large language models, multiagent systems, constraint reasoning, evidence suffic
 financial decision support
 \end{IEEEkeywords}
 
-\pending{Results incorporated September 27, 2026. Portable artifact release,
-author confirmation and final claim review remain incomplete.}
+\pending{Public artifact released October 4, 2026.
+Author confirmation and final author review remain incomplete.}
 
 \input{sections/01-introduction}
 \input{sections/02-related-work}
@@ -56,6 +56,14 @@ author confirmation and final claim review remain incomplete.}
 \input{sections/06-results}
 \input{sections/07-discussion}
 
+\section*{Acknowledgment}
+OpenAI Codex assisted with drafting and revising the abstract and Sections I--VIII,
+and with implementation and analysis tooling. Reported numerical results are
+computed from retained experimental records; writing assistance is distinct from
+the models evaluated in the study.
+
+% Manual last-page column break; recheck after author and draft-notice changes.
+\newpage
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}

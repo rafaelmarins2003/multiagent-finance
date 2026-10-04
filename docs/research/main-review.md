@@ -216,8 +216,15 @@ does not validate personalized financial suitability. Follow-up work should make
 Boolean observations explicit and test natural evidence plus independent domain
 review under a new protocol, rather than retuning on this final set.
 
-**Next: M13.** Package the frozen source, archived adapter, labels, permitted saved
+**Next at the September 27 review: M13.** Package the frozen source, archived adapter, labels, permitted saved
 outputs and provenance; implement relocation-safe offline reanalysis; test it in
 a clean directory without this workstation's symlinks or `.env`. Finalize the
 paper's artifact citation and claims in M14 after that test. Local replay alone
 does not complete M13.
+
+**Follow-up October 4:** M13 is complete. The [public versioned artifact](https://github.com/rafaelmarins2003/multiagent-finance/releases/tag/main-0.2-artifact.3)
+passed the clean-extraction replay and anonymous-download checksum verification.
+The original seal's omitted SQLite WAL companions are now separately packaged
+and hashed; see the [validation record](artifact-validation.md). The manuscript
+cites this exact release. M14 author confirmation and final claim/literature review
+remain; independent replication has not been performed.

@@ -1,14 +1,17 @@
 # Ten-day submission plan
 
-**Status update — 2026-09-30:** M12 collection and scientific review are complete.
+**Status update — 2026-10-04:** M12 collection and scientific review are complete.
 All 5,016 planned items are accounted for (4,970 operational successes, six
 failures, 40 unexecuted). The original report reproduces byte for byte with the
 frozen source. The proposed quota exception below was **never activated**; the
 [review decision](main-review.md) retains the original denominator and missingness.
 The six-page manuscript now contains results and qualified conclusions. The
-[M13 artifact candidate](artifact-guide.md) passed clean-extraction offline
-reanalysis of the report, diagnostics and manuscript assets; its publication at a
-stable URL remains open. Final M14 claim and author review follows. The collection
+[M13 artifact](https://github.com/rafaelmarins2003/multiagent-finance/releases/tag/main-0.2-artifact.3)
+passed clean-extraction offline reanalysis and is now publicly released. All three
+assets passed anonymous-download verification. M14's
+[technical claim and literature review](manuscript-audit.md) is complete, including
+resource/operational limitations; author confirmation, final human review and PDF
+submission preparation remain. The collection
 forecast and proposed recovery below preserve the earlier September 27 planning
 snapshot; they are not current execution instructions. The delivery targets remain
 October 4–5 for review and October 6 for submission preparation.
@@ -33,14 +36,15 @@ Successful execution is not a quality score. Five conditions were closed, three
 active and three not started. The B3h/GLM condition closed incompletely after its
 third resume: 415 successes, one quota failure and 40 never-executed items.
 
-M13 has packaged the shareable evidence and verified offline reanalysis from a
-clean extraction. A stable public release and, if possible, an independent
-reproduction attempt remain. M14 must audit the new English manuscript's claims.
+M13 is complete: shareable evidence, clean-extraction reanalysis and the versioned
+public release are verified. Independent reproduction has not been performed.
+M14's technical claim audit is complete; final author review remains.
 The old `article/my_template/` and `article/Template_SBC/` drafts describe the
 historical study and cannot be treated as the current paper with replacement
 numbers. The new [ICIT manuscript](../../article/IEEE_International_Conference_on_Industrial_Technology_2027___RAFAEL__MARINS/README.md)
 now has a working English methods draft, verified bibliography, and local PDF build.
-Results and qualified conclusions are drafted; M14 is started, not complete.
+Results and qualified conclusions are audited; M14 remains open for author
+confirmation, human approval and final PDF preparation.
 
 ## Historical recovery proposal (never activated)
 
@@ -91,8 +95,9 @@ completion time. Target audited collection completion on **September 28**, with
 
 The target is a reviewed manuscript around **October 4–5** and submission preparation
 finished by October 6. The user's author decisions and venue-specific requirements
-remain dependencies. Ten days is a plausible delivery window for the current scope;
-the strength of the research conclusion remains unknown until final analysis.
+remain dependencies. The earlier ten-day estimate was a planning judgment. The
+completed analysis now supports a bounded evaluation contribution, not general
+architecture superiority.
 
 ## Scope and contingency
 

@@ -1,9 +1,12 @@
 # Reproduce the main equity-constraint study
 
-Artifact `main-0.2-artifact.3`, prepared September 30, 2026. This guide also ships
-as the artifact's `README.md`. The package is a **local release candidate** until
-an external download location is recorded. It contains no model weights and needs
-no Ollama account to reanalyze the saved experiment.
+Artifact `main-0.2-artifact.3`, prepared September 30 and
+[publicly released October 4, 2026](https://github.com/rafaelmarins2003/multiagent-finance/releases/tag/main-0.2-artifact.3).
+Download the attached archive, checksum and replay receipt from that release.
+The packaging-time version of this guide ships as the artifact's `README.md`;
+its historical local-candidate status is superseded by the public release record.
+The archive's bytes remain unchanged. It contains no model weights and needs no
+Ollama account to reanalyze the saved experiment.
 
 ## What this reproduces
 

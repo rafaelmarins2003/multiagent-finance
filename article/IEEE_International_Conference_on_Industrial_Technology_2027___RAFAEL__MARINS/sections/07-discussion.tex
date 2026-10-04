@@ -1,4 +1,5 @@
 \section{Discussion and Limitations}
+\subsection{Scope and Measurement Limits}
 The central distinction is between evaluating compliance with a finite
 specification and validating financial advice. An exact benchmark answer does not
 show that a policy is prudent, that an investor's preferences were elicited
@@ -14,15 +15,8 @@ the references encode author conventions. Shared specification errors may affect
 both labels and implementations. The 38 final portfolios cover selected
 compositions rather than a representative investment distribution. Reported
 intervals characterize this experimental design, not a population of investors.
-
-The final architecture comparisons control the underlying model and task contract
-within a condition, but additional organization changes total inference effort.
-They cannot by themselves identify a pure interaction effect or demonstrate
-equal-budget superiority. Mutable hosted models and provider availability also
-limit reproducibility; retained inputs, raw attempts, and offline reanalysis
-support auditability without guaranteeing bitwise regeneration of LLM outputs.
-Evidence IDs can be checked here, whereas factual reliability of real external
-financial sources remains untested.
+With 38 portfolio clusters, the primary interval permits both negative and
+positive effects; additional repetitions cannot replace broader portfolio coverage.
 
 The citation sensitivity changes the sign of the primary point estimate, and both
 intervals include zero. Boolean funding observations expose a further ambiguity:
@@ -32,12 +26,33 @@ gates; its unchanged primary effect is not evidence of independence from conflic
 conventions. These findings motivate a clearer future contract, without changing
 this study's labels or selecting a more favorable endpoint after evaluation.
 
+\subsection{Resource and Operational Limits}
+Inference used an existing Ollama Cloud subscription with usage quotas and at most
+three concurrent calls. The pilot selected 38 final portfolios and three
+repetitions under precision and execution-feasibility rules; the full-matrix
+projection passed a 30-hour threshold that excluded provider-reset waits and
+outages. This was a planning criterion, not a measured calendar duration or a
+per-run monetary budget. Quota interruptions and the fixed resume limit left
+40 B3h/GLM items unexecuted. Their zero scores quantify operational coverage as
+well as reasoning quality; conditional scores cannot remove this selection issue.
+
+Only two hosted models were evaluated, and the final matrix omits several
+component interventions tested in the pilot. The study is not an exhaustive
+state-of-the-art comparison or component ablation. Homogeneous comparisons hold
+the model and task contract fixed, but change total inference effort, preventing
+a pure interaction or equal-budget superiority claim. Missing usage in 17 attempts
+also prevents complete token accounting for eight conditions. Mutable hosted tags
+and provider availability limit exact regeneration; offline reanalysis establishes
+auditability of retained records, not identical future LLM outputs. Evidence IDs
+are checkable here, while real financial-source reliability remains untested.
+
 \section{Conclusion}
 This work defines an explicit contract and a bounded evaluation protocol for
 separating allocation observations, constraint alignment, and evidence sufficiency.
 The completed study does not establish a general decomposition advantage and gives
-no clear benefit from additional debate. Decomposition produces more complete
-citations, while representation conventions and operational omissions materially
+no clear benefit from additional debate. B3h has fewer incomplete-support checks
+than B1 in this experiment, while representation conventions and operational
+omissions materially
 affect the measured result. Explicit denominators, per-check evidence, and a
 model-independent reference make these distinctions inspectable. Future validation
 requires clarified observation semantics, natural evidence and independent domain

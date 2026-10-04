@@ -1,5 +1,17 @@
 # mafin — Multi-Agent Portfolio Diagnosis
 
+**Atualização de 2026-10-04:** M01–M13 concluídos no escopo de raciocínio sobre
+restrições e evidências sintéticas. O [pacote público de reprodução](https://github.com/rafaelmarins2003/multiagent-finance/releases/tag/main-0.2-artifact.3)
+contém o código congelado, entradas, referências, respostas e análise dos 5.016
+itens planejados. A reprodução local gera o relatório e as tabelas idênticos aos
+originais; os downloads públicos foram verificados por SHA-256. Use o arquivo
+anexado à release para reproduzir o estudo. O [guia](docs/research/artifact-guide.md)
+explica os comandos e limites. O [artigo atual](article/IEEE_International_Conference_on_Industrial_Technology_2027___RAFAEL__MARINS/README.md)
+tem a [revisão técnica do M14 concluída](docs/research/manuscript-audit.md); faltam
+confirmação de autoria, leitura final pelos autores e preparação de submissão.
+O [roadmap](TODO.md) registra as pendências. O material
+abaixo preserva o histórico do protótipo e das etapas de desenvolvimento.
+
 Protótipo de pesquisa de diagnóstico de carteiras de ações brasileiras, com
 especialistas em LangGraph e debate Bull/Bear opcional. O artigo submetido ao
 ENIAC 2026 é um estudo exploratório: seus resultados não demonstram qualidade

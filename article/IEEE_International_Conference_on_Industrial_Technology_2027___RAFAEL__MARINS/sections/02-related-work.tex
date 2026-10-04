@@ -10,6 +10,14 @@ not present our implementation as a reproduction of FinCon or compare its tradin
 results with constraint accuracy. Research on robo-advising also measures outcomes
 involving actual investors~\cite{dacunto2019robo}; those claims require evidence
 absent from the present benchmark.
+Chawla et al. evaluate investment risk-appetite assessment and sensitivity to
+demographic attributes~\cite{chawla2025risk}. Our task instead receives explicit
+constraints; it does not validate preference elicitation or demographic fairness.
+Conv-FinRe evaluates conversational stock rankings against behavioral and
+investor-specific utility references~\cite{wang2026convfinre}. That longitudinal
+recommendation task differs from checking supplied constraints without selecting
+investments. These works motivate separating reference correctness from agreement
+with an investor or another model.
 
 \textbf{Inference organization.}
 Self-consistency aggregates multiple reasoning samples~\cite{wang2023consistency}.

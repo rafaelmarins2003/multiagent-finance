@@ -5,8 +5,9 @@ English manuscript for M14. It describes the bounded synthetic study, not the
 historical ENIAC experiment. **Audited M12 results are now incorporated; this is
 still a working paper.** The primary comparison is inconclusive, and the paper
 discloses citation sensitivity, Boolean-observation ambiguity, missing token usage
-and quota-related unexecuted items. M13 has a tested local release candidate;
-external hosting and final M14 review remain.
+and quota-related unexecuted items. M13 was publicly released October 4;
+the [M14 technical audit](../../docs/research/manuscript-audit.md) is now complete.
+Author confirmation, final human review and submission PDF preparation remain.
 
 ## Build and edit
 
@@ -26,12 +27,14 @@ make -C article/IEEE_International_Conference_on_Industrial_Technology_2027___RA
   `IEEE-conference-template-062824.tex` and `fig1.png` remain template examples;
   neither is the new manuscript entry point or a study result.
 - `build/` is ignored by Git. Keep `\workingdrafttrue` until results and the claim
-  audit are complete. Turning the flag off does not resolve pending research text.
+  audit and final author review are complete. Turning the flag off does not resolve
+  pending author decisions.
 
-Current validation: full `latexmk`/BibTeX build, six pages, approximately 177 kB;
+Current validation (October 4): full `latexmk`/BibTeX build, six pages, under 2 MB;
 citations and cross-references resolved, with no overfull boxes. Page previews
 were inspected. This is a local compilation check, not IEEE PDF compliance
-certification. Final column balance and publication compliance remain M14 work.
+certification. The manual last-page column break was inspected; recheck its balance
+after author metadata and the draft notice change. Submission PDF checks remain.
 
 ## Results and regeneration
 
@@ -54,17 +57,18 @@ Run that command from the repository root. It makes no model calls. The
 [M13 artifact guide](../../docs/research/artifact-guide.md) gives a second workflow:
 from the `main-0.2-artifact.3` archive alone, regenerate the original report,
 diagnostics, these four assets and their provenance manifest. A clean extraction
-passed byte-for-byte comparison on September 30. The archive and its reproduction
-receipt are local under `data/results/artifacts/`; the
+passed byte-for-byte comparison on September 30. The archive, checksum and
+reproduction receipt are [public GitHub release assets](https://github.com/rafaelmarins2003/multiagent-finance/releases/tag/main-0.2-artifact.3);
+anonymous downloads matched every original hash on October 4. The
 [validation record](../../docs/research/artifact-validation.md) gives their hashes
-and test limits. No public artifact URL or
-independent reproduction is claimed. The original report and frozen code remain
-unchanged.
+and test limits. Independent reproduction has not been performed. The manuscript
+cites the versioned release; use its attached artifact for the frozen source,
+since GitHub's automatic tag-source archives may contain earlier repository code.
 
 ## Venue and delivery target
 
 The [official ICIT 2027 author instructions](https://icit2027.ieee-ies.org/for_authors/),
-checked September 27, specify English, IEEE two-column format, six pages including
+rechecked October 4, specify English, IEEE two-column format, six pages including
 references, a 2 MB PDF limit, and single-blind review. The regular-paper deadline
 is October 12, 2026; the exact closing time and time zone still need confirmation.
 
@@ -90,28 +94,28 @@ and the final matrix is **not** a complete component-ablation experiment.
 | Endpoint and inference | [Metric dictionary](../../docs/research/metric-dictionary.md), [analysis plan, freeze clarification](../../docs/research/analysis-plan.md#9-freeze-clarification--2026-09-22) | Raw primary records; planned denominator; 38 portfolio clusters; twelve secondary tests |
 | Frozen source and operational deviations | [Execution record](../../docs/research/main-execution.md) and retained preflight/recovery records | Reconciled, with six failures and 40 unexecuted items retained; mutable hosted model tags |
 | Final effects, resources, counterfactual results | [M12 review](../../docs/research/main-review.md), [generated results](generated/results.md) | No established general architecture gain; citation sensitivity, representation ambiguity and unknown token totals disclosed |
-| Portable reproducibility and artifact URL | [M13 local candidate](../../docs/research/artifact-guide.md), public URL pending | Clean-extraction replay matches all paper assets; no third-party reproduction or public download yet |
+| Portable reproducibility and artifact URL | [M13 public release](https://github.com/rafaelmarins2003/multiagent-finance/releases/tag/main-0.2-artifact.3), [validation record](../../docs/research/artifact-validation.md) | Clean-extraction replay matches all paper assets; anonymous downloads pass checksum verification; no third-party reproduction |
 
 ## Original-review coverage
 
 | Concern | Response in this draft | Work still needed |
 |---|---|---|
-| Risk, suitability, and inconclusiveness mixed | Per-check states, evidence gaps, explicit allocation denominators | Interpret empirical error types after M12 |
-| Personalization promised but not tested | Policy/evidence interventions and profile-label invariance are distinguished | Report transitions with independent reference correctness; do not call label invariance personalized advice |
+| Risk, suitability, and inconclusiveness mixed | Per-check states, evidence gaps, explicit allocation denominators and error analysis | Comprehensive financial suitability remains untested |
+| Personalization promised but not tested | Policy/evidence interventions and profile-label invariance are distinguished and reported | Output transitions are not independent correctness or personalized advice |
 | Circular system-consensus reference | Rule-derived labels fixed independently of evaluated answers | State common-specification limits; no invented expert validation |
-| Unclear workload and provenance | Synthetic origin, holdings, dates, compositions, splits, seeds, and counts | Local M13 package contains manifests and replay instructions; publish a stable download before submission |
-| Missing external comparison/ablations | Original self-consistency and Self-Refine references; explicit adaptation details | Report final X1 comparison; identify pilot-only mechanism evidence without claiming final ablation coverage |
-| Confounded models and inference budgets | Homogeneous models, explicit settings, measured-token analysis | Report actual spend and uncertainty; no equal-budget superiority from B3h minus B1 alone |
-| No variability and unclear retries | Three repetitions, portfolio clustering, planned denominators, retained attempts | Reconcile the complete run and any recovery amendment before interpreting results |
-| Reliance on preprints and incorrect technique attribution | Nine peer-reviewed proceedings/journal references, including original self-consistency | Complete a focused final literature/venue-fit review |
-| Conflicting tables, unsupported general conclusions | New single manuscript, no reused legacy performance tables | Generate final assets from one audited analysis and check every claim |
+| Unclear workload and provenance | Synthetic origin, holdings, dates, compositions, splits, seeds, and counts | M13 public release contains manifests and replay instructions, and is cited in the manuscript |
+| Missing external comparison/ablations | Original self-consistency and Self-Refine references, explicit adaptations, final X1 results and pilot-only mechanisms identified | No exhaustive state-of-the-art comparison or complete final ablation coverage |
+| Confounded models and inference budgets | Homogeneous models, explicit settings and actual measured-token analysis | No equal-budget superiority from B3h minus B1 alone; missing token totals remain unknown |
+| No variability and unclear retries | Three repetitions, portfolio clustering, planned denominators, retained attempts and audited recovery amendment | Limited independent portfolio coverage and quota-related missingness remain |
+| Reliance on preprints and incorrect technique attribution | Eleven peer-reviewed research references, including original self-consistency and two domain works verified October 4 | Focused review, not an exhaustive novelty claim; industrial venue fit requires author judgment |
+| Conflicting tables, unsupported general conclusions | New single manuscript, generated assets from frozen analysis and technical claim audit | Final human author review remains |
 
 ## Next manuscript work
 
-M12 reconciliation, the complete numerical supplement, results text, abstract and
-empirical conclusion below are now drafted. Items 1–4 of the original checklist
-are recorded as completed in the M12 review. Items 5–8 remain open, together with
-the final audit of every prose claim against the generated evidence.
+M12 reconciliation, the numerical supplement, results, abstract and conclusion are
+audited in the [M14 review](../../docs/research/manuscript-audit.md). Items 1–5 and
+the focused literature review (item 7) are complete. Item 6 and final author/PDF
+preparation in item 8 remain. No experimental results or artifact assets changed.
 
 1. **Done.** Reconcile the operational closure of M12 and document any provider-quota recovery
    amendment before interpreting final quality. The September 27 delivery plan's
@@ -124,20 +128,21 @@ the final audit of every prose claim against the generated evidence.
    p-values, counterfactual tables, the state confusion matrix, gap/error slices,
    and verifier findings. Select compact main-paper displays by research question,
    keeping full prespecified reporting in the artifact. Do not omit unfavorable tests.
-4. **Drafted; final claim audit remains.** Replace `06-results.tex`, rewrite the abstract and conclusion from those results,
+4. **Technical audit done October 4; final author review remains.** Replace `06-results.tex`, rewrite the abstract and conclusion from those results,
    and integrate actual limitations/deviations. Do not infer quality from the live
    completion monitor or from the original paper's consensus aggregates.
-5. Publish the tested M13 archive at a stable artifact URL, cite its checksum, and
-   keep every displayed performance number tied to its regenerated assets. The
-   clean-extraction replay has passed locally; do not point reviewers to private
-   `data/results/` paths as if public.
+5. **Done October 4.** Published the tested M13 archive, checksum and replay receipt
+   at the versioned GitHub release. Server-side digests and anonymous downloads
+   match all three local originals. The paper cites the release and uses the
+   generated assets reproduced from it.
 6. Confirm authors, affiliation, author order, and any funding or acknowledgments.
    Recheck relevant publication requirements, including disclosure of writing
    assistance, before the final author review. No funding is assumed.
-7. Review the closest investor-constraint and financial recommendation literature
-   once more. The draft does not yet claim an exhaustive literature review or
-   novelty over every 2026 benchmark. Verify publisher status before adding newer
-   works such as Conv-FinRe; do not label an unverified preprint peer reviewed.
+7. **Done October 4.** Review the closest investor-constraint and financial
+   recommendation literature. Added Chawla et al. (EMNLP 2025 Industry) and
+   Conv-FinRe (SIGIR 2026), with publication metadata verified and task differences
+   explained. The draft does not claim an exhaustive review or novelty over every
+   2026 benchmark. Verification details and access limits are in the M14 audit.
 8. Fit the completed paper within six pages without altering IEEE margins or
    typography; verify PDF requirements, final references, all evidence links, and
    consistency between text, tables, and figures. Remove draft notices only then.
@@ -155,5 +160,13 @@ Primary sources checked September 27, 2026:
 - [ALCE, EMNLP 2023](https://aclanthology.org/2023.emnlp-main.398/).
 - [Selective Classification, NeurIPS 2017](https://proceedings.neurips.cc/paper_files/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html).
 - [Holm's original 1979 paper, university-hosted copy](https://www.ime.usp.br/~abe/lista/pdf4R8xPVzCnX.pdf).
+
+Domain additions verified October 4, 2026:
+
+- [Chawla et al., EMNLP 2025 Industry Track](https://aclanthology.org/2025.emnlp-industry.189/).
+- [Conv-FinRe, SIGIR 2026](https://doi.org/10.1145/3805712.3808658), via ACM's
+  [Crossref publication metadata](https://api.crossref.org/works/10.1145/3805712.3808658)
+  and the [authors' manuscript](https://arxiv.org/abs/2602.16990). The ACM landing
+  page returned 403; see the M14 audit for metadata/version distinctions.
 
 No previous manuscript bibliography or historical performance result is imported.
