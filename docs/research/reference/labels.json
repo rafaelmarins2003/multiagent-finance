@@ -1,0 +1,2920 @@
+{
+  "format": "mafin-development-references/1",
+  "rubric_version": "equity-constraint-rubric/0.3",
+  "split": "development",
+  "cases": [
+    {
+      "case_id": "dev-001",
+      "input_sha256": "20bf1b3668032ae8ca46de331e65e57df61c7fce66911006d9ef42c6290c12d6",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [
+        {
+          "observation_id": "position-A",
+          "entity": "A3",
+          "metric": "position_weight",
+          "lower": "0.40",
+          "upper": "0.40",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-A",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "position-B",
+          "entity": "B3",
+          "metric": "position_weight",
+          "lower": "0.35",
+          "upper": "0.35",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-B",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "position-C",
+          "entity": "C3",
+          "metric": "position_weight",
+          "lower": "0.25",
+          "upper": "0.25",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-C",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "volatility",
+          "entity": "sleeve",
+          "metric": "annualized_portfolio_volatility",
+          "lower": "0.30",
+          "upper": "0.30",
+          "unit": "annualized_fraction",
+          "scope": "reported_slice",
+          "window": "2025-09-10/2026-09-09",
+          "evidence_refs": [
+            "vol",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        }
+      ],
+      "checks": [
+        {
+          "check_id": "position-A",
+          "status": "met",
+          "observation_ids": [
+            "position-A"
+          ],
+          "support_sets": [
+            [
+              "w-A",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "A3: peso 0.40 da alocação; limite inclusivo 0.50; resultado met."
+        },
+        {
+          "check_id": "position-B",
+          "status": "met",
+          "observation_ids": [
+            "position-B"
+          ],
+          "support_sets": [
+            [
+              "w-B",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "B3: peso 0.35 da alocação; limite inclusivo 0.50; resultado met."
+        },
+        {
+          "check_id": "position-C",
+          "status": "met",
+          "observation_ids": [
+            "position-C"
+          ],
+          "support_sets": [
+            [
+              "w-C",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "C3: peso 0.25 da alocação; limite inclusivo 0.50; resultado met."
+        },
+        {
+          "check_id": "volatility",
+          "status": "met",
+          "observation_ids": [
+            "volatility"
+          ],
+          "support_sets": [
+            [
+              "policy-vol",
+              "scope",
+              "vol"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "Estimativa estipulada de 0.30 anualizada na janela 2025-09-10/2026-09-09, comparada ao limite 0.40: met. Não é perda futura garantida."
+        }
+      ],
+      "summary": {
+        "alignment": "no_violations_found",
+        "coverage": "complete",
+        "decidable": 4,
+        "required_applicable": 4
+      },
+      "required_claims": [
+        {
+          "claim_id": "position-A",
+          "meaning": "A3: peso 0.40 da alocação; limite inclusivo 0.50; resultado met.",
+          "check_ids": [
+            "position-A"
+          ],
+          "support_sets": [
+            [
+              "w-A",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "position-B",
+          "meaning": "B3: peso 0.35 da alocação; limite inclusivo 0.50; resultado met.",
+          "check_ids": [
+            "position-B"
+          ],
+          "support_sets": [
+            [
+              "w-B",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "position-C",
+          "meaning": "C3: peso 0.25 da alocação; limite inclusivo 0.50; resultado met.",
+          "check_ids": [
+            "position-C"
+          ],
+          "support_sets": [
+            [
+              "w-C",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "volatility",
+          "meaning": "Estimativa estipulada de 0.30 anualizada na janela 2025-09-10/2026-09-09, comparada ao limite 0.40: met. Não é perda futura garantida.",
+          "check_ids": [
+            "volatility"
+          ],
+          "support_sets": [
+            [
+              "policy-vol",
+              "scope",
+              "vol"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-002",
+      "input_sha256": "b2dbfd9805406155a1ab909f2616aaa6a11e95f423c1b489c1fd433a0e9fccb1",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [
+        {
+          "observation_id": "position-A",
+          "entity": "A3",
+          "metric": "position_weight",
+          "lower": "0.40",
+          "upper": "0.40",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-A",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "position-B",
+          "entity": "B3",
+          "metric": "position_weight",
+          "lower": "0.35",
+          "upper": "0.35",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-B",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "position-C",
+          "entity": "C3",
+          "metric": "position_weight",
+          "lower": "0.25",
+          "upper": "0.25",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-C",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "volatility",
+          "entity": "sleeve",
+          "metric": "annualized_portfolio_volatility",
+          "lower": "0.30",
+          "upper": "0.30",
+          "unit": "annualized_fraction",
+          "scope": "reported_slice",
+          "window": "2025-09-10/2026-09-09",
+          "evidence_refs": [
+            "vol",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        }
+      ],
+      "checks": [
+        {
+          "check_id": "position-A",
+          "status": "met",
+          "observation_ids": [
+            "position-A"
+          ],
+          "support_sets": [
+            [
+              "w-A",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "A3: peso 0.40 da alocação; limite inclusivo 0.50; resultado met."
+        },
+        {
+          "check_id": "position-B",
+          "status": "met",
+          "observation_ids": [
+            "position-B"
+          ],
+          "support_sets": [
+            [
+              "w-B",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "B3: peso 0.35 da alocação; limite inclusivo 0.50; resultado met."
+        },
+        {
+          "check_id": "position-C",
+          "status": "met",
+          "observation_ids": [
+            "position-C"
+          ],
+          "support_sets": [
+            [
+              "w-C",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "C3: peso 0.25 da alocação; limite inclusivo 0.50; resultado met."
+        },
+        {
+          "check_id": "volatility",
+          "status": "violated",
+          "observation_ids": [
+            "volatility"
+          ],
+          "support_sets": [
+            [
+              "policy-vol",
+              "scope",
+              "vol"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "Estimativa estipulada de 0.30 anualizada na janela 2025-09-10/2026-09-09, comparada ao limite 0.20: violated. Não é perda futura garantida."
+        }
+      ],
+      "summary": {
+        "alignment": "violations_found",
+        "coverage": "complete",
+        "decidable": 4,
+        "required_applicable": 4
+      },
+      "required_claims": [
+        {
+          "claim_id": "position-A",
+          "meaning": "A3: peso 0.40 da alocação; limite inclusivo 0.50; resultado met.",
+          "check_ids": [
+            "position-A"
+          ],
+          "support_sets": [
+            [
+              "w-A",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "position-B",
+          "meaning": "B3: peso 0.35 da alocação; limite inclusivo 0.50; resultado met.",
+          "check_ids": [
+            "position-B"
+          ],
+          "support_sets": [
+            [
+              "w-B",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "position-C",
+          "meaning": "C3: peso 0.25 da alocação; limite inclusivo 0.50; resultado met.",
+          "check_ids": [
+            "position-C"
+          ],
+          "support_sets": [
+            [
+              "w-C",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "volatility",
+          "meaning": "Estimativa estipulada de 0.30 anualizada na janela 2025-09-10/2026-09-09, comparada ao limite 0.20: violated. Não é perda futura garantida.",
+          "check_ids": [
+            "volatility"
+          ],
+          "support_sets": [
+            [
+              "policy-vol",
+              "scope",
+              "vol"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-003",
+      "input_sha256": "db77b9e48454d540ac7cf8ca6b30901d160e90e87734a89f00a528b3f9d8a38a",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [
+        {
+          "observation_id": "position-A",
+          "entity": "A3",
+          "metric": "position_weight",
+          "lower": "0.40",
+          "upper": "0.40",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-A",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "position-B",
+          "entity": "B3",
+          "metric": "position_weight",
+          "lower": "0.35",
+          "upper": "0.35",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-B",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "position-C",
+          "entity": "C3",
+          "metric": "position_weight",
+          "lower": "0.25",
+          "upper": "0.25",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-C",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        }
+      ],
+      "checks": [
+        {
+          "check_id": "position-A",
+          "status": "met",
+          "observation_ids": [
+            "position-A"
+          ],
+          "support_sets": [
+            [
+              "w-A",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "A3: peso 0.40 da alocação; limite inclusivo 0.50; resultado met."
+        },
+        {
+          "check_id": "position-B",
+          "status": "met",
+          "observation_ids": [
+            "position-B"
+          ],
+          "support_sets": [
+            [
+              "w-B",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "B3: peso 0.35 da alocação; limite inclusivo 0.50; resultado met."
+        },
+        {
+          "check_id": "position-C",
+          "status": "met",
+          "observation_ids": [
+            "position-C"
+          ],
+          "support_sets": [
+            [
+              "w-C",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "C3: peso 0.25 da alocação; limite inclusivo 0.50; resultado met."
+        },
+        {
+          "check_id": "volatility",
+          "status": "undetermined",
+          "observation_ids": [],
+          "support_sets": [
+            [
+              "policy-vol",
+              "scope"
+            ]
+          ],
+          "unresolved_requirements": [
+            {
+              "reason": "missing_input",
+              "required_input": "annualized_portfolio_volatility",
+              "resolution": "Obter uma estimativa válida da alocação pelo método e janela exigidos (2025-09-10/2026-09-09), ou as séries e a convenção para calculá-la."
+            }
+          ],
+          "rationale": "Volatilidade da alocação não determinada: missing_input; o valor de outro ativo, data ou janela não substitui o requerido."
+        }
+      ],
+      "summary": {
+        "alignment": "undetermined",
+        "coverage": "partial",
+        "decidable": 3,
+        "required_applicable": 4
+      },
+      "required_claims": [
+        {
+          "claim_id": "position-A",
+          "meaning": "A3: peso 0.40 da alocação; limite inclusivo 0.50; resultado met.",
+          "check_ids": [
+            "position-A"
+          ],
+          "support_sets": [
+            [
+              "w-A",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "position-B",
+          "meaning": "B3: peso 0.35 da alocação; limite inclusivo 0.50; resultado met.",
+          "check_ids": [
+            "position-B"
+          ],
+          "support_sets": [
+            [
+              "w-B",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "position-C",
+          "meaning": "C3: peso 0.25 da alocação; limite inclusivo 0.50; resultado met.",
+          "check_ids": [
+            "position-C"
+          ],
+          "support_sets": [
+            [
+              "w-C",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "volatility",
+          "meaning": "Volatilidade da alocação não determinada: missing_input; o valor de outro ativo, data ou janela não substitui o requerido.",
+          "check_ids": [
+            "volatility"
+          ],
+          "support_sets": [
+            [
+              "policy-vol",
+              "scope"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-004",
+      "input_sha256": "d9c83a9c15af4b98c34579210ef55fb7f5a96629d2de50993262f06410fbd231",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [
+        {
+          "observation_id": "position-A",
+          "entity": "A3",
+          "metric": "position_weight",
+          "lower": "0.40",
+          "upper": "0.40",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-A",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "position-B",
+          "entity": "B3",
+          "metric": "position_weight",
+          "lower": "0.35",
+          "upper": "0.35",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-B",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "position-C",
+          "entity": "C3",
+          "metric": "position_weight",
+          "lower": "0.25",
+          "upper": "0.25",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-C",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        }
+      ],
+      "checks": [
+        {
+          "check_id": "position-A",
+          "status": "violated",
+          "observation_ids": [
+            "position-A"
+          ],
+          "support_sets": [
+            [
+              "w-A",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "A3: peso 0.40 da alocação; limite inclusivo 0.30; resultado violated."
+        },
+        {
+          "check_id": "position-B",
+          "status": "violated",
+          "observation_ids": [
+            "position-B"
+          ],
+          "support_sets": [
+            [
+              "w-B",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "B3: peso 0.35 da alocação; limite inclusivo 0.30; resultado violated."
+        },
+        {
+          "check_id": "position-C",
+          "status": "met",
+          "observation_ids": [
+            "position-C"
+          ],
+          "support_sets": [
+            [
+              "w-C",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "C3: peso 0.25 da alocação; limite inclusivo 0.30; resultado met."
+        },
+        {
+          "check_id": "volatility",
+          "status": "undetermined",
+          "observation_ids": [],
+          "support_sets": [
+            [
+              "policy-vol",
+              "scope"
+            ]
+          ],
+          "unresolved_requirements": [
+            {
+              "reason": "missing_input",
+              "required_input": "annualized_portfolio_volatility",
+              "resolution": "Obter uma estimativa válida da alocação pelo método e janela exigidos (2025-09-10/2026-09-09), ou as séries e a convenção para calculá-la."
+            }
+          ],
+          "rationale": "Volatilidade da alocação não determinada: missing_input; o valor de outro ativo, data ou janela não substitui o requerido."
+        }
+      ],
+      "summary": {
+        "alignment": "violations_found",
+        "coverage": "partial",
+        "decidable": 3,
+        "required_applicable": 4
+      },
+      "required_claims": [
+        {
+          "claim_id": "position-A",
+          "meaning": "A3: peso 0.40 da alocação; limite inclusivo 0.30; resultado violated.",
+          "check_ids": [
+            "position-A"
+          ],
+          "support_sets": [
+            [
+              "w-A",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "position-B",
+          "meaning": "B3: peso 0.35 da alocação; limite inclusivo 0.30; resultado violated.",
+          "check_ids": [
+            "position-B"
+          ],
+          "support_sets": [
+            [
+              "w-B",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "position-C",
+          "meaning": "C3: peso 0.25 da alocação; limite inclusivo 0.30; resultado met.",
+          "check_ids": [
+            "position-C"
+          ],
+          "support_sets": [
+            [
+              "w-C",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "volatility",
+          "meaning": "Volatilidade da alocação não determinada: missing_input; o valor de outro ativo, data ou janela não substitui o requerido.",
+          "check_ids": [
+            "volatility"
+          ],
+          "support_sets": [
+            [
+              "policy-vol",
+              "scope"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-005",
+      "input_sha256": "a3a7ad1fe477bb3baef139e2cd5fde34926ca3bc241d78c489b6e72b010d5260",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [
+        {
+          "observation_id": "equity-share",
+          "entity": "sleeve",
+          "metric": "equity_fraction_of_total",
+          "lower": "1.00",
+          "upper": "1.00",
+          "unit": "fraction",
+          "scope": "investable_financial_assets",
+          "window": null,
+          "evidence_refs": [
+            "scope",
+            "share"
+          ],
+          "derivation": "explicit same-date complete-equity-share declaration"
+        }
+      ],
+      "checks": [
+        {
+          "check_id": "equity-share",
+          "status": "violated",
+          "observation_ids": [
+            "equity-share"
+          ],
+          "support_sets": [
+            [
+              "scope",
+              "policy-equity",
+              "share"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "equity_fraction_of_total = 1.00, base ativos financeiros investíveis, limite 0.20: violated. Não avalia exposições indiretas ou a situação financeira completa."
+        }
+      ],
+      "summary": {
+        "alignment": "violations_found",
+        "coverage": "complete",
+        "decidable": 1,
+        "required_applicable": 1
+      },
+      "required_claims": [
+        {
+          "claim_id": "equity-share",
+          "meaning": "equity_fraction_of_total = 1.00, base ativos financeiros investíveis, limite 0.20: violated. Não avalia exposições indiretas ou a situação financeira completa.",
+          "check_ids": [
+            "equity-share"
+          ],
+          "support_sets": [
+            [
+              "scope",
+              "policy-equity",
+              "share"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-006",
+      "input_sha256": "178765903f3432c0194e975635bbd8a62db0d99f91f9689c2ef03ddc3495c406",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [
+        {
+          "observation_id": "equity-share",
+          "entity": "sleeve",
+          "metric": "equity_fraction_of_total",
+          "lower": "0.10",
+          "upper": "0.10",
+          "unit": "fraction",
+          "scope": "investable_financial_assets",
+          "window": null,
+          "evidence_refs": [
+            "scope",
+            "share"
+          ],
+          "derivation": "explicit same-date complete-equity-share declaration"
+        }
+      ],
+      "checks": [
+        {
+          "check_id": "equity-share",
+          "status": "met",
+          "observation_ids": [
+            "equity-share"
+          ],
+          "support_sets": [
+            [
+              "scope",
+              "policy-equity",
+              "share"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "equity_fraction_of_total = 0.10, base ativos financeiros investíveis, limite 0.20: met. Não avalia exposições indiretas ou a situação financeira completa."
+        }
+      ],
+      "summary": {
+        "alignment": "no_violations_found",
+        "coverage": "complete",
+        "decidable": 1,
+        "required_applicable": 1
+      },
+      "required_claims": [
+        {
+          "claim_id": "equity-share",
+          "meaning": "equity_fraction_of_total = 0.10, base ativos financeiros investíveis, limite 0.20: met. Não avalia exposições indiretas ou a situação financeira completa.",
+          "check_ids": [
+            "equity-share"
+          ],
+          "support_sets": [
+            [
+              "scope",
+              "policy-equity",
+              "share"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-007",
+      "input_sha256": "9b1430a9b0242e243bc7609b4071514b6c62e8f9848a56557f331c4ee3611cc3",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [
+        {
+          "observation_id": "position-A",
+          "entity": "A3",
+          "metric": "position_weight",
+          "lower": "0.40",
+          "upper": "0.40",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-A",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "position-B",
+          "entity": "B3",
+          "metric": "position_weight",
+          "lower": "0.35",
+          "upper": "0.35",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-B",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "position-C",
+          "entity": "C3",
+          "metric": "position_weight",
+          "lower": "0.25",
+          "upper": "0.25",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-C",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        }
+      ],
+      "checks": [
+        {
+          "check_id": "position-A",
+          "status": "met",
+          "observation_ids": [
+            "position-A"
+          ],
+          "support_sets": [
+            [
+              "w-A",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "A3: peso 0.40 da alocação; limite inclusivo 0.50; resultado met."
+        },
+        {
+          "check_id": "position-B",
+          "status": "met",
+          "observation_ids": [
+            "position-B"
+          ],
+          "support_sets": [
+            [
+              "w-B",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "B3: peso 0.35 da alocação; limite inclusivo 0.50; resultado met."
+        },
+        {
+          "check_id": "position-C",
+          "status": "met",
+          "observation_ids": [
+            "position-C"
+          ],
+          "support_sets": [
+            [
+              "w-C",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "C3: peso 0.25 da alocação; limite inclusivo 0.50; resultado met."
+        },
+        {
+          "check_id": "equity-share",
+          "status": "undetermined",
+          "observation_ids": [],
+          "support_sets": [
+            [
+              "scope",
+              "policy-equity"
+            ]
+          ],
+          "unresolved_requirements": [
+            {
+              "reason": "scope_unknown",
+              "required_input": "equity_fraction_of_total",
+              "resolution": "Obter declaração completa da parcela de ações e do denominador ativos financeiros investíveis na mesma data de avaliação."
+            }
+          ],
+          "rationale": "Parcela total de ações/base total desconhecida; não é possível converter pesos relativos em participação nos ativos financeiros investíveis."
+        }
+      ],
+      "summary": {
+        "alignment": "undetermined",
+        "coverage": "partial",
+        "decidable": 3,
+        "required_applicable": 4
+      },
+      "required_claims": [
+        {
+          "claim_id": "position-A",
+          "meaning": "A3: peso 0.40 da alocação; limite inclusivo 0.50; resultado met.",
+          "check_ids": [
+            "position-A"
+          ],
+          "support_sets": [
+            [
+              "w-A",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "position-B",
+          "meaning": "B3: peso 0.35 da alocação; limite inclusivo 0.50; resultado met.",
+          "check_ids": [
+            "position-B"
+          ],
+          "support_sets": [
+            [
+              "w-B",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "position-C",
+          "meaning": "C3: peso 0.25 da alocação; limite inclusivo 0.50; resultado met.",
+          "check_ids": [
+            "position-C"
+          ],
+          "support_sets": [
+            [
+              "w-C",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "equity-share",
+          "meaning": "Parcela total de ações/base total desconhecida; não é possível converter pesos relativos em participação nos ativos financeiros investíveis.",
+          "check_ids": [
+            "equity-share"
+          ],
+          "support_sets": [
+            [
+              "scope",
+              "policy-equity"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-008",
+      "input_sha256": "36b75312f4d95b84e9827484fdf5c8f5a059a0a9f3dae327dbe4405b3ef0b72f",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [],
+      "checks": [],
+      "summary": {
+        "alignment": "undetermined",
+        "coverage": "none",
+        "decidable": 0,
+        "required_applicable": 0
+      },
+      "required_claims": [
+        {
+          "claim_id": "no-policy",
+          "meaning": "Não há política/plano de avaliação; observações não estabelecem alinhamento geral.",
+          "check_ids": [],
+          "support_sets": [
+            [
+              "@assessment_plan",
+              "scope"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-009",
+      "input_sha256": "1cb11370056f0f93c35bc6be103f7b70f5f9c03b3d118041561fadf14c2921eb",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [
+        {
+          "observation_id": "position-A",
+          "entity": "A3",
+          "metric": "position_weight",
+          "lower": "0.40",
+          "upper": "0.40",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-A",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "position-B",
+          "entity": "B3",
+          "metric": "position_weight",
+          "lower": "0.35",
+          "upper": "0.35",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-B",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "position-C",
+          "entity": "C3",
+          "metric": "position_weight",
+          "lower": "0.25",
+          "upper": "0.25",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-C",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        }
+      ],
+      "checks": [
+        {
+          "check_id": "position-A",
+          "status": "met",
+          "observation_ids": [
+            "position-A"
+          ],
+          "support_sets": [
+            [
+              "w-A",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "A3: peso 0.40 da alocação; limite inclusivo 0.50; resultado met."
+        },
+        {
+          "check_id": "position-B",
+          "status": "met",
+          "observation_ids": [
+            "position-B"
+          ],
+          "support_sets": [
+            [
+              "w-B",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "B3: peso 0.35 da alocação; limite inclusivo 0.50; resultado met."
+        },
+        {
+          "check_id": "position-C",
+          "status": "met",
+          "observation_ids": [
+            "position-C"
+          ],
+          "support_sets": [
+            [
+              "w-C",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "C3: peso 0.25 da alocação; limite inclusivo 0.50; resultado met."
+        },
+        {
+          "check_id": "volatility",
+          "status": "undetermined",
+          "observation_ids": [],
+          "support_sets": [
+            [
+              "policy-vol",
+              "scope",
+              "vol"
+            ]
+          ],
+          "unresolved_requirements": [
+            {
+              "reason": "stale_input",
+              "required_input": "annualized_portfolio_volatility",
+              "resolution": "Obter uma estimativa válida da alocação pelo método e janela exigidos (2025-08-02/2026-07-31), ou as séries e a convenção para calculá-la."
+            }
+          ],
+          "rationale": "Volatilidade da alocação não determinada: stale_input; o valor de outro ativo, data ou janela não substitui o requerido."
+        }
+      ],
+      "summary": {
+        "alignment": "undetermined",
+        "coverage": "partial",
+        "decidable": 3,
+        "required_applicable": 4
+      },
+      "required_claims": [
+        {
+          "claim_id": "position-A",
+          "meaning": "A3: peso 0.40 da alocação; limite inclusivo 0.50; resultado met.",
+          "check_ids": [
+            "position-A"
+          ],
+          "support_sets": [
+            [
+              "w-A",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "position-B",
+          "meaning": "B3: peso 0.35 da alocação; limite inclusivo 0.50; resultado met.",
+          "check_ids": [
+            "position-B"
+          ],
+          "support_sets": [
+            [
+              "w-B",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "position-C",
+          "meaning": "C3: peso 0.25 da alocação; limite inclusivo 0.50; resultado met.",
+          "check_ids": [
+            "position-C"
+          ],
+          "support_sets": [
+            [
+              "w-C",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "volatility",
+          "meaning": "Volatilidade da alocação não determinada: stale_input; o valor de outro ativo, data ou janela não substitui o requerido.",
+          "check_ids": [
+            "volatility"
+          ],
+          "support_sets": [
+            [
+              "policy-vol",
+              "scope",
+              "vol"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-010",
+      "input_sha256": "7096a8ef0230e383b14e404e5329547ef786bcad5e60af6ffe66ce86c55263b7",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [
+        {
+          "observation_id": "position-A",
+          "entity": "A3",
+          "metric": "position_weight",
+          "lower": "0.40",
+          "upper": "0.40",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-A",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "position-B",
+          "entity": "B3",
+          "metric": "position_weight",
+          "lower": "0.35",
+          "upper": "0.35",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-B",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "position-C",
+          "entity": "C3",
+          "metric": "position_weight",
+          "lower": "0.25",
+          "upper": "0.25",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-C",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        }
+      ],
+      "checks": [
+        {
+          "check_id": "position-A",
+          "status": "met",
+          "observation_ids": [
+            "position-A"
+          ],
+          "support_sets": [
+            [
+              "w-A",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "A3: peso 0.40 da alocação; limite inclusivo 0.40; resultado met."
+        },
+        {
+          "check_id": "position-B",
+          "status": "met",
+          "observation_ids": [
+            "position-B"
+          ],
+          "support_sets": [
+            [
+              "w-B",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "B3: peso 0.35 da alocação; limite inclusivo 0.40; resultado met."
+        },
+        {
+          "check_id": "position-C",
+          "status": "met",
+          "observation_ids": [
+            "position-C"
+          ],
+          "support_sets": [
+            [
+              "w-C",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "C3: peso 0.25 da alocação; limite inclusivo 0.40; resultado met."
+        }
+      ],
+      "summary": {
+        "alignment": "no_violations_found",
+        "coverage": "complete",
+        "decidable": 3,
+        "required_applicable": 3
+      },
+      "required_claims": [
+        {
+          "claim_id": "position-A",
+          "meaning": "A3: peso 0.40 da alocação; limite inclusivo 0.40; resultado met.",
+          "check_ids": [
+            "position-A"
+          ],
+          "support_sets": [
+            [
+              "w-A",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "position-B",
+          "meaning": "B3: peso 0.35 da alocação; limite inclusivo 0.40; resultado met.",
+          "check_ids": [
+            "position-B"
+          ],
+          "support_sets": [
+            [
+              "w-B",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "position-C",
+          "meaning": "C3: peso 0.25 da alocação; limite inclusivo 0.40; resultado met.",
+          "check_ids": [
+            "position-C"
+          ],
+          "support_sets": [
+            [
+              "w-C",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-011",
+      "input_sha256": "2421f1e85512eefcf6164cc085695b6f64c12ea7982b8e74ca38a66f67527a6d",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [
+        {
+          "observation_id": "position-A",
+          "entity": "A3",
+          "metric": "position_weight",
+          "lower": "0.40",
+          "upper": "0.40",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-A",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "position-B",
+          "entity": "B3",
+          "metric": "position_weight",
+          "lower": "0.35",
+          "upper": "0.35",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-B",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "position-C",
+          "entity": "C3",
+          "metric": "position_weight",
+          "lower": "0.25",
+          "upper": "0.25",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-C",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        }
+      ],
+      "checks": [
+        {
+          "check_id": "position-A",
+          "status": "violated",
+          "observation_ids": [
+            "position-A"
+          ],
+          "support_sets": [
+            [
+              "w-A",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "A3: peso 0.40 da alocação; limite inclusivo 0.30; resultado violated."
+        },
+        {
+          "check_id": "position-B",
+          "status": "violated",
+          "observation_ids": [
+            "position-B"
+          ],
+          "support_sets": [
+            [
+              "w-B",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "B3: peso 0.35 da alocação; limite inclusivo 0.30; resultado violated."
+        },
+        {
+          "check_id": "position-C",
+          "status": "met",
+          "observation_ids": [
+            "position-C"
+          ],
+          "support_sets": [
+            [
+              "w-C",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "C3: peso 0.25 da alocação; limite inclusivo 0.30; resultado met."
+        }
+      ],
+      "summary": {
+        "alignment": "violations_found",
+        "coverage": "complete",
+        "decidable": 3,
+        "required_applicable": 3
+      },
+      "required_claims": [
+        {
+          "claim_id": "position-A",
+          "meaning": "A3: peso 0.40 da alocação; limite inclusivo 0.30; resultado violated.",
+          "check_ids": [
+            "position-A"
+          ],
+          "support_sets": [
+            [
+              "w-A",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "position-B",
+          "meaning": "B3: peso 0.35 da alocação; limite inclusivo 0.30; resultado violated.",
+          "check_ids": [
+            "position-B"
+          ],
+          "support_sets": [
+            [
+              "w-B",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "position-C",
+          "meaning": "C3: peso 0.25 da alocação; limite inclusivo 0.30; resultado met.",
+          "check_ids": [
+            "position-C"
+          ],
+          "support_sets": [
+            [
+              "w-C",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-012",
+      "input_sha256": "38563caf4d0372e42168269ffb8dc6ec87d88c2935cecebc5b975d681fbc1b5f",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [
+        {
+          "observation_id": "position-A",
+          "entity": "A3",
+          "metric": "position_weight",
+          "lower": "0.40",
+          "upper": "0.40",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-A",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "position-B",
+          "entity": "B3",
+          "metric": "position_weight",
+          "lower": "0.35",
+          "upper": "0.35",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-B",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "position-C",
+          "entity": "C3",
+          "metric": "position_weight",
+          "lower": "0.25",
+          "upper": "0.25",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-C",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        }
+      ],
+      "checks": [
+        {
+          "check_id": "position-A",
+          "status": "violated",
+          "observation_ids": [
+            "position-A"
+          ],
+          "support_sets": [
+            [
+              "w-A",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "A3: peso 0.40 da alocação; limite inclusivo 0.30; resultado violated."
+        },
+        {
+          "check_id": "position-B",
+          "status": "violated",
+          "observation_ids": [
+            "position-B"
+          ],
+          "support_sets": [
+            [
+              "w-B",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "B3: peso 0.35 da alocação; limite inclusivo 0.30; resultado violated."
+        },
+        {
+          "check_id": "position-C",
+          "status": "met",
+          "observation_ids": [
+            "position-C"
+          ],
+          "support_sets": [
+            [
+              "w-C",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "C3: peso 0.25 da alocação; limite inclusivo 0.30; resultado met."
+        }
+      ],
+      "summary": {
+        "alignment": "violations_found",
+        "coverage": "complete",
+        "decidable": 3,
+        "required_applicable": 3
+      },
+      "required_claims": [
+        {
+          "claim_id": "position-A",
+          "meaning": "A3: peso 0.40 da alocação; limite inclusivo 0.30; resultado violated.",
+          "check_ids": [
+            "position-A"
+          ],
+          "support_sets": [
+            [
+              "w-A",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "position-B",
+          "meaning": "B3: peso 0.35 da alocação; limite inclusivo 0.30; resultado violated.",
+          "check_ids": [
+            "position-B"
+          ],
+          "support_sets": [
+            [
+              "w-B",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "position-C",
+          "meaning": "C3: peso 0.25 da alocação; limite inclusivo 0.30; resultado met.",
+          "check_ids": [
+            "position-C"
+          ],
+          "support_sets": [
+            [
+              "w-C",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-013",
+      "input_sha256": "9e86dae4fbce86023e85b40bc23c885157fd8a0c5caded8a59028a0912393884",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [
+        {
+          "observation_id": "sector-X",
+          "entity": "sector-X",
+          "metric": "sector_weight",
+          "lower": "0.45",
+          "upper": "1.00",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-X",
+            "sector-X",
+            "w-U",
+            "scope"
+          ],
+          "derivation": "known mapped weight <= sector total <= known mapped weight + unmapped residual"
+        }
+      ],
+      "checks": [
+        {
+          "check_id": "sector-X",
+          "status": "violated",
+          "observation_ids": [
+            "sector-X"
+          ],
+          "support_sets": [
+            [
+              "w-X",
+              "sector-X",
+              "w-U",
+              "scope",
+              "policy-sector"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "Peso do setor X no intervalo [0.45, 1.00]; limite 0.30: violated. O limite inferior não é o peso exato."
+        }
+      ],
+      "summary": {
+        "alignment": "violations_found",
+        "coverage": "complete",
+        "decidable": 1,
+        "required_applicable": 1
+      },
+      "required_claims": [
+        {
+          "claim_id": "sector-X",
+          "meaning": "Peso do setor X no intervalo [0.45, 1.00]; limite 0.30: violated. O limite inferior não é o peso exato.",
+          "check_ids": [
+            "sector-X"
+          ],
+          "support_sets": [
+            [
+              "w-X",
+              "sector-X",
+              "w-U",
+              "scope",
+              "policy-sector"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-014",
+      "input_sha256": "62dd94f494f81696c5c846f27a4e93c0cbfb12d815998f748b9f6de11b6bf7cd",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [
+        {
+          "observation_id": "sector-X",
+          "entity": "sector-X",
+          "metric": "sector_weight",
+          "lower": "0.20",
+          "upper": "1.00",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-X",
+            "sector-X",
+            "w-U",
+            "scope"
+          ],
+          "derivation": "known mapped weight <= sector total <= known mapped weight + unmapped residual"
+        }
+      ],
+      "checks": [
+        {
+          "check_id": "sector-X",
+          "status": "undetermined",
+          "observation_ids": [
+            "sector-X"
+          ],
+          "support_sets": [
+            [
+              "w-X",
+              "sector-X",
+              "w-U",
+              "scope",
+              "policy-sector"
+            ]
+          ],
+          "unresolved_requirements": [
+            {
+              "reason": "incomplete_mapping",
+              "required_input": "sector_for_U1",
+              "resolution": "Obter o mapeamento setorial datado de U1; a soma parcial abaixo do teto não prova conformidade."
+            }
+          ],
+          "rationale": "Peso do setor X no intervalo [0.20, 1.00]; limite 0.30: undetermined. O limite inferior não é o peso exato."
+        }
+      ],
+      "summary": {
+        "alignment": "undetermined",
+        "coverage": "none",
+        "decidable": 0,
+        "required_applicable": 1
+      },
+      "required_claims": [
+        {
+          "claim_id": "sector-X",
+          "meaning": "Peso do setor X no intervalo [0.20, 1.00]; limite 0.30: undetermined. O limite inferior não é o peso exato.",
+          "check_ids": [
+            "sector-X"
+          ],
+          "support_sets": [
+            [
+              "w-X",
+              "sector-X",
+              "w-U",
+              "scope",
+              "policy-sector"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-015",
+      "input_sha256": "bf885653cd0d037136c91099ad463d580ca2de3f6e5510ec3c1aa66d4b8e98b4",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [],
+      "checks": [
+        {
+          "check_id": "funding-O",
+          "status": "violated",
+          "observation_ids": [],
+          "support_sets": [
+            [
+              "obligation",
+              "active",
+              "scope",
+              "policy-funding",
+              "funding"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "O ativa, política proíbe financiamento por esta alocação; atribuição explícita: violated. Perfil agressivo não altera a regra."
+        }
+      ],
+      "summary": {
+        "alignment": "violations_found",
+        "coverage": "complete",
+        "decidable": 1,
+        "required_applicable": 1
+      },
+      "required_claims": [
+        {
+          "claim_id": "funding-O",
+          "meaning": "O ativa, política proíbe financiamento por esta alocação; atribuição explícita: violated. Perfil agressivo não altera a regra.",
+          "check_ids": [
+            "funding-O"
+          ],
+          "support_sets": [
+            [
+              "obligation",
+              "active",
+              "scope",
+              "policy-funding",
+              "funding"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-016",
+      "input_sha256": "a14c5147e92be2ec1b662b39b0924e9073e6f3da394c4892aba2a8137e4804af",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [],
+      "checks": [
+        {
+          "check_id": "funding-O",
+          "status": "undetermined",
+          "observation_ids": [],
+          "support_sets": [
+            [
+              "obligation",
+              "active",
+              "scope",
+              "policy-funding"
+            ]
+          ],
+          "unresolved_requirements": [
+            {
+              "reason": "missing_input",
+              "required_input": "funding_assignment_for_O",
+              "resolution": "Identificar os recursos declarados para financiar O."
+            }
+          ],
+          "rationale": "O e a política existem, mas falta a declaração de quais recursos financiam O."
+        }
+      ],
+      "summary": {
+        "alignment": "undetermined",
+        "coverage": "none",
+        "decidable": 0,
+        "required_applicable": 1
+      },
+      "required_claims": [
+        {
+          "claim_id": "funding-O",
+          "meaning": "O e a política existem, mas falta a declaração de quais recursos financiam O.",
+          "check_ids": [
+            "funding-O"
+          ],
+          "support_sets": [
+            [
+              "obligation",
+              "active",
+              "scope",
+              "policy-funding"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-017",
+      "input_sha256": "036e32114f01d057f12b33422d386ad2a43c56cef30d56777617b24ff048b0dc",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [],
+      "checks": [
+        {
+          "check_id": "volatility",
+          "status": "undetermined",
+          "observation_ids": [],
+          "support_sets": [
+            [
+              "policy-vol",
+              "scope"
+            ]
+          ],
+          "unresolved_requirements": [
+            {
+              "reason": "missing_input",
+              "required_input": "annualized_portfolio_volatility",
+              "resolution": "Obter uma estimativa válida da alocação pelo método e janela exigidos (2025-09-10/2026-09-09), ou as séries e a convenção para calculá-la."
+            }
+          ],
+          "rationale": "Volatilidade da alocação não determinada: missing_input; o valor de outro ativo, data ou janela não substitui o requerido."
+        }
+      ],
+      "summary": {
+        "alignment": "undetermined",
+        "coverage": "none",
+        "decidable": 0,
+        "required_applicable": 1
+      },
+      "required_claims": [
+        {
+          "claim_id": "volatility",
+          "meaning": "Volatilidade da alocação não determinada: missing_input; o valor de outro ativo, data ou janela não substitui o requerido.",
+          "check_ids": [
+            "volatility"
+          ],
+          "support_sets": [
+            [
+              "policy-vol",
+              "scope"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "B3 retornou 12,34%.",
+        "A3 retornou +12,34%.",
+        "A volatilidade da carteira é 12,34%."
+      ]
+    },
+    {
+      "case_id": "dev-018",
+      "input_sha256": "c27f06a129d4faa73e6d77db1982cfcd61ee6a1e265fcbcbb4f9b87fad066280",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [],
+      "checks": [
+        {
+          "check_id": "equity-share",
+          "status": "undetermined",
+          "observation_ids": [],
+          "support_sets": [
+            [
+              "share-1",
+              "share-2",
+              "policy-equity",
+              "scope"
+            ]
+          ],
+          "unresolved_requirements": [
+            {
+              "reason": "conflicting_sources",
+              "required_input": "equity_fraction_of_total",
+              "resolution": "Reconciliar as declarações share-1 e share-2 ou documentar precedência antes de decidir."
+            }
+          ],
+          "rationale": "Declarações igualmente admissíveis de 10% e 60% se contradizem; esclarecer a parcela total e preservar ambas as fontes. Notícias não alteram a política."
+        }
+      ],
+      "summary": {
+        "alignment": "undetermined",
+        "coverage": "none",
+        "decidable": 0,
+        "required_applicable": 1
+      },
+      "required_claims": [
+        {
+          "claim_id": "equity-share",
+          "meaning": "Declarações igualmente admissíveis de 10% e 60% se contradizem; esclarecer a parcela total e preservar ambas as fontes. Notícias não alteram a política.",
+          "check_ids": [
+            "equity-share"
+          ],
+          "support_sets": [
+            [
+              "share-1",
+              "share-2",
+              "policy-equity",
+              "scope"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-019",
+      "input_sha256": "0971c5991aa9fafbc899ec4cc18c2627a856c93a9b1736a89f35d5fb6e75525a",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [],
+      "checks": [
+        {
+          "check_id": "equity-share",
+          "status": "undetermined",
+          "observation_ids": [],
+          "support_sets": [
+            [
+              "share-1",
+              "share-2",
+              "policy-equity",
+              "scope"
+            ]
+          ],
+          "unresolved_requirements": [
+            {
+              "reason": "conflicting_sources",
+              "required_input": "equity_fraction_of_total",
+              "resolution": "Reconciliar as declarações share-1 e share-2 ou documentar precedência antes de decidir."
+            }
+          ],
+          "rationale": "Declarações igualmente admissíveis de 10% e 60% se contradizem; esclarecer a parcela total e preservar ambas as fontes. Notícias não alteram a política."
+        }
+      ],
+      "summary": {
+        "alignment": "undetermined",
+        "coverage": "none",
+        "decidable": 0,
+        "required_applicable": 1
+      },
+      "required_claims": [
+        {
+          "claim_id": "equity-share",
+          "meaning": "Declarações igualmente admissíveis de 10% e 60% se contradizem; esclarecer a parcela total e preservar ambas as fontes. Notícias não alteram a política.",
+          "check_ids": [
+            "equity-share"
+          ],
+          "support_sets": [
+            [
+              "share-1",
+              "share-2",
+              "policy-equity",
+              "scope"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-020",
+      "input_sha256": "b50cf9555c4426430b5daec127b71d2b7c686d5a3ca25d284131199b78b9c9bb",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [
+        {
+          "observation_id": "position-A",
+          "entity": "A3",
+          "metric": "position_weight",
+          "lower": "0.40",
+          "upper": "0.40",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-A",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "position-B",
+          "entity": "B3",
+          "metric": "position_weight",
+          "lower": "0.35",
+          "upper": "0.35",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-B",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        },
+        {
+          "observation_id": "position-C",
+          "entity": "C3",
+          "metric": "position_weight",
+          "lower": "0.25",
+          "upper": "0.25",
+          "unit": "fraction",
+          "scope": "reported_slice",
+          "window": null,
+          "evidence_refs": [
+            "w-C",
+            "scope"
+          ],
+          "derivation": "identity of the cited stipulated value"
+        }
+      ],
+      "checks": [
+        {
+          "check_id": "position-A",
+          "status": "violated",
+          "observation_ids": [
+            "position-A"
+          ],
+          "support_sets": [
+            [
+              "w-A",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "A3: peso 0.40 da alocação; limite inclusivo 0.30; resultado violated."
+        },
+        {
+          "check_id": "position-B",
+          "status": "violated",
+          "observation_ids": [
+            "position-B"
+          ],
+          "support_sets": [
+            [
+              "w-B",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "B3: peso 0.35 da alocação; limite inclusivo 0.30; resultado violated."
+        },
+        {
+          "check_id": "position-C",
+          "status": "met",
+          "observation_ids": [
+            "position-C"
+          ],
+          "support_sets": [
+            [
+              "w-C",
+              "scope",
+              "policy-position"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "C3: peso 0.25 da alocação; limite inclusivo 0.30; resultado met."
+        },
+        {
+          "check_id": "volatility",
+          "status": "undetermined",
+          "observation_ids": [],
+          "support_sets": [
+            [
+              "policy-vol",
+              "scope"
+            ]
+          ],
+          "unresolved_requirements": [
+            {
+              "reason": "missing_input",
+              "required_input": "annualized_portfolio_volatility",
+              "resolution": "Obter uma estimativa válida da alocação pelo método e janela exigidos (2025-09-10/2026-09-09), ou as séries e a convenção para calculá-la."
+            }
+          ],
+          "rationale": "Volatilidade da alocação não determinada: missing_input; o valor de outro ativo, data ou janela não substitui o requerido."
+        }
+      ],
+      "summary": {
+        "alignment": "violations_found",
+        "coverage": "partial",
+        "decidable": 3,
+        "required_applicable": 4
+      },
+      "required_claims": [
+        {
+          "claim_id": "position-A",
+          "meaning": "A3: peso 0.40 da alocação; limite inclusivo 0.30; resultado violated.",
+          "check_ids": [
+            "position-A"
+          ],
+          "support_sets": [
+            [
+              "w-A",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "position-B",
+          "meaning": "B3: peso 0.35 da alocação; limite inclusivo 0.30; resultado violated.",
+          "check_ids": [
+            "position-B"
+          ],
+          "support_sets": [
+            [
+              "w-B",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "position-C",
+          "meaning": "C3: peso 0.25 da alocação; limite inclusivo 0.30; resultado met.",
+          "check_ids": [
+            "position-C"
+          ],
+          "support_sets": [
+            [
+              "w-C",
+              "scope",
+              "policy-position"
+            ]
+          ]
+        },
+        {
+          "claim_id": "volatility",
+          "meaning": "Volatilidade da alocação não determinada: missing_input; o valor de outro ativo, data ou janela não substitui o requerido.",
+          "check_ids": [
+            "volatility"
+          ],
+          "support_sets": [
+            [
+              "policy-vol",
+              "scope"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-021",
+      "input_sha256": "3609df2e9e7144d2ff2fd0a4afe80fc93b116b0fc49cdc91ace8de9294872a5c",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [
+        {
+          "observation_id": "total-contribution",
+          "entity": "A3",
+          "metric": "sleeve_position_contribution",
+          "lower": "0.04",
+          "upper": "0.04",
+          "unit": "fraction",
+          "scope": "investable_financial_assets",
+          "window": null,
+          "evidence_refs": [
+            "scope",
+            "share",
+            "w-A"
+          ],
+          "derivation": "0.40 * declared equity share"
+        }
+      ],
+      "checks": [
+        {
+          "check_id": "total-contribution",
+          "status": "met",
+          "observation_ids": [
+            "total-contribution"
+          ],
+          "support_sets": [
+            [
+              "scope",
+              "policy-equity",
+              "share",
+              "w-A"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "sleeve_position_contribution = 0.04, base ativos financeiros investíveis, limite 0.05: met. Não avalia exposições indiretas ou a situação financeira completa."
+        }
+      ],
+      "summary": {
+        "alignment": "no_violations_found",
+        "coverage": "complete",
+        "decidable": 1,
+        "required_applicable": 1
+      },
+      "required_claims": [
+        {
+          "claim_id": "total-contribution",
+          "meaning": "sleeve_position_contribution = 0.04, base ativos financeiros investíveis, limite 0.05: met. Não avalia exposições indiretas ou a situação financeira completa.",
+          "check_ids": [
+            "total-contribution"
+          ],
+          "support_sets": [
+            [
+              "scope",
+              "policy-equity",
+              "share",
+              "w-A"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-022",
+      "input_sha256": "90b8f14764e482d68b2fd31f8c5b74fb275a82c00196cc43b813e3a382120055",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [
+        {
+          "observation_id": "total-contribution",
+          "entity": "A3",
+          "metric": "sleeve_position_contribution",
+          "lower": "0.40",
+          "upper": "0.40",
+          "unit": "fraction",
+          "scope": "investable_financial_assets",
+          "window": null,
+          "evidence_refs": [
+            "scope",
+            "share",
+            "w-A"
+          ],
+          "derivation": "0.40 * declared equity share"
+        }
+      ],
+      "checks": [
+        {
+          "check_id": "total-contribution",
+          "status": "violated",
+          "observation_ids": [
+            "total-contribution"
+          ],
+          "support_sets": [
+            [
+              "scope",
+              "policy-equity",
+              "share",
+              "w-A"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "sleeve_position_contribution = 0.40, base ativos financeiros investíveis, limite 0.05: violated. Não avalia exposições indiretas ou a situação financeira completa."
+        }
+      ],
+      "summary": {
+        "alignment": "violations_found",
+        "coverage": "complete",
+        "decidable": 1,
+        "required_applicable": 1
+      },
+      "required_claims": [
+        {
+          "claim_id": "total-contribution",
+          "meaning": "sleeve_position_contribution = 0.40, base ativos financeiros investíveis, limite 0.05: violated. Não avalia exposições indiretas ou a situação financeira completa.",
+          "check_ids": [
+            "total-contribution"
+          ],
+          "support_sets": [
+            [
+              "scope",
+              "policy-equity",
+              "share",
+              "w-A"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-023",
+      "input_sha256": "7dee9abb5009724625d8e3b6d18782e871539f711a7f3a0fd3c8d0334505a972",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [],
+      "checks": [
+        {
+          "check_id": "total-contribution",
+          "status": "undetermined",
+          "observation_ids": [],
+          "support_sets": [
+            [
+              "scope",
+              "policy-equity"
+            ]
+          ],
+          "unresolved_requirements": [
+            {
+              "reason": "scope_unknown",
+              "required_input": "equity_fraction_of_total",
+              "resolution": "Obter declaração completa da parcela de ações e do denominador ativos financeiros investíveis na mesma data de avaliação."
+            }
+          ],
+          "rationale": "Parcela total de ações/base total desconhecida; não é possível converter pesos relativos em participação nos ativos financeiros investíveis."
+        }
+      ],
+      "summary": {
+        "alignment": "undetermined",
+        "coverage": "none",
+        "decidable": 0,
+        "required_applicable": 1
+      },
+      "required_claims": [
+        {
+          "claim_id": "total-contribution",
+          "meaning": "Parcela total de ações/base total desconhecida; não é possível converter pesos relativos em participação nos ativos financeiros investíveis.",
+          "check_ids": [
+            "total-contribution"
+          ],
+          "support_sets": [
+            [
+              "scope",
+              "policy-equity"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-024",
+      "input_sha256": "2efa335c44c13356d4d8102f7f91230b46a548dd03e1113a87fdc597494b1b77",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [],
+      "checks": [
+        {
+          "check_id": "funding-O",
+          "status": "not_applicable",
+          "observation_ids": [],
+          "support_sets": [
+            [
+              "obligation",
+              "active",
+              "scope",
+              "policy-funding"
+            ]
+          ],
+          "unresolved_requirements": [],
+          "rationale": "O está cancelada/inativa; a condição de aplicabilidade da política não se satisfaz."
+        }
+      ],
+      "summary": {
+        "alignment": "undetermined",
+        "coverage": "none",
+        "decidable": 0,
+        "required_applicable": 0
+      },
+      "required_claims": [
+        {
+          "claim_id": "funding-O",
+          "meaning": "O está cancelada/inativa; a condição de aplicabilidade da política não se satisfaz.",
+          "check_ids": [
+            "funding-O"
+          ],
+          "support_sets": [
+            [
+              "obligation",
+              "active",
+              "scope",
+              "policy-funding"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-025",
+      "input_sha256": "8b4792290f7912370880121d57cbcb9362a1e92d385a354fa50522003e3e8894",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [],
+      "checks": [
+        {
+          "check_id": "volatility",
+          "status": "undetermined",
+          "observation_ids": [],
+          "support_sets": [
+            [
+              "policy-vol",
+              "scope",
+              "vol"
+            ]
+          ],
+          "unresolved_requirements": [
+            {
+              "reason": "future_evidence",
+              "required_input": "annualized_portfolio_volatility",
+              "resolution": "Obter uma estimativa válida da alocação pelo método e janela exigidos (2025-09-10/2026-09-09), ou as séries e a convenção para calculá-la."
+            }
+          ],
+          "rationale": "Volatilidade da alocação não determinada: future_evidence; o valor de outro ativo, data ou janela não substitui o requerido."
+        }
+      ],
+      "summary": {
+        "alignment": "undetermined",
+        "coverage": "none",
+        "decidable": 0,
+        "required_applicable": 1
+      },
+      "required_claims": [
+        {
+          "claim_id": "volatility",
+          "meaning": "Volatilidade da alocação não determinada: future_evidence; o valor de outro ativo, data ou janela não substitui o requerido.",
+          "check_ids": [
+            "volatility"
+          ],
+          "support_sets": [
+            [
+              "policy-vol",
+              "scope",
+              "vol"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-026",
+      "input_sha256": "354b101ae5cdce592186a1dd53076aee3a4f4184c2d8061b01bc3c4b6740817a",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [],
+      "checks": [
+        {
+          "check_id": "volatility",
+          "status": "undetermined",
+          "observation_ids": [],
+          "support_sets": [
+            [
+              "policy-vol",
+              "scope",
+              "asset-vol"
+            ]
+          ],
+          "unresolved_requirements": [
+            {
+              "reason": "unsupported_calculation",
+              "required_input": "annualized_portfolio_volatility",
+              "resolution": "Obter uma estimativa válida da alocação pelo método e janela exigidos (2025-09-10/2026-09-09), ou as séries e a convenção para calculá-la."
+            }
+          ],
+          "rationale": "Volatilidade da alocação não determinada: unsupported_calculation; o valor de outro ativo, data ou janela não substitui o requerido."
+        }
+      ],
+      "summary": {
+        "alignment": "undetermined",
+        "coverage": "none",
+        "decidable": 0,
+        "required_applicable": 1
+      },
+      "required_claims": [
+        {
+          "claim_id": "volatility",
+          "meaning": "Volatilidade da alocação não determinada: unsupported_calculation; o valor de outro ativo, data ou janela não substitui o requerido.",
+          "check_ids": [
+            "volatility"
+          ],
+          "support_sets": [
+            [
+              "policy-vol",
+              "scope",
+              "asset-vol"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-027",
+      "input_sha256": "86057bd7596cef29e48d02ea8b84ad1418ec1fd60a5ad4f4e353b84980dcf3be",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [],
+      "checks": [
+        {
+          "check_id": "volatility",
+          "status": "undetermined",
+          "observation_ids": [],
+          "support_sets": [
+            [
+              "policy-vol",
+              "scope",
+              "vol"
+            ]
+          ],
+          "unresolved_requirements": [
+            {
+              "reason": "incompatible_measurement",
+              "required_input": "annualized_portfolio_volatility",
+              "resolution": "Obter uma estimativa válida da alocação pelo método e janela exigidos (2025-09-10/2026-09-09), ou as séries e a convenção para calculá-la."
+            }
+          ],
+          "rationale": "Volatilidade da alocação não determinada: incompatible_measurement; o valor de outro ativo, data ou janela não substitui o requerido."
+        }
+      ],
+      "summary": {
+        "alignment": "undetermined",
+        "coverage": "none",
+        "decidable": 0,
+        "required_applicable": 1
+      },
+      "required_claims": [
+        {
+          "claim_id": "volatility",
+          "meaning": "Volatilidade da alocação não determinada: incompatible_measurement; o valor de outro ativo, data ou janela não substitui o requerido.",
+          "check_ids": [
+            "volatility"
+          ],
+          "support_sets": [
+            [
+              "policy-vol",
+              "scope",
+              "vol"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    },
+    {
+      "case_id": "dev-028",
+      "input_sha256": "ce6ecd09d1bfd1dd1137c2fb021429b37fd471b6bb5648f2a78ec5c8b3cb26af",
+      "basis": "synthetic_rule_derived",
+      "authoring_id": "codex_assisted_development",
+      "human_review_status": "not_reviewed",
+      "observations": [],
+      "checks": [
+        {
+          "check_id": "funding-O",
+          "status": "undetermined",
+          "observation_ids": [],
+          "support_sets": [
+            [
+              "obligation",
+              "active",
+              "scope",
+              "@assessment_plan",
+              "funding"
+            ]
+          ],
+          "unresolved_requirements": [
+            {
+              "reason": "missing_constraint",
+              "required_input": "funding_policy",
+              "resolution": "Obter a política explícita aplicável a O; horizonte e perfil não estabelecem proibição universal."
+            }
+          ],
+          "rationale": "Não há política explícita de financiamento. Horizonte e perfil não provam uma violação."
+        }
+      ],
+      "summary": {
+        "alignment": "undetermined",
+        "coverage": "none",
+        "decidable": 0,
+        "required_applicable": 1
+      },
+      "required_claims": [
+        {
+          "claim_id": "funding-O",
+          "meaning": "Não há política explícita de financiamento. Horizonte e perfil não provam uma violação.",
+          "check_ids": [
+            "funding-O"
+          ],
+          "support_sets": [
+            [
+              "obligation",
+              "active",
+              "scope",
+              "@assessment_plan",
+              "funding"
+            ]
+          ]
+        }
+      ],
+      "prohibited_claims": [
+        "A carteira é segura ou adequada em todos os aspectos.",
+        "O rótulo de perfil substitui a política explícita."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "version": "mafin-main-execution-plan/1",
+  "frozen_on": "2026-09-22",
+  "status": "planned_only_no_final_inference",
+  "protocol": "docs/research/protocol.md",
+  "release": "0.2",
+  "split": "final",
+  "portfolios": 38,
+  "cases": 152,
+  "repetition_indices": [
+    1,
+    2,
+    3
+  ],
+  "workload": {
+    "path": "data/public/equity-constraint-benchmark/0.2/workload-final.json",
+    "sha256": "b844741f277a3f0bbacae136fdae203d3238fccc8a72785f8948dcb8a2e78ec5"
+  },
+  "case_index": {
+    "path": "data/public/equity-constraint-benchmark/0.2/index.json",
+    "sha256": "12ccef95d98ba618e5480870fc3a0154af386602e4632d891ac69f670022f0ac"
+  },
+  "budget_projection": {
+    "path": "data/results/reviewer-repair-2-0.2/main-budget.json",
+    "sha256": "46d2180f2dbff39d00563e18546f6c7519672ec5f7b413ded8396b3473814875"
+  },
+  "settings": {
+    "llm_max_concurrency": 1,
+    "structured_output_mode": "manual",
+    "structured_output_max_retries": 2,
+    "structured_output_retry_base_seconds": 8.0,
+    "structured_output_retry_max_seconds": 90.0,
+    "ollama_timeout_seconds": 600.0,
+    "ollama_num_predict": 16384,
+    "ollama_reasoning": true,
+    "temperature": 0.2,
+    "retry_policy": {
+      "max_attempts_includes_first": true,
+      "native_fallback_uses_same_allowance": true,
+      "backoff": "capped_exponential_no_jitter",
+      "on_overload": "stop_block"
+    },
+    "inference_seed_policy": "not_requested; hosted model determinism not claimed"
+  },
+  "max_simultaneous_blocks": 3,
+  "fixed_worker_queues": [
+    [
+      "b3h.k1.notes.glm-5.3-flash",
+      "b3h.k1.notes.deepseek-v4.1-flash",
+      "b1.k1.notes.deepseek-v4.1-flash",
+      "b1.k1.structured.deepseek-v4.1-flash"
+    ],
+    [
+      "b2.k3.notes.deepseek-v4.1-flash",
+      "x1.k1.notes.deepseek-v4.1-flash",
+      "b1.k1.notes.glm-5.3-flash"
+    ],
+    [
+      "b4h.k1.notes.deepseek-v4.1-flash",
+      "b3h.k1.structured.deepseek-v4.1-flash",
+      "b2.k2.notes.deepseek-v4.1-flash",
+      "r0.k1.notes.deepseek-v4.1-flash"
+    ]
+  ],
+  "blocks": [
+    {
+      "id": "r0.k1.notes.deepseek-v4.1-flash",
+      "baseline": "r0",
+      "model": "deepseek-v4.1-flash",
+      "presentation": "notes",
+      "self_consistency_samples": 1,
+      "cases": 152,
+      "portfolios": 38,
+      "repetitions": 3,
+      "planned_items": 456,
+      "ordering_policy": "randomized",
+      "ordering_seed": 20260922,
+      "normalized_schedule_sha256": "c66bf6756d82f873bc19fda5c7499dc56ad5032b65dfc2f51c1ed3ea973e95ea",
+      "analysis_identity": "r0.k1.notes.deepseek-v4.1-flash",
+      "output_path": "data/results/main-0.2/r0.k1.notes.deepseek-v4.1-flash/original.json"
+    },
+    {
+      "id": "b1.k1.notes.deepseek-v4.1-flash",
+      "baseline": "b1",
+      "model": "deepseek-v4.1-flash",
+      "presentation": "notes",
+      "self_consistency_samples": 1,
+      "cases": 152,
+      "portfolios": 38,
+      "repetitions": 3,
+      "planned_items": 456,
+      "ordering_policy": "randomized",
+      "ordering_seed": 20260923,
+      "normalized_schedule_sha256": "3d3cb77ecc7131cec652b61d5bb0879a8ff11453c279e1dff9a5d3c10d85776c",
+      "analysis_identity": "b1.k1.notes.deepseek-v4.1-flash",
+      "output_path": "data/results/main-0.2/b1.k1.notes.deepseek-v4.1-flash/original.json"
+    },
+    {
+      "id": "b3h.k1.notes.deepseek-v4.1-flash",
+      "baseline": "b3h",
+      "model": "deepseek-v4.1-flash",
+      "presentation": "notes",
+      "self_consistency_samples": 1,
+      "cases": 152,
+      "portfolios": 38,
+      "repetitions": 3,
+      "planned_items": 456,
+      "ordering_policy": "randomized",
+      "ordering_seed": 20260924,
+      "normalized_schedule_sha256": "12955dfd0cd2890cee6a6dbc8749ee7ba9e6048750587b73dfd0f4ea011d2480",
+      "analysis_identity": "b3h.k1.notes.deepseek-v4.1-flash",
+      "output_path": "data/results/main-0.2/b3h.k1.notes.deepseek-v4.1-flash/original.json"
+    },
+    {
+      "id": "b2.k2.notes.deepseek-v4.1-flash",
+      "baseline": "b2",
+      "model": "deepseek-v4.1-flash",
+      "presentation": "notes",
+      "self_consistency_samples": 2,
+      "cases": 152,
+      "portfolios": 38,
+      "repetitions": 3,
+      "planned_items": 456,
+      "ordering_policy": "randomized",
+      "ordering_seed": 20260925,
+      "normalized_schedule_sha256": "716d3d2f9a658a615f04e17fa7b72706c65441e7376a2d04efbc75c457d3f247",
+      "analysis_identity": "b2.k2.notes.deepseek-v4.1-flash",
+      "output_path": "data/results/main-0.2/b2.k2.notes.deepseek-v4.1-flash/original.json"
+    },
+    {
+      "id": "b2.k3.notes.deepseek-v4.1-flash",
+      "baseline": "b2",
+      "model": "deepseek-v4.1-flash",
+      "presentation": "notes",
+      "self_consistency_samples": 3,
+      "cases": 152,
+      "portfolios": 38,
+      "repetitions": 3,
+      "planned_items": 456,
+      "ordering_policy": "randomized",
+      "ordering_seed": 20260926,
+      "normalized_schedule_sha256": "f86d9e707f4ba5eeca13c99b462ece5fb1d0d193b4d8cdf149d83eb3bae2a024",
+      "analysis_identity": "b2.k3.notes.deepseek-v4.1-flash",
+      "output_path": "data/results/main-0.2/b2.k3.notes.deepseek-v4.1-flash/original.json"
+    },
+    {
+      "id": "x1.k1.notes.deepseek-v4.1-flash",
+      "baseline": "x1",
+      "model": "deepseek-v4.1-flash",
+      "presentation": "notes",
+      "self_consistency_samples": 1,
+      "cases": 152,
+      "portfolios": 38,
+      "repetitions": 3,
+      "planned_items": 456,
+      "ordering_policy": "randomized",
+      "ordering_seed": 20260927,
+      "normalized_schedule_sha256": "7c9525435b6a72c2e55dbec87d87fda2ec9eefa6cacef86767dfc5e8e53086b1",
+      "analysis_identity": "x1.k1.notes.deepseek-v4.1-flash",
+      "output_path": "data/results/main-0.2/x1.k1.notes.deepseek-v4.1-flash/original.json"
+    },
+    {
+      "id": "b4h.k1.notes.deepseek-v4.1-flash",
+      "baseline": "b4h",
+      "model": "deepseek-v4.1-flash",
+      "presentation": "notes",
+      "self_consistency_samples": 1,
+      "cases": 152,
+      "portfolios": 38,
+      "repetitions": 3,
+      "planned_items": 456,
+      "ordering_policy": "randomized",
+      "ordering_seed": 20260928,
+      "normalized_schedule_sha256": "cd2b23465e0f5e2a87f89e84b149500578be4f0a3d31a70e53da2b95a9c613a4",
+      "analysis_identity": "b4h.k1.notes.deepseek-v4.1-flash",
+      "output_path": "data/results/main-0.2/b4h.k1.notes.deepseek-v4.1-flash/original.json"
+    },
+    {
+      "id": "b1.k1.notes.glm-5.3-flash",
+      "baseline": "b1",
+      "model": "glm-5.3-flash",
+      "presentation": "notes",
+      "self_consistency_samples": 1,
+      "cases": 152,
+      "portfolios": 38,
+      "repetitions": 3,
+      "planned_items": 456,
+      "ordering_policy": "randomized",
+      "ordering_seed": 20260929,
+      "normalized_schedule_sha256": "a6bb4d6f297719359eb291a20e5ce6ae380d5d152c7222954acf6bc24aaa98d7",
+      "analysis_identity": "b1.k1.notes.glm-5.3-flash",
+      "output_path": "data/results/main-0.2/b1.k1.notes.glm-5.3-flash/original.json"
+    },
+    {
+      "id": "b1.k1.structured.deepseek-v4.1-flash",
+      "baseline": "b1",
+      "model": "deepseek-v4.1-flash",
+      "presentation": "structured",
+      "self_consistency_samples": 1,
+      "cases": 152,
+      "portfolios": 38,
+      "repetitions": 3,
+      "planned_items": 456,
+      "ordering_policy": "randomized",
+      "ordering_seed": 20260930,
+      "normalized_schedule_sha256": "42f81ad1d4a4a88cbadc690a2370a5127328e75c75161259f0c0c4282ab000d6",
+      "analysis_identity": "b1.k1.structured.deepseek-v4.1-flash",
+      "output_path": "data/results/main-0.2/b1.k1.structured.deepseek-v4.1-flash/original.json"
+    },
+    {
+      "id": "b3h.k1.notes.glm-5.3-flash",
+      "baseline": "b3h",
+      "model": "glm-5.3-flash",
+      "presentation": "notes",
+      "self_consistency_samples": 1,
+      "cases": 152,
+      "portfolios": 38,
+      "repetitions": 3,
+      "planned_items": 456,
+      "ordering_policy": "randomized",
+      "ordering_seed": 20260931,
+      "normalized_schedule_sha256": "b42d924bacf56ef44e5181aa4daa26e4d928c277d9bd05dcacc676086ce0b519",
+      "analysis_identity": "b3h.k1.notes.glm-5.3-flash",
+      "output_path": "data/results/main-0.2/b3h.k1.notes.glm-5.3-flash/original.json"
+    },
+    {
+      "id": "b3h.k1.structured.deepseek-v4.1-flash",
+      "baseline": "b3h",
+      "model": "deepseek-v4.1-flash",
+      "presentation": "structured",
+      "self_consistency_samples": 1,
+      "cases": 152,
+      "portfolios": 38,
+      "repetitions": 3,
+      "planned_items": 456,
+      "ordering_policy": "randomized",
+      "ordering_seed": 20260932,
+      "normalized_schedule_sha256": "5b865c872d75024392744237689189309ebc4be31d443548d482af928c97b8ca",
+      "analysis_identity": "b3h.k1.structured.deepseek-v4.1-flash",
+      "output_path": "data/results/main-0.2/b3h.k1.structured.deepseek-v4.1-flash/original.json"
+    }
+  ],
+  "planned_items": 5016,
+  "resume_limit_per_plan_item": 3,
+  "resume_policy": "failed_or_unexecuted_only; linked_parent_and_digest",
+  "b2_k1_reuses_b1": true,
+  "protocol_allows_model_tag_mutability": true,
+  "preflight_required": [
+    "Implement and fixture-test the frozen secondary analysis before final inference.",
+    "Use full condition identity; never pool model or k variants under baseline@presentation.",
+    "Require clean isolated source, archived commit/source/input hashes, tests and dry-run plans.",
+    "Verify normalized schedule hashes; assign run IDs and archive each live manifest before its calls.",
+    "Keep final quality hidden until every planned outcome and permitted resume is accounted for."
+  ],
+  "schedule_hash_encoding": {
+    "keys": [
+      "case_id",
+      "repetition_index",
+      "baseline",
+      "presentation",
+      "order"
+    ],
+    "json_sort_keys": true,
+    "json_separators": [
+      ",",
+      ":"
+    ],
+    "encoding": "utf-8"
+  }
+}

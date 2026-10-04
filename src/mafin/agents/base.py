@@ -1,8 +1,7 @@
 import json
-import random
 import re
-import threading
 import time
+import uuid
 from abc import ABC, abstractmethod
 from datetime import UTC, datetime
 from json import JSONDecodeError
@@ -13,26 +12,38 @@ from pydantic import BaseModel, ValidationError
 
 from mafin.config import (
     DEFAULT_TEMPERATURE,
+    OLLAMA_NUM_PREDICT,
+    OLLAMA_REASONING,
+    OLLAMA_TIMEOUT_SECONDS,
     STRUCTURED_OUTPUT_MAX_RETRIES,
     STRUCTURED_OUTPUT_MODE,
     STRUCTURED_OUTPUT_RETRY_BASE_SECONDS,
     STRUCTURED_OUTPUT_RETRY_MAX_SECONDS,
+    normalize_ollama_model,
 )
 from mafin.llm.ollama import make_chat
 from mafin.tracing import SQLiteTraceStore, get_trace_context
+from mafin.tracing.execution import (
+    BlockOverloadError,
+    admission,
+    current_execution,
+    current_node_id,
+)
 
 
-def _extract_json_object(text: str) -> str:
+def _json_object_candidates(text: str) -> list[Any]:
+    """Top-level JSON objects in order of appearance; nested objects are not separate."""
     decoder = json.JSONDecoder()
-    for index, char in enumerate(text):
-        if char != "{":
-            continue
+    candidates, index = [], text.find("{")
+    while index != -1:
         try:
-            parsed, _ = decoder.raw_decode(text[index:])
-            return json.dumps(parsed, ensure_ascii=False)
+            parsed, end = decoder.raw_decode(text, index)
         except JSONDecodeError:
+            index = text.find("{", index + 1)
             continue
-    raise ValueError("No JSON object found in model response.")
+        candidates.append(parsed)
+        index = text.find("{", end)
+    return candidates
 
 
 def _message_to_jsonable(message: Any) -> dict[str, Any] | str | None:
@@ -52,15 +63,27 @@ def _model_to_jsonable(value: Any) -> Any:
 
 
 def _parse_structured_json(content: str, schema: type[BaseModel]) -> BaseModel:
-    json_content = _extract_json_object(content)
-    try:
-        return schema.model_validate_json(json_content)
-    except ValidationError:
-        raw = json.loads(json_content)
-        coerced = _coerce_single_per_ticker_output(raw, schema)
-        if coerced is None:
-            raise
-        return schema.model_validate(coerced)
+    """The last top-level JSON object in the response that validates against the schema.
+
+    Some models reason in the visible answer even with reasoning disabled and quote
+    JSON fragments before the final object, so the first decodable object is not
+    necessarily the answer. Without a valid object, the error of the largest
+    candidate is raised.
+    """
+    candidates = _json_object_candidates(content)
+    if not candidates:
+        raise ValueError("No JSON object found in model response.")
+    errors = []
+    for raw in reversed(candidates):
+        serialized = json.dumps(raw, ensure_ascii=False)
+        try:
+            return schema.model_validate_json(serialized)
+        except ValidationError as exc:
+            coerced = _coerce_single_per_ticker_output(raw, schema)
+            if coerced is not None:
+                return schema.model_validate(coerced)
+            errors.append((len(serialized), exc))
+    raise max(errors, key=lambda pair: pair[0])[1]
 
 
 def _coerce_single_per_ticker_output(
@@ -121,24 +144,59 @@ def _retry_after_seconds(error: Exception) -> float | None:
 
 
 def _sleep_before_retry(error: Exception, attempt: int) -> float:
-    """Dorme o backoff e devolve quanto dormiu.
-
-    O tempo esperando o provedor entra na latência fim a fim, mas não é
-    propriedade da arquitetura; registrá-lo por chamada é o que permite
-    reportar latência com e sem ele (D13).
-    """
-    base_delay = _retry_after_seconds(error)
-    if base_delay is None or base_delay <= 0:
+    """Fixed, capped exponential backoff; return measured sleep, not its request."""
+    base = _retry_after_seconds(error)
+    if base is None or base <= 0:
         return 0.0
-    delay = min(STRUCTURED_OUTPUT_RETRY_MAX_SECONDS, base_delay * (2 ** (attempt - 1)))
-    delay += random.uniform(0.0, min(3.0, delay * 0.1))
-    print(
-        f"[{threading.current_thread().name}] transient LLM error; "
-        f"retrying in {delay:.1f}s ({type(error).__name__})",
-        flush=True,
-    )
+    delay = min(STRUCTURED_OUTPUT_RETRY_MAX_SECONDS, base * (2 ** (attempt - 1)))
+    started = time.perf_counter()
     time.sleep(delay)
-    return delay
+    return time.perf_counter() - started
+
+
+STRICT_JSON = (
+    "Responda somente com um objeto JSON válido, sem Markdown, sem comentários "
+    "e sem campos fora do schema abaixo. Use respostas concisas."
+)
+RETRY_JSON = (
+    "A tentativa anterior falhou no parsing. Corrija estritamente: "
+    "retorne apenas um objeto JSON completo, fechado e válido."
+)
+NATIVE_FALLBACK_JSON = (
+    "A resposta anterior não respeitou o schema esperado. Responda agora somente com um "
+    "objeto JSON válido, sem Markdown, sem comentários e sem campos fora do schema abaixo."
+)
+
+
+def _method(schema: type[BaseModel] | None, native: bool) -> str:
+    if schema is None:
+        return "raw"
+    return "structured_json_schema" if native else "structured_json_manual"
+
+
+def _attempt_prompt(user_prompt: str, schema: type[BaseModel] | None, attempt_index: int) -> str:
+    """Prompt text per attempt. The former cap of five list items was removed because
+    a v2 answer must list every planned check."""
+    if schema is None or (STRUCTURED_OUTPUT_MODE == "json_schema" and attempt_index == 1):
+        return user_prompt
+    schema_json = json.dumps(schema.model_json_schema(), ensure_ascii=False)
+    after_native = STRUCTURED_OUTPUT_MODE == "json_schema"
+    instruction = NATIVE_FALLBACK_JSON if after_native else STRICT_JSON
+    prompt = f"{user_prompt}\n\n{instruction}\n\nJSON Schema:\n{schema_json}"
+    if attempt_index > (2 if after_native else 1):
+        prompt = f"{prompt}\n\n{RETRY_JSON}"
+    return prompt
+
+
+def _error_kind(error: Exception, has_response: bool) -> str:
+    message = f"{type(error).__name__}: {error}".lower()
+    if any(marker in message for marker in ("overload", "status code: 429", "status code: 503")):
+        return "overload"
+    if not has_response and any(marker in message for marker in (
+        "status code: 402", "usage limit", "quota exceeded", "quota exhausted",
+    )):
+        return "overload"
+    return "parsing" if has_response else "provider"
 
 
 class Agent(ABC):
@@ -147,8 +205,10 @@ class Agent(ABC):
 
     def __init__(self, model: str, temperature: float = DEFAULT_TEMPERATURE):
         self.model = model
+        self.temperature = temperature
         self.llm = make_chat(model=model, temperature=temperature)
         self._llm_call_count = 0
+        self.sample_index: int | None = None
 
     def reset_runtime_metrics(self) -> None:
         self._llm_call_count = 0
@@ -162,275 +222,131 @@ class Agent(ABC):
         }
 
     def _invoke(self, user_prompt: str) -> str:
-        self._llm_call_count += 1
-        messages = [
-            SystemMessage(content=self.system_prompt),
-            HumanMessage(content=user_prompt),
-        ]
-        started_at = datetime.now(UTC).isoformat()
-        started = time.perf_counter()
-        try:
-            msg = self.llm.invoke(messages)
-            elapsed = time.perf_counter() - started
-            self._trace_llm_call(
-                method="raw",
-                schema_name=None,
-                status="ok",
-                started_at=started_at,
-                latency_seconds=elapsed,
-                user_prompt=user_prompt,
-                raw_response=_message_to_jsonable(msg),
-                usage_metadata=_usage_metadata(msg),
-                response_metadata=_response_metadata(msg),
-            )
-            return msg.content if isinstance(msg.content, str) else str(msg.content)
-        except Exception as exc:
-            elapsed = time.perf_counter() - started
-            self._trace_llm_call(
-                method="raw",
-                schema_name=None,
-                status="error",
-                started_at=started_at,
-                latency_seconds=elapsed,
-                user_prompt=user_prompt,
-                error=f"{type(exc).__name__}: {exc}",
-            )
-            raise
+        return self._invoke_attempts(user_prompt, schema=None)
 
     def _invoke_structured(self, user_prompt: str, schema: type[BaseModel]):
-        if STRUCTURED_OUTPUT_MODE == "manual":
-            return self._invoke_structured_manual(user_prompt, schema)
+        return self._invoke_attempts(user_prompt, schema=schema)
 
-        self._llm_call_count += 1
-        structured_llm = self.llm.with_structured_output(
-            schema,
-            method="json_schema",
-            include_raw=True,
-        )
-        messages = [
-            SystemMessage(content=self.system_prompt),
-            HumanMessage(content=user_prompt),
-        ]
-        started_at = datetime.now(UTC).isoformat()
-        started = time.perf_counter()
-        structured_recorded = False
-        try:
-            result = structured_llm.invoke(messages)
-            elapsed = time.perf_counter() - started
-            raw = result.get("raw") if isinstance(result, dict) else None
-            parsed = result.get("parsed") if isinstance(result, dict) else result
-            parsing_error = result.get("parsing_error") if isinstance(result, dict) else None
-            if parsing_error is not None or parsed is None:
-                structured_recorded = True
-                self._trace_llm_call(
-                    method="structured_json_schema",
-                    schema_name=schema.__name__,
-                    status="parse_error",
-                    started_at=started_at,
-                    latency_seconds=elapsed,
-                    user_prompt=user_prompt,
-                    raw_response=_message_to_jsonable(raw),
-                    error=(
-                        f"{type(parsing_error).__name__}: {parsing_error}"
-                        if parsing_error
-                        else "Parsed output is empty."
-                    ),
-                    usage_metadata=_usage_metadata(raw),
-                    response_metadata=_response_metadata(raw),
-                )
-                raise parsing_error or ValueError("Parsed output is empty.")
+    def _invoke_attempts(self, user_prompt: str, schema: type[BaseModel] | None):
+        """Run one logical call under the fixed retry policy, recording every attempt.
 
-            structured_recorded = True
-            self._trace_llm_call(
-                method="structured_json_schema",
-                schema_name=schema.__name__,
-                status="ok",
-                started_at=started_at,
-                latency_seconds=elapsed,
-                user_prompt=user_prompt,
-                raw_response=_message_to_jsonable(raw),
-                parsed_response=_model_to_jsonable(parsed),
-                usage_metadata=_usage_metadata(raw),
-                response_metadata=_response_metadata(raw),
-            )
-            return parsed
-        except Exception as first_error:
-            if not structured_recorded:
+        Raw calls get one attempt. Structured calls get STRUCTURED_OUTPUT_MAX_RETRIES
+        attempts in total, including a native-schema first attempt when configured.
+        An overload ends the experimental block instead of retrying.
+        """
+        invocation_id = uuid.uuid4().hex
+        maximum = STRUCTURED_OUTPUT_MAX_RETRIES if schema else 1
+        if maximum < 1:
+            raise ValueError("structured output requires at least one attempt")
+        error: Exception | None = None
+        for attempt_index in range(1, maximum + 1):
+            native = schema is not None and STRUCTURED_OUTPUT_MODE == "json_schema"
+            native = native and attempt_index == 1
+            prompt = _attempt_prompt(user_prompt, schema, attempt_index)
+            messages = [SystemMessage(content=self.system_prompt), HumanMessage(content=prompt)]
+            backoff = _sleep_before_retry(error, attempt_index - 1) if error else 0.0
+            msg, parsed, error, kind = None, None, None, None
+            # A call waiting behind a detected overload never reaches the provider
+            # and is not invented as a billed attempt.
+            with admission() as queue_seconds:
+                started_at = datetime.now(UTC).isoformat()
+                started = time.perf_counter()
+                self._llm_call_count += 1
+                sdk_seconds, parse_seconds = 0.0, None if native else 0.0
+                try:
+                    if native:
+                        msg, parsed = self._native_structured(messages, schema)
+                        sdk_seconds = time.perf_counter() - started
+                    else:
+                        msg = self.llm.invoke(messages)
+                        sdk_seconds = time.perf_counter() - started
+                        parse_started = time.perf_counter()
+                        try:
+                            content = msg.content if isinstance(msg.content, str) else str(
+                                msg.content
+                            )
+                            parsed = _parse_structured_json(content, schema) if schema else content
+                        finally:
+                            parse_seconds = time.perf_counter() - parse_started
+                except Exception as exc:
+                    if msg is None:
+                        sdk_seconds = time.perf_counter() - started
+                    error, kind = exc, _error_kind(exc, msg is not None)
                 elapsed = time.perf_counter() - started
-                self._trace_llm_call(
-                    method="structured_json_schema",
-                    schema_name=schema.__name__,
-                    status="error",
-                    started_at=started_at,
-                    latency_seconds=elapsed,
-                    user_prompt=user_prompt,
-                    error=f"{type(first_error).__name__}: {first_error}",
-                )
-
-            schema_json = json.dumps(schema.model_json_schema(), ensure_ascii=False)
-            strict_prompt = (
-                f"{user_prompt}\n\n"
-                "A resposta anterior não respeitou o schema esperado. "
-                "Responda agora somente com um objeto JSON válido, sem Markdown, "
-                "sem comentários e sem campos fora do schema abaixo.\n\n"
-                f"JSON Schema:\n{schema_json}"
-            )
-            self._llm_call_count += 1
-            fallback_started_at = datetime.now(UTC).isoformat()
-            fallback_started = time.perf_counter()
-            msg = None
-            content = ""
-            try:
-                msg = self.llm.invoke(
-                    [
-                        SystemMessage(content=self.system_prompt),
-                        HumanMessage(content=strict_prompt),
-                    ]
-                )
-                content = msg.content if isinstance(msg.content, str) else str(msg.content)
-                parsed = _parse_structured_json(content, schema)
-                elapsed = time.perf_counter() - fallback_started
-                self._trace_llm_call(
-                    method="structured_json_fallback",
-                    schema_name=schema.__name__,
-                    status="ok",
-                    started_at=fallback_started_at,
-                    latency_seconds=elapsed,
-                    user_prompt=strict_prompt,
-                    raw_response=_message_to_jsonable(msg),
-                    parsed_response=_model_to_jsonable(parsed),
-                    usage_metadata=_usage_metadata(msg),
-                    response_metadata=_response_metadata(msg),
-                )
+            if error is None:
+                status = "ok"
+            elif attempt_index < maximum and kind != "overload":
+                status = "retry_error"
+            else:
+                status = "error"
+            self._record_attempt({
+                "attempt_id": uuid.uuid4().hex, "invocation_id": invocation_id,
+                "attempt_index": attempt_index, "sample_index": self.sample_index,
+                "node_id": current_node_id(), "agent_role": self.role,
+                "model": self.model, "method": _method(schema, native),
+                "schema_name": schema.__name__ if schema else None,
+                "schema": schema.model_json_schema() if schema else None,
+                "status": status, "error_kind": kind, "started_at": started_at,
+                "latency_seconds": elapsed, "sdk_invoke_seconds": sdk_seconds,
+                "admission_queue_seconds": queue_seconds, "parse_seconds": parse_seconds,
+                "backoff_seconds": backoff, "system_prompt": self.system_prompt,
+                "prompt": prompt, "raw_response": _message_to_jsonable(msg),
+                "parsed_response": _model_to_jsonable(parsed),
+                "error": f"{type(error).__name__}: {error}" if error else None,
+                "usage_metadata": _usage_metadata(msg),
+                "response_metadata": _response_metadata(msg),
+                "effective_settings": self.effective_settings(),
+            })
+            if kind == "overload":
+                raise BlockOverloadError("provider overload ended the block") from error
+            if error is None:
                 return parsed
-            except Exception as fallback_error:
-                elapsed = time.perf_counter() - fallback_started
-                self._trace_llm_call(
-                    method="structured_json_fallback",
-                    schema_name=schema.__name__,
-                    status="error",
-                    started_at=fallback_started_at,
-                    latency_seconds=elapsed,
-                    user_prompt=strict_prompt,
-                    raw_response=_message_to_jsonable(msg) or content,
-                    error=f"{type(fallback_error).__name__}: {fallback_error}",
-                    usage_metadata=_usage_metadata(msg),
-                    response_metadata=_response_metadata(msg),
-                )
-                raise RuntimeError(
-                    "Failed to parse structured output for "
-                    f"{self.role}. First parser error: {type(first_error).__name__}."
-                ) from fallback_error
+        raise RuntimeError(
+            f"LLM invocation exhausted {maximum} attempt(s) for {self.role}"
+        ) from error
 
-    def _invoke_structured_manual(self, user_prompt: str, schema: type[BaseModel]):
-        schema_json = json.dumps(schema.model_json_schema(), ensure_ascii=False)
-        base_prompt = (
-            f"{user_prompt}\n\n"
-            "Responda somente com um objeto JSON válido, sem Markdown, sem comentários "
-            "e sem campos fora do schema abaixo. Use respostas concisas; quando houver listas, "
-            "limite a no máximo 5 itens por campo.\n\n"
-            f"JSON Schema:\n{schema_json}"
+    def _native_structured(self, messages: list, schema: type[BaseModel]):
+        result = self.llm.with_structured_output(
+            schema, method="json_schema", include_raw=True,
+        ).invoke(messages)
+        if not isinstance(result, dict):
+            return None, schema.model_validate(result)
+        msg, parsed, parse_error = result.get("raw"), result.get("parsed"), result.get(
+            "parsing_error"
         )
+        if parse_error or parsed is None:
+            raise ValueError(f"native structured parsing failed: {parse_error}")
+        return msg, schema.model_validate(parsed)
 
-        last_error: Exception | None = None
-        pending_backoff = 0.0
-        for attempt in range(1, STRUCTURED_OUTPUT_MAX_RETRIES + 1):
-            strict_prompt = base_prompt
-            if attempt > 1:
-                strict_prompt = (
-                    f"{base_prompt}\n\n"
-                    "A tentativa anterior falhou no parsing. Corrija estritamente: "
-                    "retorne apenas um objeto JSON completo, fechado e válido."
-                )
+    def effective_settings(self) -> dict[str, Any]:
+        """Generation settings read from the client actually used for this agent."""
+        return {
+            "model": normalize_ollama_model(self.model),
+            "temperature": getattr(self.llm, "temperature", self.temperature),
+            "num_predict": getattr(self.llm, "num_predict", OLLAMA_NUM_PREDICT),
+            "reasoning": getattr(self.llm, "reasoning", OLLAMA_REASONING),
+            "inference_seed": getattr(self.llm, "seed", None),
+            "timeout_seconds": OLLAMA_TIMEOUT_SECONDS,
+        }
 
-            self._llm_call_count += 1
-            started_at = datetime.now(UTC).isoformat()
-            started = time.perf_counter()
-            msg = None
-            content = ""
-            try:
-                msg = self.llm.invoke(
-                    [
-                        SystemMessage(content=self.system_prompt),
-                        HumanMessage(content=strict_prompt),
-                    ]
-                )
-                content = msg.content if isinstance(msg.content, str) else str(msg.content)
-                parsed = _parse_structured_json(content, schema)
-                elapsed = time.perf_counter() - started
-                self._trace_llm_call(
-                    method="structured_json_manual",
-                    schema_name=schema.__name__,
-                    status="ok",
-                    started_at=started_at,
-                    latency_seconds=elapsed,
-                    user_prompt=strict_prompt,
-                    raw_response=_message_to_jsonable(msg),
-                    parsed_response=_model_to_jsonable(parsed),
-                    usage_metadata=_usage_metadata(msg),
-                    response_metadata=_response_metadata(msg),
-                    backoff_seconds=pending_backoff,
-                )
-                return parsed
-            except Exception as exc:
-                last_error = exc
-                elapsed = time.perf_counter() - started
-                self._trace_llm_call(
-                    method="structured_json_manual",
-                    schema_name=schema.__name__,
-                    status="retry_error" if attempt < STRUCTURED_OUTPUT_MAX_RETRIES else "error",
-                    started_at=started_at,
-                    latency_seconds=elapsed,
-                    user_prompt=strict_prompt,
-                    raw_response=_message_to_jsonable(msg) or content,
-                    error=f"{type(exc).__name__}: {exc}",
-                    usage_metadata=_usage_metadata(msg),
-                    response_metadata=_response_metadata(msg),
-                    backoff_seconds=pending_backoff,
-                )
-                if attempt < STRUCTURED_OUTPUT_MAX_RETRIES:
-                    pending_backoff = _sleep_before_retry(exc, attempt)
-
-        raise RuntimeError(f"Failed to parse structured output for {self.role}.") from last_error
-
-    def _trace_llm_call(
-        self,
-        *,
-        method: str,
-        schema_name: str | None,
-        status: str,
-        started_at: str,
-        latency_seconds: float,
-        user_prompt: str,
-        raw_response: Any = None,
-        parsed_response: Any = None,
-        error: str | None = None,
-        usage_metadata: dict[str, Any] | None = None,
-        response_metadata: dict[str, Any] | None = None,
-        backoff_seconds: float = 0.0,
-    ) -> None:
+    def _record_attempt(self, attempt: dict[str, Any]) -> None:
+        ledger = current_execution()
+        if ledger:
+            ledger.add_attempt(attempt)
         context = get_trace_context()
         if context is None:
             return
+        fields = (
+            "method", "schema_name", "status", "started_at", "latency_seconds",
+            "system_prompt", "prompt", "raw_response", "parsed_response", "error",
+            "usage_metadata", "response_metadata", "backoff_seconds",
+        )
         SQLiteTraceStore(context.db_path).record_llm_call(
-            run_id=context.run_id,
-            baseline=context.baseline,
-            case_id=context.case_id,
-            agent_role=self.role,
-            model=self.model,
-            method=method,
-            schema_name=schema_name,
-            status=status,
-            started_at=started_at,
-            latency_seconds=round(latency_seconds, 6),
-            system_prompt=self.system_prompt,
-            prompt=user_prompt,
-            raw_response=raw_response,
-            parsed_response=parsed_response,
-            error=error,
-            usage_metadata=usage_metadata,
-            response_metadata=response_metadata,
-            backoff_seconds=backoff_seconds,
+            run_id=context.run_id, baseline=context.baseline, case_id=context.case_id,
+            agent_role=self.role, model=self.model,
+            **{key: attempt[key] for key in fields},
+            attempt_id=attempt["attempt_id"], invocation_id=attempt["invocation_id"],
+            attempt_index=attempt["attempt_index"], telemetry=attempt,
         )
 
     @abstractmethod

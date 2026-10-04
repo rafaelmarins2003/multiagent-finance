@@ -217,3 +217,13 @@ def test_summarize_results_groups_status_classification_and_calls():
     assert summary["status_by_baseline"]["b1"] == {"ok": 1, "error": 1}
     assert summary["classification_by_baseline"]["b1"] == {"atencao": 1}
     assert summary["total_llm_calls_by_baseline"]["b1"] == 3
+
+
+def test_parse_structured_json_takes_the_last_valid_object_after_visible_reasoning():
+    answer = '{"per_ticker":[{"ticker":"VALE3","summary":"ok"}],"overall":"final"}'
+    content = (
+        'Let me reason. A draft entry could be {"ticker":"PETR4","note":"x"} and a '
+        f'nested {{"a": {{"b": 1}}}} object.\nFinal answer:\n{answer}\nDone {{not json}}'
+    )
+    output = _parse_structured_json(content, FundamentalAnalysisOutput)
+    assert output.overall == "final" and output.per_ticker[0].ticker == "VALE3"

@@ -1,3 +1,11 @@
+"""Legacy analysis retained for historical inspection, not new experiments.
+
+This script still executes and can overwrite saved article artifacts. It uses
+hardcoded inputs, historical prices and circular consensus metrics. Use the
+declared-experiment pipeline for future work after its documented defects are
+addressed; see article/README.md and docs/research/open-defects.md.
+"""
+
 from __future__ import annotations
 
 import csv

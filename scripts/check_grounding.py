@@ -1,8 +1,9 @@
-"""Measure the factual grounding of diagnoses against the frozen snapshots.
+"""Heuristically match diagnosis mentions against supplied frozen snapshots.
 
-Runs entirely on committed traces, result files and snapshots. No provider
-access, no model in the loop: the snapshot is a lookup table, and a lookup does
-not need an opinion.
+Runs offline when traces, results and snapshots are available; the legacy raw
+inputs are absent from this checkout. Matching values does not verify their
+entity, financial meaning or presence in the actual prompt. False positives
+and false negatives are possible; this is not independent financial evaluation.
 
     uv run python scripts/check_grounding.py --experiment config/experiments/legacy_enriched.toml
     uv run python scripts/check_grounding.py --experiment ... --sample-ungrounded 25
@@ -151,9 +152,10 @@ def main() -> None:
         "experiment": spec.name,
         "cases": len(data.case_ids),
         "method": {
-            "index_scope": "snapshot completo (visão compactada do prompt não é recuperável: "
-            "o trace guarda o hash do prompt, não o texto)",
-            "direction_of_bias": "conservadora — pode subestimar alucinação, não superestimar",
+            "index_scope": "snapshot completo; não restringe a comparação ao prompt efetivo. "
+            "Traces atuais podem guardar texto, mas este verificador não o utiliza.",
+            "direction_of_bias": "não estabelecida; pode produzir falsos positivos e negativos. "
+            "Correspondência numérica não verifica entidade, unidade ou significado financeiro.",
         },
         "diagnosis": {
             arm: summarize(verdicts) for arm, verdicts in sorted(diagnosis_verdicts.items())

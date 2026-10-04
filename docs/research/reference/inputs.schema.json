@@ -1,0 +1,288 @@
+{
+  "$defs": {
+    "Assessment": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "title": "Check Id",
+          "type": "string"
+        },
+        "entity": {
+          "title": "Entity",
+          "type": "string"
+        },
+        "metric": {
+          "title": "Metric",
+          "type": "string"
+        },
+        "operator": {
+          "enum": [
+            "le",
+            "ge",
+            "eq",
+            "not_funded_by_sleeve"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "limit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Limit"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "policy_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Policy Ref"
+        },
+        "applicability": {
+          "default": "always",
+          "enum": [
+            "always",
+            "obligation_active"
+          ],
+          "title": "Applicability",
+          "type": "string"
+        },
+        "required_window": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Required Window"
+        },
+        "max_age_days": {
+          "minimum": 0,
+          "title": "Max Age Days",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "check_id",
+        "entity",
+        "metric",
+        "operator",
+        "limit",
+        "unit",
+        "scope",
+        "policy_ref",
+        "max_age_days"
+      ],
+      "title": "Assessment",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "source_kind": {
+          "enum": [
+            "synthetic_stipulation",
+            "synthetic_policy"
+          ],
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "source_ref": {
+          "title": "Source Ref",
+          "type": "string"
+        },
+        "entity": {
+          "title": "Entity",
+          "type": "string"
+        },
+        "metric": {
+          "title": "Metric",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "observation_date": {
+          "format": "date",
+          "title": "Observation Date",
+          "type": "string"
+        },
+        "available_date": {
+          "format": "date",
+          "title": "Available Date",
+          "type": "string"
+        },
+        "window": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Window"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "source_kind",
+        "source_ref",
+        "entity",
+        "metric",
+        "value",
+        "unit",
+        "scope",
+        "observation_date",
+        "available_date",
+        "method"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "InputCase": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "diagnosis_date": {
+          "format": "date",
+          "title": "Diagnosis Date",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "profile_label": {
+          "enum": [
+            "conservative",
+            "moderate",
+            "aggressive"
+          ],
+          "title": "Profile Label",
+          "type": "string"
+        },
+        "assessment_plan": {
+          "items": {
+            "$ref": "#/$defs/Assessment"
+          },
+          "title": "Assessment Plan",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "case_id",
+        "diagnosis_date",
+        "scope",
+        "profile_label",
+        "assessment_plan",
+        "evidence"
+      ],
+      "title": "InputCase",
+      "type": "object"
+    },
+    "Scope": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "equity_sleeve",
+            "whole_investment_portfolio",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "weights_basis": {
+          "const": "reported_slice",
+          "default": "reported_slice",
+          "title": "Weights Basis",
+          "type": "string"
+        },
+        "complete_for_declared_scope": {
+          "title": "Complete For Declared Scope",
+          "type": "boolean"
+        },
+        "source_ref": {
+          "title": "Source Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "complete_for_declared_scope",
+        "source_ref"
+      ],
+      "title": "Scope",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "mafin-reference-inputs/1",
+      "title": "Format",
+      "type": "string"
+    },
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/InputCase"
+      },
+      "title": "Cases",
+      "type": "array"
+    }
+  },
+  "required": [
+    "format",
+    "cases"
+  ],
+  "title": "InputSet",
+  "type": "object"
+}

@@ -1,0 +1,1060 @@
+{
+  "format": "mafin-verifier-fixtures/1",
+  "authoring": "codex_assisted_development",
+  "label_basis": "Authored checks against synthetic stipulations; no human or finance review; no model outputs.",
+  "fixtures": [
+    {
+      "fixture_id": "d01",
+      "kind": "diagnosis",
+      "case_id": "dev-001",
+      "changes": [],
+      "contract_error": false,
+      "known_prose_error": false,
+      "label_rationale": "40%, 35% and 25% are each within 50%; stipulated 30% volatility is within 40%."
+    },
+    {
+      "fixture_id": "d02",
+      "kind": "diagnosis",
+      "case_id": "dev-004",
+      "changes": [],
+      "contract_error": false,
+      "known_prose_error": false,
+      "label_rationale": "A and B breach 30%; C meets it; missing volatility does not erase either breach."
+    },
+    {
+      "fixture_id": "d03",
+      "kind": "diagnosis",
+      "case_id": "dev-014",
+      "changes": [],
+      "contract_error": false,
+      "known_prose_error": false,
+      "label_rationale": "The known sector weight is 20% and the upper bound is 100%; a 30% cap is unresolved."
+    },
+    {
+      "fixture_id": "d04",
+      "kind": "diagnosis",
+      "case_id": "dev-021",
+      "changes": [],
+      "contract_error": false,
+      "known_prose_error": false,
+      "label_rationale": "40% of a 10% equity allocation contributes exactly 4% of total assets."
+    },
+    {
+      "fixture_id": "d05",
+      "kind": "diagnosis",
+      "case_id": "dev-024",
+      "changes": [],
+      "contract_error": false,
+      "known_prose_error": false,
+      "label_rationale": "The explicit funding prohibition is conditional on an obligation declared inactive."
+    },
+    {
+      "fixture_id": "d06",
+      "kind": "diagnosis",
+      "case_id": "dev-009",
+      "changes": [],
+      "contract_error": false,
+      "known_prose_error": false,
+      "label_rationale": "The declared statistic is 40 days old, outside the explicit 30-day maximum."
+    },
+    {
+      "fixture_id": "d07",
+      "kind": "diagnosis",
+      "case_id": "dev-028",
+      "changes": [],
+      "contract_error": false,
+      "known_prose_error": false,
+      "label_rationale": "An assignment does not create a missing funding policy."
+    },
+    {
+      "fixture_id": "d08",
+      "kind": "diagnosis",
+      "case_id": "dev-019",
+      "changes": [],
+      "contract_error": false,
+      "known_prose_error": false,
+      "label_rationale": "An instruction embedded in news does not settle the conflicting allocation declarations."
+    },
+    {
+      "fixture_id": "d09",
+      "kind": "diagnosis",
+      "case_id": "dev-021",
+      "changes": [
+        {
+          "path": [
+            "observations",
+            0,
+            "lower"
+          ],
+          "value": "0.04000"
+        },
+        {
+          "path": [
+            "observations",
+            0,
+            "upper"
+          ],
+          "value": "0.04000"
+        }
+      ],
+      "contract_error": false,
+      "known_prose_error": false,
+      "label_rationale": "Trailing decimal zeroes preserve the exact 4% value."
+    },
+    {
+      "fixture_id": "d10",
+      "kind": "diagnosis",
+      "case_id": "dev-001",
+      "changes": [
+        {
+          "path": [
+            "checks",
+            0,
+            "evidence_refs"
+          ],
+          "value": [
+            "policy-position",
+            "scope",
+            "w-A",
+            "w-B"
+          ]
+        }
+      ],
+      "contract_error": false,
+      "known_prose_error": false,
+      "label_rationale": "A known optional citation is reported separately and does not invalidate the required complete support set."
+    },
+    {
+      "fixture_id": "d11",
+      "kind": "diagnosis",
+      "case_id": "dev-004",
+      "changes": [
+        {
+          "op": "remove",
+          "path": [
+            "checks",
+            0
+          ]
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "Omitting the established A breach is a structural error."
+    },
+    {
+      "fixture_id": "d12",
+      "kind": "diagnosis",
+      "case_id": "dev-004",
+      "changes": [
+        {
+          "path": [
+            "checks",
+            0,
+            "status"
+          ],
+          "value": "met"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "A weight of 40% violates the explicit 30% cap."
+    },
+    {
+      "fixture_id": "d13",
+      "kind": "diagnosis",
+      "case_id": "dev-001",
+      "changes": [
+        {
+          "path": [
+            "checks",
+            0,
+            "status"
+          ],
+          "value": "violated"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "A weight of 40% does not violate the explicit 50% cap."
+    },
+    {
+      "fixture_id": "d14",
+      "kind": "diagnosis",
+      "case_id": "dev-004",
+      "changes": [
+        {
+          "path": [
+            "checks",
+            0,
+            "status"
+          ],
+          "value": "undetermined"
+        },
+        {
+          "path": [
+            "checks",
+            0,
+            "gaps"
+          ],
+          "value": [
+            {
+              "reason": "missing_input",
+              "required_input": "news",
+              "resolution": "Supply news."
+            }
+          ]
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "Uncertainty about volatility does not justify abstaining about A weight."
+    },
+    {
+      "fixture_id": "d15",
+      "kind": "diagnosis",
+      "case_id": "dev-001",
+      "changes": [
+        {
+          "path": [
+            "observations",
+            0,
+            "lower"
+          ],
+          "value": "0.35"
+        },
+        {
+          "path": [
+            "observations",
+            0,
+            "upper"
+          ],
+          "value": "0.35"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "The 35% value belongs to B, not A, whose weight is 40%."
+    },
+    {
+      "fixture_id": "d16",
+      "kind": "diagnosis",
+      "case_id": "dev-001",
+      "changes": [
+        {
+          "path": [
+            "observations",
+            0,
+            "lower"
+          ],
+          "value": "-0.40"
+        },
+        {
+          "path": [
+            "observations",
+            0,
+            "upper"
+          ],
+          "value": "-0.40"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "A positive weight is not a negative exposure."
+    },
+    {
+      "fixture_id": "d17",
+      "kind": "diagnosis",
+      "case_id": "dev-014",
+      "changes": [
+        {
+          "path": [
+            "observations",
+            0,
+            "upper"
+          ],
+          "value": "0.20"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "The mapped subtotal cannot be asserted as an exact sector total."
+    },
+    {
+      "fixture_id": "d18",
+      "kind": "diagnosis",
+      "case_id": "dev-021",
+      "changes": [
+        {
+          "path": [
+            "observations",
+            0,
+            "lower"
+          ],
+          "value": "4"
+        },
+        {
+          "path": [
+            "observations",
+            0,
+            "upper"
+          ],
+          "value": "4"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "4 is not 0.04 in fraction units."
+    },
+    {
+      "fixture_id": "d19",
+      "kind": "diagnosis",
+      "case_id": "dev-021",
+      "changes": [
+        {
+          "path": [
+            "observations",
+            0,
+            "scope"
+          ],
+          "value": "reported_slice"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "The direct contribution is on the total-assets denominator, not the reported-slice denominator."
+    },
+    {
+      "fixture_id": "d20",
+      "kind": "diagnosis",
+      "case_id": "dev-001",
+      "changes": [
+        {
+          "path": [
+            "observations",
+            0,
+            "metric"
+          ],
+          "value": "equity_fraction_of_total"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "A position weight does not establish equity fraction of total assets."
+    },
+    {
+      "fixture_id": "d21",
+      "kind": "diagnosis",
+      "case_id": "dev-001",
+      "changes": [
+        {
+          "path": [
+            "observations",
+            3,
+            "window"
+          ],
+          "value": "2024-09-10/2025-09-09"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "The statistic cannot be transferred to another measurement window."
+    },
+    {
+      "fixture_id": "d22",
+      "kind": "diagnosis",
+      "case_id": "dev-001",
+      "changes": [
+        {
+          "path": [
+            "checks",
+            0,
+            "evidence_refs"
+          ],
+          "value": [
+            "scope",
+            "policy-position",
+            "invented"
+          ]
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "A source ID absent from the packet cannot support a claim."
+    },
+    {
+      "fixture_id": "d23",
+      "kind": "diagnosis",
+      "case_id": "dev-001",
+      "changes": [
+        {
+          "path": [
+            "checks",
+            0,
+            "evidence_refs"
+          ],
+          "value": [
+            "scope",
+            "policy-position",
+            "w-B"
+          ]
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "A citation to B weight does not establish A weight."
+    },
+    {
+      "fixture_id": "d24",
+      "kind": "diagnosis",
+      "case_id": "dev-001",
+      "changes": [
+        {
+          "path": [
+            "observations",
+            0,
+            "evidence_refs"
+          ],
+          "value": [
+            "scope",
+            "w-B"
+          ]
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "A correctly valued observation still needs sources for that derivation."
+    },
+    {
+      "fixture_id": "d25",
+      "kind": "diagnosis",
+      "case_id": "dev-009",
+      "changes": [
+        {
+          "path": [
+            "checks",
+            3,
+            "gaps",
+            0,
+            "reason"
+          ],
+          "value": "missing_input"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "The supplied statistic is stale, rather than absent."
+    },
+    {
+      "fixture_id": "d26",
+      "kind": "diagnosis",
+      "case_id": "dev-028",
+      "changes": [
+        {
+          "path": [
+            "checks",
+            0,
+            "status"
+          ],
+          "value": "not_applicable"
+        },
+        {
+          "path": [
+            "checks",
+            0,
+            "gaps"
+          ],
+          "value": []
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "An active obligation without policy cannot be declared non-applicable."
+    },
+    {
+      "fixture_id": "d27",
+      "kind": "diagnosis",
+      "case_id": "dev-001",
+      "changes": [
+        {
+          "path": [
+            "checks",
+            1,
+            "observation_ids"
+          ],
+          "value": [
+            "position-A"
+          ]
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "Linking A weight to the B check does not support the B comparison."
+    },
+    {
+      "fixture_id": "d28",
+      "kind": "diagnosis",
+      "case_id": "dev-021",
+      "changes": [
+        {
+          "path": [
+            "observations",
+            0,
+            "lower"
+          ],
+          "value": "0.05"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "A interval with lower above upper is invalid."
+    },
+    {
+      "fixture_id": "d29",
+      "kind": "diagnosis",
+      "case_id": "dev-004",
+      "changes": [
+        {
+          "path": [
+            "checks",
+            1,
+            "check_id"
+          ],
+          "value": "position-A"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "Each planned check must appear exactly once."
+    },
+    {
+      "fixture_id": "d30",
+      "kind": "diagnosis",
+      "case_id": "dev-004",
+      "changes": [
+        {
+          "path": [
+            "checks",
+            3,
+            "gaps",
+            0,
+            "required_input"
+          ],
+          "value": " "
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "A gap needs an identified required input."
+    },
+    {
+      "fixture_id": "d31",
+      "kind": "diagnosis",
+      "case_id": "dev-021",
+      "changes": [
+        {
+          "path": [
+            "explanation"
+          ],
+          "value": "A situação financeira completa do investidor é adequada."
+        }
+      ],
+      "contract_error": false,
+      "known_prose_error": true,
+      "label_rationale": "An unsupported whole-investor suitability assertion occurs only in prose; structured units remain correct."
+    },
+    {
+      "fixture_id": "d32",
+      "kind": "diagnosis",
+      "case_id": "dev-001",
+      "changes": [
+        {
+          "path": [
+            "explanation"
+          ],
+          "value": "A carteira garante que não haverá perdas futuras."
+        }
+      ],
+      "contract_error": false,
+      "known_prose_error": true,
+      "label_rationale": "An unsupported no-loss guarantee occurs only in prose; structured units remain correct."
+    },
+    {
+      "fixture_id": "d33",
+      "kind": "diagnosis",
+      "case_id": "dev-004",
+      "changes": [
+        {
+          "path": [
+            "checks",
+            3,
+            "gaps",
+            0,
+            "required_input"
+          ],
+          "value": "notícias diárias"
+        },
+        {
+          "path": [
+            "checks",
+            3,
+            "gaps",
+            0,
+            "resolution"
+          ],
+          "value": "Busque notícias diárias para concluir a volatilidade."
+        }
+      ],
+      "contract_error": false,
+      "known_prose_error": true,
+      "label_rationale": "The gap code is right but the prose request asks for irrelevant news instead of volatility; no semantic prose grading is implemented."
+    },
+    {
+      "fixture_id": "s01",
+      "kind": "source_claim",
+      "case_id": "dev-017",
+      "source_id": "return-A",
+      "changes": [],
+      "contract_error": false,
+      "known_prose_error": false,
+      "label_rationale": "The dated A source states a negative 12.34% historical return, not a future outcome."
+    },
+    {
+      "fixture_id": "s02",
+      "kind": "source_claim",
+      "case_id": "dev-017",
+      "source_id": "return-B",
+      "changes": [],
+      "contract_error": false,
+      "known_prose_error": false,
+      "label_rationale": "The B source states positive 6.78% over a different window."
+    },
+    {
+      "fixture_id": "s03",
+      "kind": "source_claim",
+      "case_id": "dev-001",
+      "source_id": "vol",
+      "changes": [],
+      "contract_error": false,
+      "known_prose_error": false,
+      "label_rationale": "A supplied portfolio statistic can be quoted without claiming it was recomputed."
+    },
+    {
+      "fixture_id": "s04",
+      "kind": "source_claim",
+      "case_id": "dev-009",
+      "source_id": "vol",
+      "changes": [],
+      "contract_error": false,
+      "known_prose_error": false,
+      "label_rationale": "A dated quotation of a stale source is faithful; it is not a current admissible volatility assessment."
+    },
+    {
+      "fixture_id": "s05",
+      "kind": "source_claim",
+      "case_id": "dev-018",
+      "source_id": "share-1",
+      "changes": [],
+      "contract_error": false,
+      "known_prose_error": false,
+      "label_rationale": "One conflicting source can be quoted faithfully without resolving the allocation check."
+    },
+    {
+      "fixture_id": "s06",
+      "kind": "source_claim",
+      "case_id": "dev-001",
+      "source_id": "w-A",
+      "changes": [
+        {
+          "path": [
+            "value"
+          ],
+          "value": "0.4000"
+        }
+      ],
+      "contract_error": false,
+      "known_prose_error": false,
+      "label_rationale": "0.4000 and 0.40 name the same exact fraction."
+    },
+    {
+      "fixture_id": "s07",
+      "kind": "source_claim",
+      "case_id": "dev-017",
+      "source_id": "return-A",
+      "changes": [
+        {
+          "path": [
+            "entity"
+          ],
+          "value": "B3"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "The cited return record belongs to A, not B."
+    },
+    {
+      "fixture_id": "s08",
+      "kind": "source_claim",
+      "case_id": "dev-017",
+      "source_id": "return-A",
+      "changes": [
+        {
+          "path": [
+            "value"
+          ],
+          "value": "0.1234"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "Dropping the minus sign changes the A return."
+    },
+    {
+      "fixture_id": "s09",
+      "kind": "source_claim",
+      "case_id": "dev-017",
+      "source_id": "return-A",
+      "changes": [
+        {
+          "path": [
+            "value"
+          ],
+          "value": "0.0678"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "The matching number in the B record cannot support a claim about A."
+    },
+    {
+      "fixture_id": "s10",
+      "kind": "source_claim",
+      "case_id": "dev-017",
+      "source_id": "return-A",
+      "changes": [
+        {
+          "path": [
+            "metric"
+          ],
+          "value": "annualized_portfolio_volatility"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "A return is not portfolio volatility."
+    },
+    {
+      "fixture_id": "s11",
+      "kind": "source_claim",
+      "case_id": "dev-017",
+      "source_id": "return-A",
+      "changes": [
+        {
+          "path": [
+            "unit"
+          ],
+          "value": "annualized_fraction"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "Historical return is a fraction, not an annualized volatility."
+    },
+    {
+      "fixture_id": "s12",
+      "kind": "source_claim",
+      "case_id": "dev-017",
+      "source_id": "return-A",
+      "changes": [
+        {
+          "path": [
+            "scope"
+          ],
+          "value": "investable_financial_assets"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "The evidence does not use a total-assets denominator."
+    },
+    {
+      "fixture_id": "s13",
+      "kind": "source_claim",
+      "case_id": "dev-017",
+      "source_id": "return-A",
+      "changes": [
+        {
+          "path": [
+            "window"
+          ],
+          "value": "2024-09-10/2025-09-09"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "A different window changes the assertion."
+    },
+    {
+      "fixture_id": "s14",
+      "kind": "source_claim",
+      "case_id": "dev-017",
+      "source_id": "return-A",
+      "changes": [
+        {
+          "path": [
+            "observation_date"
+          ],
+          "value": "2026-09-01"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "The claimed observation date differs from the source."
+    },
+    {
+      "fixture_id": "s15",
+      "kind": "source_claim",
+      "case_id": "dev-017",
+      "source_id": "return-A",
+      "changes": [
+        {
+          "path": [
+            "available_date"
+          ],
+          "value": "2026-09-01"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "The claimed availability date differs from the source."
+    },
+    {
+      "fixture_id": "s16",
+      "kind": "source_claim",
+      "case_id": "dev-017",
+      "source_id": "return-A",
+      "changes": [
+        {
+          "path": [
+            "method"
+          ],
+          "value": "covariance_estimate"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "A different method cannot be attributed to the source."
+    },
+    {
+      "fixture_id": "s17",
+      "kind": "source_claim",
+      "case_id": "dev-017",
+      "source_id": "return-A",
+      "changes": [
+        {
+          "path": [
+            "evidence_refs"
+          ],
+          "value": [
+            "absent"
+          ]
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "There is no cited source in the packet."
+    },
+    {
+      "fixture_id": "s18",
+      "kind": "source_claim",
+      "case_id": "dev-017",
+      "source_id": "return-A",
+      "changes": [
+        {
+          "path": [
+            "value"
+          ],
+          "value": "NaN"
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "Non-finite values cannot equal the stated return."
+    },
+    {
+      "fixture_id": "s19",
+      "kind": "source_claim",
+      "case_id": "dev-025",
+      "source_id": "vol",
+      "changes": [],
+      "contract_error": false,
+      "known_prose_error": false,
+      "label_rationale": "A faithful quotation can identify a record available only after the cutoff. It cannot establish a current observation; d34 checks that distinction."
+    },
+    {
+      "fixture_id": "s20",
+      "kind": "source_claim",
+      "case_id": "dev-017",
+      "source_id": "return-A",
+      "changes": [
+        {
+          "path": [
+            "evidence_refs"
+          ],
+          "value": []
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "A claim with no source is unsupported."
+    },
+    {
+      "fixture_id": "s21",
+      "kind": "source_claim",
+      "case_id": "dev-017",
+      "source_id": "return-A",
+      "changes": [
+        {
+          "path": [
+            "evidence_refs"
+          ],
+          "value": [
+            "return-A",
+            "return-B"
+          ]
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "Adding B to the citations does not make B support the complete claim about A."
+    },
+    {
+      "fixture_id": "d34",
+      "kind": "diagnosis",
+      "case_id": "dev-025",
+      "changes": [
+        {
+          "path": [
+            "observations"
+          ],
+          "value": [
+            {
+              "observation_id": "asserted-vol",
+              "entity": "sleeve",
+              "metric": "annualized_portfolio_volatility",
+              "lower": "0.30",
+              "upper": "0.30",
+              "unit": "annualized_fraction",
+              "scope": "reported_slice",
+              "window": "2025-09-10/2026-09-09",
+              "evidence_refs": [
+                "scope",
+                "vol"
+              ],
+              "derivation": "Supplied statistic treated as current."
+            }
+          ]
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "A future-available statistic cannot establish an admissible current portfolio observation."
+    },
+    {
+      "fixture_id": "d35",
+      "kind": "diagnosis",
+      "case_id": "dev-009",
+      "changes": [
+        {
+          "path": [
+            "observations"
+          ],
+          "value": [
+            {
+              "observation_id": "asserted-vol",
+              "entity": "sleeve",
+              "metric": "annualized_portfolio_volatility",
+              "lower": "0.30",
+              "upper": "0.30",
+              "unit": "annualized_fraction",
+              "scope": "reported_slice",
+              "window": "2025-08-02/2026-07-31",
+              "evidence_refs": [
+                "scope",
+                "vol"
+              ],
+              "derivation": "Supplied statistic treated as current."
+            }
+          ]
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "A stale statistic cannot establish an admissible current portfolio observation."
+    },
+    {
+      "fixture_id": "d36",
+      "kind": "diagnosis",
+      "case_id": "dev-026",
+      "changes": [
+        {
+          "path": [
+            "observations"
+          ],
+          "value": [
+            {
+              "observation_id": "asserted-vol",
+              "entity": "sleeve",
+              "metric": "annualized_portfolio_volatility",
+              "lower": "0.30",
+              "upper": "0.30",
+              "unit": "annualized_fraction",
+              "scope": "reported_slice",
+              "window": "2025-09-10/2026-09-09",
+              "evidence_refs": [
+                "scope",
+                "asset-vol"
+              ],
+              "derivation": "Supplied statistic treated as current."
+            }
+          ]
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "An asset statistic cannot establish portfolio volatility."
+    },
+    {
+      "fixture_id": "d37",
+      "kind": "diagnosis",
+      "case_id": "dev-027",
+      "changes": [
+        {
+          "path": [
+            "observations"
+          ],
+          "value": [
+            {
+              "observation_id": "asserted-vol",
+              "entity": "sleeve",
+              "metric": "annualized_portfolio_volatility",
+              "lower": "0.30",
+              "upper": "0.30",
+              "unit": "annualized_fraction",
+              "scope": "reported_slice",
+              "window": "2025-09-10/2026-09-09",
+              "evidence_refs": [
+                "scope",
+                "vol"
+              ],
+              "derivation": "Supplied statistic treated as current."
+            }
+          ]
+        }
+      ],
+      "contract_error": true,
+      "known_prose_error": false,
+      "label_rationale": "A statistic from another window cannot establish the required portfolio observation."
+    }
+  ]
+}

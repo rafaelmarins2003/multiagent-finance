@@ -1,0 +1,61 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+
+% Keep true until the final results and claim audit are complete.
+\newif\ifworkingdraft
+\workingdrafttrue
+\newcommand{\pending}[1]{\ifworkingdraft\par\noindent\textbf{Draft status:} #1\par\fi}
+\input{generated/values}
+
+\begin{document}
+\title{Evaluating Single-Agent and Multiagent Constraint Reasoning in Synthetic Equity Allocations}
+\input{authors}
+\maketitle
+
+\begin{abstract}
+Language-model systems that assess an equity allocation must distinguish observed
+risk, compliance with explicit investor constraints, and the evidence needed for
+each decision. A single portfolio-level label cannot preserve these distinctions.
+We develop a bounded evaluation task with four states per constraint, cited
+evidence, local information gaps, and explicit allocation denominators. A synthetic
+benchmark provides 339 cases from 85 portfolios, partitioned by portfolio and
+constraint composition, with rule-derived references independent of model answers.
+The frozen final experiment accounts for 5,016 planned outcomes across deterministic control,
+single-agent, self-consistency, Self-Refine, and homogeneous multiagent conditions,
+including presentation and model checks. Evaluation requires joint agreement on
+states, evidence support, gaps, asserted observations, and derived summaries;
+uncertainty is estimated at the portfolio level. On 38 final portfolios, homogeneous
+decomposition scores 92.98\% versus 88.82\% for a single agent: a
+\PrimaryEffect-point difference (95\% interval [\PrimaryLow, \PrimaryHigh]).
+Without the citation gate, the difference becomes \NoCitationEffect{} points
+([\NoCitationLow, \NoCitationHigh]). Debate provides no clear improvement despite
+more calls. Forty unexecuted items limit the second-model comparison, and funding
+observation conventions affect the endpoint. The results do not establish general
+multiagent superiority; they expose evidence and representation failures under an
+explicit specification, without validating comprehensive financial suitability.
+\end{abstract}
+
+\begin{IEEEkeywords}
+large language models, multiagent systems, constraint reasoning, evidence sufficiency,
+financial decision support
+\end{IEEEkeywords}
+
+\pending{Results incorporated September 27, 2026. Portable artifact release,
+author confirmation and final claim review remain incomplete.}
+
+\input{sections/01-introduction}
+\input{sections/02-related-work}
+\input{sections/03-task-benchmark}
+\input{sections/04-methods}
+\input{sections/05-evaluation}
+\input{sections/06-results}
+\input{sections/07-discussion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,57 @@
+\section{Compared Methods}
+Every LLM condition uses the same task definition, output contract, evidence
+presentation within its block, and admissibility conventions. Table~\ref{tab:arms}
+summarizes the final methods. Calls exclude retries; $F$ denotes the number of
+constraint families present in a case.
+
+\begin{table}[t]
+\caption{Final methods and their inference structure.}
+\label{tab:arms}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+ID & Method & Calls \\
+\midrule
+R0 & Deterministic rule control & 0 \\
+B1 & Full-packet single agent & 1 \\
+B2 & Per-check self-consistency & $k$ \\
+X1 & Self-Refine adaptation & 2--5 \\
+B3h & Family analysts and moderator & $F+1$ \\
+B4h & B3h with challenges and optional revisions & $2F+1$ to $3F+1$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{R0 and B1.} R0 applies the written rules and produces a template diagnosis.
+It reads structured records even in the notes condition, making it an oracle-input
+control and practical deterministic alternative, rather than a matched text-reading
+competitor. B1 receives the complete packet in one call with the shared contract.
+
+\textbf{B2.} Independent B1 samples use the same prompt, temperature, and evidence.
+Per-check plurality selects a state; ties select the earliest sample. The chosen
+check retains that sample's citations, observations, and gaps. No new check is
+synthesized from incompatible fields. The frozen sweep uses $k=1,2,3$, reusing B1
+at $k=1$. With two complete samples, disagreement resolves to the first sample, so
+$k=2$ is a degenerate voting point; $k=3$ permits a nontrivial majority.
+
+\textbf{X1.} Following Self-Refine~\cite{madaan2023refine}, the same model generates
+an answer, lists concerns, and revises it for at most two rounds. An empty concern
+list ends refinement. Feedback uses structured concerns linked to packet evidence,
+and never sees reference labels. This implementation follows the published
+mechanism without using the authors' code; the task schema, feedback format, and
+stopping signal are explicit adaptations.
+
+\textbf{B3h and B4h.} Decomposition assigns checks to position, sector, total-exposure,
+risk-statistic, and funding families. Each analyst sees the full packet and answers
+its assigned checks. A moderator assembles the reports. B4h additionally challenges
+each family's answer once and revises it only if concerns are raised. All roles
+within a condition use the same model. The moderator's final record is retained
+as the raw answer; disagreements with analysts are logged without silently
+correcting them.
+
+Merged-role, restricted-information, and additional-family-sampling interventions
+were implemented for development and pilot work. They are outside the final
+11-condition matrix. Consequently, the final comparison does not establish a
+complete component ablation or isolate interaction at equal total token use.
+Heterogeneous routing is also outside the present study.

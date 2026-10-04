@@ -1,0 +1,356 @@
+{
+  "$defs": {
+    "CheckReference": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "title": "Check Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "met",
+            "violated",
+            "undetermined",
+            "not_applicable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "observation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Observation Ids",
+          "type": "array"
+        },
+        "support_sets": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "minItems": 1,
+          "title": "Support Sets",
+          "type": "array"
+        },
+        "unresolved_requirements": {
+          "items": {
+            "$ref": "#/$defs/Gap"
+          },
+          "title": "Unresolved Requirements",
+          "type": "array"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check_id",
+        "status",
+        "observation_ids",
+        "support_sets",
+        "unresolved_requirements",
+        "rationale"
+      ],
+      "title": "CheckReference",
+      "type": "object"
+    },
+    "Gap": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "enum": [
+            "missing_input",
+            "missing_constraint",
+            "stale_input",
+            "future_evidence",
+            "conflicting_sources",
+            "scope_unknown",
+            "incompatible_measurement",
+            "unsupported_calculation",
+            "incomplete_mapping"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "required_input": {
+          "title": "Required Input",
+          "type": "string"
+        },
+        "resolution": {
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "required_input",
+        "resolution"
+      ],
+      "title": "Gap",
+      "type": "object"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "properties": {
+        "observation_id": {
+          "title": "Observation Id",
+          "type": "string"
+        },
+        "entity": {
+          "title": "Entity",
+          "type": "string"
+        },
+        "metric": {
+          "title": "Metric",
+          "type": "string"
+        },
+        "lower": {
+          "title": "Lower",
+          "type": "string"
+        },
+        "upper": {
+          "title": "Upper",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "window": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Window"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "derivation": {
+          "title": "Derivation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "observation_id",
+        "entity",
+        "metric",
+        "lower",
+        "upper",
+        "unit",
+        "scope",
+        "evidence_refs",
+        "derivation"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "ReferenceCase": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "input_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Sha256",
+          "type": "string"
+        },
+        "basis": {
+          "const": "synthetic_rule_derived",
+          "title": "Basis",
+          "type": "string"
+        },
+        "authoring_id": {
+          "const": "codex_assisted_development",
+          "title": "Authoring Id",
+          "type": "string"
+        },
+        "human_review_status": {
+          "const": "not_reviewed",
+          "title": "Human Review Status",
+          "type": "string"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/Observation"
+          },
+          "title": "Observations",
+          "type": "array"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/CheckReference"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "summary": {
+          "$ref": "#/$defs/Summary"
+        },
+        "required_claims": {
+          "items": {
+            "$ref": "#/$defs/RequiredClaim"
+          },
+          "title": "Required Claims",
+          "type": "array"
+        },
+        "prohibited_claims": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Prohibited Claims",
+          "type": "array"
+        }
+      },
+      "required": [
+        "case_id",
+        "input_sha256",
+        "basis",
+        "authoring_id",
+        "human_review_status",
+        "observations",
+        "checks",
+        "summary",
+        "required_claims",
+        "prohibited_claims"
+      ],
+      "title": "ReferenceCase",
+      "type": "object"
+    },
+    "RequiredClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "meaning": {
+          "minLength": 1,
+          "title": "Meaning",
+          "type": "string"
+        },
+        "check_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Check Ids",
+          "type": "array"
+        },
+        "support_sets": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "minItems": 1,
+          "title": "Support Sets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claim_id",
+        "meaning",
+        "check_ids",
+        "support_sets"
+      ],
+      "title": "RequiredClaim",
+      "type": "object"
+    },
+    "Summary": {
+      "additionalProperties": false,
+      "properties": {
+        "alignment": {
+          "enum": [
+            "violations_found",
+            "no_violations_found",
+            "undetermined"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "coverage": {
+          "enum": [
+            "complete",
+            "partial",
+            "none"
+          ],
+          "title": "Coverage",
+          "type": "string"
+        },
+        "decidable": {
+          "minimum": 0,
+          "title": "Decidable",
+          "type": "integer"
+        },
+        "required_applicable": {
+          "minimum": 0,
+          "title": "Required Applicable",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "alignment",
+        "coverage",
+        "decidable",
+        "required_applicable"
+      ],
+      "title": "Summary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "mafin-development-references/1",
+      "title": "Format",
+      "type": "string"
+    },
+    "rubric_version": {
+      "const": "equity-constraint-rubric/0.3",
+      "title": "Rubric Version",
+      "type": "string"
+    },
+    "split": {
+      "const": "development",
+      "title": "Split",
+      "type": "string"
+    },
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/ReferenceCase"
+      },
+      "title": "Cases",
+      "type": "array"
+    }
+  },
+  "required": [
+    "format",
+    "rubric_version",
+    "split",
+    "cases"
+  ],
+  "title": "ReferenceSet",
+  "type": "object"
+}

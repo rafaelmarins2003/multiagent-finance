@@ -47,13 +47,16 @@ TABLES: tuple[TableSpec, ...] = (
         caption="Métricas operacionais por modo de execução.",
         label="tab:operacional",
         metrics=[
-            "cases",
+            "planned_items",
+            "completed_items",
+            "failed_items",
+            "reruns",
             "calls_total",
             "failed_attempts",
             "latency_mean_seconds",
             "latency_p50_seconds",
             "latency_p95_seconds",
-            "tokens_per_case",
+            "tokens_per_planned_item",
         ],
     ),
     TableSpec(
@@ -65,7 +68,7 @@ TABLES: tuple[TableSpec, ...] = (
             "factors_avg",
             "factors_cap_rate",
             "justification_words_avg",
-            "cost_usd_per_case",
+            "cost_usd_per_planned_item",
         ],
         include_tariff_note=True,
     ),
@@ -75,8 +78,8 @@ FIGURES: tuple[FigureSpec, ...] = (
     FigureSpec(
         key="cost_per_case",
         title="Custo estimado por caso",
-        metric="cost_usd_per_case",
-        caption="Custo estimado por caso em cada modo de execução.",
+        metric="cost_usd_per_planned_item",
+        caption="Custo estimado por item planejado em cada modo de execução.",
         label="fig:custo",
         include_tariff_note=True,
     ),
@@ -141,14 +144,24 @@ def build_provenance(
         "result_files": [str(path) for path in data.result_files],
         "trace_files": [str(path) for path in data.trace_files],
         "run_ids": sorted(
-            row["run_id"] for arms in data.diagnoses.values() for row in arms.values()
+            run_id for run_id, run in data.runs.items() if run["status"] != "not_run"
         ),
+        "plan_items": [
+            {key: item[key] for key in ("case_id", "arm", "repetition_index", "run_ids",
+                                         "final_run_id", "status", "reruns")}
+            for item in data.plan_items.values()
+        ],
+        "manifest_ids": sorted({
+            str(manifest.get("manifest_id")) for manifest in data.envelopes.values()
+        }),
+        "declared_variations": data.manifest_report.get("declared_variations", {}),
+        "execution_deviations": data.deviations,
         "tariffs": tariffs.as_provenance(),
         "pre_manifest": data.spec.pre_manifest,
         "envelope_differences": data.envelope_differences,
         "envelope_mismatch_reason": data.spec.envelope_mismatch_reason,
-        "superseded_runs": data.superseded_runs,
-        "incomplete_cases_excluded": data.incomplete_cases,
+        "inferred_legacy_replacements": data.superseded_runs,
+        "incomplete_cases": data.incomplete_cases,
         "withdrawn_metrics": metrics["withdrawn_metrics"],
         "notes": data.spec.notes,
     }
@@ -165,6 +178,8 @@ def _provenance_lines(provenance: dict[str, Any], comment: str) -> list[str]:
         f"{comment} tarifas: {provenance['tariffs']['path']} "
         f"v{provenance['tariffs']['version']} cenário {provenance['tariffs']['scenario']}",
     ]
+    if provenance["execution_deviations"]:
+        lines.append(f"{comment} ATENÇÃO blocos com desvio: {provenance['execution_deviations']}")
     if provenance["envelope_differences"]:
         lines.append(
             f"{comment} ATENÇÃO envelope heterogêneo em "
@@ -304,8 +319,12 @@ def write_figure(
     definition = get_metric(spec.metric)
     values = {
         metrics["by_arm"][arm]["label"]: float(metrics["by_arm"][arm][definition.key])
-        for arm in metrics["arms"]
+        for arm in metrics["arms"] if metrics["by_arm"][arm][definition.key] is not None
     }
+    unknown = [
+        metrics["by_arm"][arm]["label"] for arm in metrics["arms"]
+        if metrics["by_arm"][arm][definition.key] is None
+    ]
     pdf_path = output_dir / f"{spec.key}.pdf"
     write_bar_chart_pdf(
         pdf_path,
@@ -316,6 +335,8 @@ def write_figure(
     )
 
     caption = spec.caption
+    if unknown:
+        caption = f"{caption} Valor desconhecido, omitido do gráfico: {', '.join(unknown)}."
     if spec.include_tariff_note:
         caption = f"{caption} {tariffs.caption_note(_models_in(metrics))}"
     if definition.caveat_in_caption:

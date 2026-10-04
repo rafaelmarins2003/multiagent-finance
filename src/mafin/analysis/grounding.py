@@ -1,24 +1,17 @@
-"""Ancoragem factual: toda menção verificável contra o snapshot congelado.
+"""Correspondência heurística de números e tickers contra um snapshot.
 
-O snapshot é exatamente o que o agente recebeu. Então um número ou um ticker
-que aparece na saída ou está lá dentro, ou foi inventado. O rótulo não depende
-do julgamento de ninguém, o que torna esta a evidência de qualidade mais barata
-de defender que o estudo tem.
+O índice cobre o snapshot inteiro, embora agentes recebam visões compactadas.
+O verificador não vincula a afirmação à entidade, ao campo, à unidade ou à
+janela corretos. Conversões e agregações aceitas também podem criar coincidências;
+cálculos legítimos não cobertos podem ser classificados como infundados.
+Portanto, a taxa pode errar nas duas direções e não é um piso de alucinação nem
+uma avaliação independente de qualidade financeira.
 
-**A medida é deliberadamente conservadora.** Onde há ambiguidade — separador
-decimal, conversão percentual, agregação óbvia — o benefício da dúvida vai para
-o sistema avaliado. A consequência é que a taxa reportada é um piso: ela pode
-subestimar alucinação, nunca superestimar. Um número acusado de infundado
-aguenta inspeção manual; um número dado como ancorado talvez não tenha sido de
-fato mostrado ao agente.
-
-Duas fontes conhecidas de conservadorismo, declaradas em vez de escondidas:
-
-1. O índice cobre o snapshot inteiro, enquanto o prompt recebe uma visão
-   compactada dele (`mafin.data.compact`). Um valor descartado na compactação
-   ainda conta como ancorado.
-2. O trace guarda o hash do prompt, não o texto, então não há como verificar
-   contra o que foi literalmente enviado.
+Traces atuais guardam texto do prompt sujeito a truncamento; traces antigos
+podem conter somente hashes. Este módulo não usa esse texto para limitar o
+índice à evidência efetivamente apresentada. O caminho v2 usa o verificador de
+afirmações estruturadas em mafin.diagnosis.verification; este índice legado recusa
+pacotes e snapshots v2 para impedir seu uso como métrica de qualidade nova.
 """
 
 from __future__ import annotations
@@ -174,6 +167,10 @@ class SnapshotIndex:
     """Valores e tickers que o snapshot torna disponíveis, com sua origem."""
 
     def __init__(self, snapshot: dict[str, Any]):
+        if snapshot.get("diagnosis_input") is not None or snapshot.get("schema_version") == (
+            "mafin-diagnosis-input/2"
+        ):
+            raise ValueError("v2 evidence requires mafin.diagnosis.verification, not SnapshotIndex")
         self.portfolio_tickers: set[str] = set()
         self.mentioned_tickers: set[str] = set()
         self._raw_values: list[tuple[float, str]] = []

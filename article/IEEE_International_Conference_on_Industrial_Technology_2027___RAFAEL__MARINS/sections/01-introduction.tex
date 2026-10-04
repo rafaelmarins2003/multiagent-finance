@@ -1,0 +1,37 @@
+\section{Introduction}
+An equity allocation can breach a concentration limit while lacking the evidence
+needed to assess another constraint. The denominator also matters: a position that
+represents 40\% of an equity sleeve does not necessarily represent 40\% of an
+investor's total financial assets. A diagnosis that collapses risk, alignment, and
+uncertainty into one severity label can conceal both an established violation and
+an unresolved assessment.
+
+Language models offer a flexible interface for reading evidence and producing
+structured checks. Multiagent decomposition, voting, and critique add possible
+routes to improve those checks, but also add inference and failure opportunities.
+The relevant engineering question is whether the additional organization improves
+verifiable decisions enough to justify its measured resource use. Agreement among
+the evaluated systems cannot itself establish correctness, and a more decisive
+answer is undesirable when the required evidence is absent.
+
+We therefore study a deliberately restricted task: evaluating explicit constraints
+on synthetic, long-only, unlevered equity allocations. Policies and source records
+are supplied in the input. The system neither recommends trades nor decides which
+policies an investor should adopt. This distinction is consequential because
+real-world robo-advice involves investor behavior and outcomes beyond a structured
+constraint check~\cite{dacunto2019robo}.
+
+The study asks three questions. First, how does homogeneous decomposition compare
+with a strong single agent on reference-exact diagnoses and measured token use?
+Second, do answers change under relevant policy or evidence interventions while
+remaining invariant to irrelevant changes? Third, how sensitive are comparisons
+to evidence presentation, citation conventions, and the underlying model?
+
+The implemented contributions are a diagnosis contract that separates observations,
+alignment, and evidence sufficiency; an inspectable synthetic benchmark with paired
+interventions and model-independent references; and an execution and evaluation
+protocol comparing simple and multiagent methods under a shared task definition.
+The experiment finds no established general decomposition advantage; citation
+requirements, observation conventions and operational coverage materially affect
+interpretation. The contribution is a bounded evaluation with inspectable failures
+and uncertainty. Financial suitability and benefits to investors remain untested.

@@ -1,0 +1,177 @@
+{
+  "$defs": {
+    "Annotation": {
+      "additionalProperties": false,
+      "properties": {
+        "annotation_id": {
+          "minLength": 1,
+          "title": "Annotation Id",
+          "type": "string"
+        },
+        "annotator_id": {
+          "minLength": 1,
+          "title": "Annotator Id",
+          "type": "string"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "title": "Recorded At",
+          "type": "string"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "input_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Sha256",
+          "type": "string"
+        },
+        "rubric_version": {
+          "const": "equity-constraint-rubric/0.3",
+          "title": "Rubric Version",
+          "type": "string"
+        },
+        "phase": {
+          "enum": [
+            "independent",
+            "adjudication"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "supersedes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Supersedes",
+          "type": "array"
+        },
+        "decisions": {
+          "items": {
+            "$ref": "#/$defs/ReviewerDecision"
+          },
+          "title": "Decisions",
+          "type": "array"
+        },
+        "realism": {
+          "enum": [
+            "plausible",
+            "implausible",
+            "cannot_judge"
+          ],
+          "title": "Realism",
+          "type": "string"
+        },
+        "realism_notes": {
+          "title": "Realism Notes",
+          "type": "string"
+        },
+        "rubric_issues": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rubric Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "annotation_id",
+        "annotator_id",
+        "recorded_at",
+        "case_id",
+        "input_sha256",
+        "rubric_version",
+        "phase",
+        "supersedes",
+        "decisions",
+        "realism",
+        "realism_notes",
+        "rubric_issues"
+      ],
+      "title": "Annotation",
+      "type": "object"
+    },
+    "ReviewerDecision": {
+      "additionalProperties": false,
+      "description": "An annotator's uncertainty is separate from a financial 'undetermined'.",
+      "properties": {
+        "check_id": {
+          "title": "Check Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "enum": [
+                "met",
+                "violated",
+                "undetermined",
+                "not_applicable"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Label"
+        },
+        "confidence": {
+          "enum": [
+            "certain",
+            "uncertain",
+            "cannot_judge"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "support_sets": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Support Sets",
+          "type": "array"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check_id",
+        "label",
+        "confidence",
+        "support_sets",
+        "reason"
+      ],
+      "title": "ReviewerDecision",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "mafin-human-annotations/1",
+      "title": "Format",
+      "type": "string"
+    },
+    "annotations": {
+      "items": {
+        "$ref": "#/$defs/Annotation"
+      },
+      "title": "Annotations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "format",
+    "annotations"
+  ],
+  "title": "AnnotationSet",
+  "type": "object"
+}

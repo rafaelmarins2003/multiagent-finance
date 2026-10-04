@@ -6,6 +6,9 @@ from typing import Any
 from mafin.agents.base import Agent
 from mafin.baselines.prompts import render_diagnosis_prompt
 from mafin.config import DEFAULT_LLM, DEFAULT_TEMPERATURE
+from mafin.diagnosis import DiagnosisInput, ModelDiagnosis
+from mafin.diagnosis import prompts as diagnosis_prompts
+from mafin.diagnosis.verification import diagnosis_artifact
 from mafin.schema import DiagnosisClassification, PortfolioDiagnosisOutput
 
 SYSTEM_PROMPT = """Você é uma LLM única usada como baseline de diagnóstico de carteira.
@@ -52,6 +55,31 @@ class SingleShotDiagnosisAgent(Agent):
             structured_reasoning=self.structured_reasoning,
         )
         return self._invoke_structured(prompt, schema=PortfolioDiagnosisOutput)
+
+
+class ConstraintDiagnosisAgent(Agent):
+    """Single-agent v2 diagnosis of a frozen packet against its assessment plan."""
+
+    role = "single_llm"
+    system_prompt = diagnosis_prompts.SYSTEM_PROMPT
+
+    def run(self, state: dict[str, Any]) -> dict[str, Any]:
+        packet = DiagnosisInput.model_validate(state["diagnosis_input"])
+        presentation = state.get("presentation", "structured")
+        artifact = diagnosis_artifact(packet, self.run_diagnosis(packet, presentation))
+        return {
+            "diagnosis": {
+                "role": self.role,
+                "model": self.model,
+                **artifact,
+            }
+        }
+
+    def run_diagnosis(
+        self, packet: DiagnosisInput, presentation: str = "structured"
+    ) -> ModelDiagnosis:
+        prompt = diagnosis_prompts.render_user_prompt(packet, presentation)
+        return self._invoke_structured(prompt, schema=ModelDiagnosis)
 
 
 def _unique(items: list[str], *, limit: int = 10) -> list[str]:

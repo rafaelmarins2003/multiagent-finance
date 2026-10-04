@@ -1,8 +1,9 @@
 # Execução enriquecida que sustentou as tabelas do artigo submetido ao ENIAC 2026.
 #
-# Este arquivo existe para que a execução publicada continue reproduzível pelo
-# pipeline novo, e para que suas limitações fiquem registradas em vez de ficarem
-# implícitas na lista de globs que estava embutida no script antigo.
+# Este arquivo preserva a seleção declarada para reanálise caso os inputs sejam
+# recuperados. Os resultados individuais, snapshots e traces não estão neste
+# checkout (auditoria M01, 2026-09-10). Não promete uma reprodução disponível.
+# Veja docs/research/evidence-inventory.md e artifact-manifest.json.
 #
 # Não use este experimento como base de novas conclusões: os braços foram
 # executados sob concorrência diferente, o debate rodou com uma única rodada

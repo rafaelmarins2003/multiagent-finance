@@ -1,0 +1,33 @@
+\section{Related Work}
+\textbf{Financial reasoning and decision support.}
+FinQA evaluates numerical reasoning using financial documents and executable
+reference programs~\cite{chen2021finqa}. It illustrates the value of an explicit
+reference, but does not evaluate the alignment of an allocation with supplied
+investor constraints. FinCon studies financial decision making using a hierarchical
+multiagent design and verbal reinforcement~\cite{yu2024fincon}. Its sequential
+investment setting differs from our static evidence packets. We consequently do
+not present our implementation as a reproduction of FinCon or compare its trading
+results with constraint accuracy. Research on robo-advising also measures outcomes
+involving actual investors~\cite{dacunto2019robo}; those claims require evidence
+absent from the present benchmark.
+
+\textbf{Inference organization.}
+Self-consistency aggregates multiple reasoning samples~\cite{wang2023consistency}.
+Our adaptation votes separately for each planned check and preserves the selected
+sample's supporting fields. Self-Refine iterates generation, feedback, and
+revision~\cite{madaan2023refine}; we implement this mechanism with structured,
+packet-linked feedback. Multiagent debate motivates testing whether challenges
+help expose mistakes~\cite{du2024debate}. Our family-specific challenge and optional
+revision procedure is an adaptation, rather than a reproduction of that paper's
+debate protocol. These distinctions prevent architectural names from implying
+equivalence to published implementations.
+
+\textbf{Evidence and abstention.}
+Citation evaluation distinguishes an answer's quality from its supporting
+references~\cite{gao2023citations}. Here, support is checkable against a finite
+packet, while citation conventions remain author-defined. Selective classification
+studies prediction with rejection~\cite{geifman2017selective}; our
+\emph{undetermined} state instead denotes insufficient admissible evidence for a
+specific check. It is not a calibrated confidence threshold, and no selective-risk
+guarantee is claimed. Correctly retaining an unresolved check is part of the task,
+rather than a penalty for failing to be conclusive.

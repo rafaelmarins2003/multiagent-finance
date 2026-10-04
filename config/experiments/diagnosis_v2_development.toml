@@ -1,0 +1,40 @@
+# Comparação dos braços v2 no split de desenvolvimento (M09).
+#
+# Declaração pronta para uso; nenhum experimento comparativo foi executado ainda.
+# Os caminhos abaixo apontam para blocos que o M10/M11 vão gerar em
+# data/results/diagnosis-v2/ (ignorado pelo git). Rodar a análise antes disso falha
+# com "nenhum arquivo de resultados", que é o comportamento correto: não existe
+# resultado a reportar.
+#
+# Um bloco por braço, todos sob o mesmo envelope de execução (M07). Braços com
+# apresentações diferentes não são agregados: a apresentação faz parte do nome do
+# braço (b1@notes, b1@structured).
+
+name = "diagnosis_v2_development"
+title = "Braços v2 no desenvolvimento do benchmark 0.2"
+
+arms = [
+    "r0@notes",
+    "b1@notes",
+    "b2@notes",
+    "x1@notes",
+    "b3h@notes",
+    "b4h@notes",
+]
+
+results = ["data/results/diagnosis-v2/development/*.json"]
+traces = ["data/results/diagnosis-v2/development/*.sqlite3"]
+
+notes = """
+r0 é o controle determinístico: zero tokens e teto atingível, não um competidor. \
+b2 roda em vários números de amostras para varrer a faixa de orçamento declarada; \
+cada nível é um bloco próprio. As definições dos braços estão em \
+docs/research/baseline-arms.md e as métricas em docs/research/metric-dictionary.md."""
+
+[arm_labels]
+"r0@notes" = "Controle por regras"
+"b1@notes" = "Agente único"
+"b2@notes" = "Self-consistency"
+"x1@notes" = "Self-Refine (L09)"
+"b3h@notes" = "Decomposição"
+"b4h@notes" = "Decomposição com debate"

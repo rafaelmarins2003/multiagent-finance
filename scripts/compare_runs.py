@@ -1,7 +1,11 @@
-"""Report whether two or more runs were executed under comparable envelopes.
+"""Compare execution manifests field by field.
 
-Answers the question that the enriched execution could not: are these numbers
-allowed in the same table? Exits non-zero when they are not.
+Versioned manifests classify every field as comparability-breaking or benign; model
+routes and role settings are compared per arm, and an unlisted difference breaks
+comparability. Legacy plans lack most fields and are reported as incomplete, never
+as equivalent. A passing result covers the recorded configuration only; it does
+not establish that the experiment design isolates a causal factor. Exit 4 indicates
+a breaking difference or incomplete configuration.
 
     uv run python scripts/compare_runs.py data/results/a.json data/results/b.json
     uv run python scripts/compare_runs.py --trace-db data/traces/run.sqlite3
@@ -75,14 +79,22 @@ def main() -> None:
     report = compare_manifests(manifests)
     print(f"Comparing {len(manifests)} runs: {', '.join(manifests)}\n")
 
+    missing = {name: fields for name, fields in report["missing_comparability_fields"].items()
+               if fields}
+    if missing:
+        print("Incomplete configuration (missing fields are unknown, not equal):")
+        for name, fields in missing.items():
+            print(f"  {name}: {', '.join(fields)}")
+        print()
+
     if report["benign_differences"]:
-        print("Benign differences (expected between runs):")
+        print("Other differences (not enforced by this check; review their impact):")
         for field, values in report["benign_differences"].items():
             print(f"  {field}: {values}")
         print()
 
     if report["comparable"]:
-        print("COMPARABLE: no envelope field that affects a measurement differs.")
+        print("RECORDED CONFIGURATIONS MATCH for every controlled field.")
         return
 
     print("NOT COMPARABLE. These fields differ and change what is measured:")

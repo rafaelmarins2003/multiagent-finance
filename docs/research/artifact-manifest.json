@@ -1,0 +1,628 @@
+{
+  "manifest_version": 1,
+  "audit_task": "M01",
+  "audit_date": "2026-09-10",
+  "baseline_git_commit": "be03b3a152ce6095bed1b3d0b2c27f9bd3c36ebd",
+  "checksum_algorithm": "SHA-256 over raw bytes, not mafin stable_hash or workload_hash",
+  "scope": "Tracked evidence at baseline commit; paths from saved provenance checked in working tree. No investor data or raw outputs copied.",
+  "recovery_search": {
+    "locations": [
+      "repository working tree including ignored data paths",
+      "reachable local Git history and refs"
+    ],
+    "not_searched": [
+      "other machines or backups",
+      "remote artifact stores",
+      "unreachable Git objects"
+    ],
+    "raw_experiment_files_found": 0,
+    "historical_snapshot_exact_paths": "unavailable; not enumerated in saved provenance"
+  },
+  "historical_provenance_path": "article/my_template/tables/legacy_enriched/provenance.json",
+  "historical_analysis_generation": {
+    "generated_at": "2026-08-12T03:00:26.508173+00:00",
+    "git": {
+      "commit": "9c1784e48566b38c74c6348c5f53616573bed072",
+      "dirty": true
+    },
+    "arms": [
+      "b1",
+      "b2",
+      "b3",
+      "b4h",
+      "b4r"
+    ],
+    "cases": 20,
+    "kept_run_ids_count": 100,
+    "recorded_result_files_count": 21,
+    "recorded_trace_files_count": 22,
+    "envelope_differences": {
+      "llm_max_concurrency": [
+        1,
+        3
+      ]
+    },
+    "superseded_runs": [
+      {
+        "case_id": "xp-top-acoes-2025-11",
+        "arm": "b4h",
+        "kept_run_id": "enriched_xp-top-acoes-2025-11_retry_b4h_c572efafd3",
+        "dropped_run_id": "enriched_xp-top-acoes-2025-11_b4h_610267a9b9",
+        "dropped_status": "error"
+      }
+    ]
+  },
+  "static_corpus": {
+    "path": "examples/portfolios/portfolios.json",
+    "collection_date_as_recorded": "2026-05-10",
+    "source_claims_externally_reverified": false,
+    "summary": {
+      "portfolios": 43,
+      "unique_tickers": 88,
+      "risk_tolerance": {
+        "aggressive": 13,
+        "conservative": 8,
+        "moderate": 22
+      },
+      "horizon": {
+        "long": 32,
+        "medium": 10,
+        "short": 1
+      },
+      "weights_attribution": {
+        "assumed_equal_weight": 27,
+        "explicit_from_source": 16
+      },
+      "broker": {
+        "BB Investimentos": 10,
+        "BTG Pactual": 6,
+        "Itaú BBA": 4,
+        "Planner Corretora": 1,
+        "Safra": 1,
+        "Santander": 1,
+        "Terra Investimentos": 3,
+        "XP Investimentos": 9,
+        "Ágora Investimentos": 8
+      },
+      "composition_date_min": "2024-09-01",
+      "composition_date_max": "2026-05-01",
+      "holdings_min": 5,
+      "holdings_max": 15,
+      "source_url_present": 43,
+      "v1_schema_validation_failures": 0
+    }
+  },
+  "selected_static_cases": {
+    "membership_source": "article/my_template/tables/legacy_enriched/provenance.json",
+    "case_ids": [
+      "agora-arrojada-2026-01",
+      "agora-arrojada-2026-04",
+      "agora-arrojada-2026-05",
+      "agora-dividendos-2026",
+      "agora-top-10-2024-10",
+      "agora-top10-2026-01",
+      "agora-top10-2026-03",
+      "agora-top10-2026-05",
+      "bb-5mais-2024-09",
+      "bb-5mais-2026-01",
+      "bb-dividendos-2025-q3",
+      "btg-10sim-2026-05",
+      "btg-analise-tecnica-2026-05",
+      "btg-dividendos-2026-05",
+      "btg-small-caps-2026-05",
+      "xp-carteira-valor-2026-01",
+      "xp-small-caps-2026-05",
+      "xp-top-acoes-2025-11",
+      "xp-top-acoes-2026-01",
+      "xp-top-acoes-2026-04"
+    ],
+    "summary": {
+      "portfolios": 20,
+      "unique_tickers": 68,
+      "risk_tolerance": {
+        "aggressive": 7,
+        "conservative": 3,
+        "moderate": 10
+      },
+      "horizon": {
+        "long": 15,
+        "medium": 5
+      },
+      "weights_attribution": {
+        "assumed_equal_weight": 12,
+        "explicit_from_source": 8
+      },
+      "broker": {
+        "BB Investimentos": 3,
+        "BTG Pactual": 4,
+        "XP Investimentos": 5,
+        "Ágora Investimentos": 8
+      },
+      "composition_date_min": "2024-09-01",
+      "composition_date_max": "2026-05-01",
+      "holdings_min": 5,
+      "holdings_max": 15,
+      "source_url_present": 20,
+      "v1_schema_validation_failures": 0
+    },
+    "limitation": "ID joins recover static composition metadata, not original enriched input hashes, input equality across arms, selection rationale, or diagnostic correctness."
+  },
+  "available_artifacts": [
+    {
+      "path": "article/Template_SBC/template-latex/refs.bib",
+      "sha256": "c512475eaffa6e6c5baa3f2f0bd8cb3fc9ae371b58d79f47d8a48555179d7429",
+      "size_bytes": 3440,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/Template_SBC/template-latex/sbc-template.tex",
+      "sha256": "8bce21ecdcbbdccbc3fb5bab98ae9aa3fe7dc091d350470a9ef4f82cacfdf1f6",
+      "size_bytes": 2946,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "status_documentation_updated"
+    },
+    {
+      "path": "article/Template_SBC/template-latex/sections/01-introducao.tex",
+      "sha256": "552d0f83c7cf975ce8fc12cefd027927c36a040d6d1cfee6291df46013eac2a6",
+      "size_bytes": 2748,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/Template_SBC/template-latex/sections/02-trabalhos-relacionados.tex",
+      "sha256": "4406a7496ea030278899db519211b8a2a96031eacb1371b256fe985aa8b443c6",
+      "size_bytes": 3160,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/Template_SBC/template-latex/sections/03-arquitetura.tex",
+      "sha256": "cb3872bfde597d3fd1317f365b188fef36267fab72141ea4fca6602bc349a592",
+      "size_bytes": 8827,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/Template_SBC/template-latex/sections/04-metodologia.tex",
+      "sha256": "f4ce6c6e9d88d4c40233024c34a6820da09cdc497a25ee4a653e81578b7b6fc7",
+      "size_bytes": 8173,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/Template_SBC/template-latex/sections/05-resultados.tex",
+      "sha256": "d9ea36eaddddfb3eb492f397722405ae48708344652ff742518725e1790b6f33",
+      "size_bytes": 15136,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "status_documentation_updated"
+    },
+    {
+      "path": "article/Template_SBC/template-latex/sections/06-ameacas.tex",
+      "sha256": "fcd10eec22df7b19f864d37eba76c6bdcd3c81918edafdd09c7044a5649b4d90",
+      "size_bytes": 2008,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/Template_SBC/template-latex/sections/07-conclusao.tex",
+      "sha256": "43cba04812e6451c4cdc8b577eb8e936cec5297156389650b13f0dfe324b03a4",
+      "size_bytes": 2020,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/my_template/figures/accuracy_proxy.pdf",
+      "sha256": "441bc82ea16718276835e7087263f22f67322d5acbf2822b1b8998aa7589fd3a",
+      "size_bytes": 1612,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/my_template/figures/cost_proxy.pdf",
+      "sha256": "50eb965be0b22c4421c71acd9aea3cdcf9e281fd2850b092e1b81e17c6eec2f6",
+      "size_bytes": 1612,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/my_template/figures/legacy_enriched/conclusive_rate.pdf",
+      "sha256": "1abc889a0268ff0040cab2e3ffd7e13f7d25a2599cec0f257dc99f745dde55a8",
+      "size_bytes": 1614,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/my_template/figures/legacy_enriched/conclusive_rate.tex",
+      "sha256": "a9afc889aa3f6a06e610c2c8af8815992ed8bddc0c93f44274484c65a4c8dfb5",
+      "size_bytes": 1134,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/my_template/figures/legacy_enriched/cost_per_case.pdf",
+      "sha256": "a8b74ae36c49623d5eacb0de85585114156ea915e3dca5ba8b0706ad3df8abf8",
+      "size_bytes": 1621,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/my_template/figures/legacy_enriched/cost_per_case.tex",
+      "sha256": "6a4a9edc07c7679c8b8e79c536328db727eed0ea7a20bb3f3655c7ab76b27e3b",
+      "size_bytes": 1089,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/my_template/main.tex",
+      "sha256": "9b79cf8a9621b0b3c06a284d53f8bb54f6c98b6a264a554f93b4cb2af50ca40a",
+      "size_bytes": 7866,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "status_documentation_updated"
+    },
+    {
+      "path": "article/my_template/refs.bib",
+      "sha256": "e3dec7530bbc2faac5259fcf7d5f9c0577803656f21c3d30772ada1208ce2f7c",
+      "size_bytes": 3152,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/my_template/sections/01-introducao.tex",
+      "sha256": "507a41a4a6a13907d60c1464383f3176a3ad2d815707f8d50f8656d0fec5c7c9",
+      "size_bytes": 3338,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/my_template/sections/02-trabalhos-relacionados.tex",
+      "sha256": "3e0c6d30ed3682d441a7b9c41a6ea2175b375d4581bfaa85ed193adaa98b4be4",
+      "size_bytes": 4101,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/my_template/sections/03-arquitetura.tex",
+      "sha256": "99f176e8d2beb7a085c2651576617f1f8620a2744c95397c5501bd97a12b01f3",
+      "size_bytes": 8666,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/my_template/sections/04-metodologia.tex",
+      "sha256": "42d9e36385c066e956c31de4146109cc0ae09ed9c75bc6d3fe0329d01c3eb56d",
+      "size_bytes": 5062,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/my_template/sections/05-resultados.tex",
+      "sha256": "eec24380eef812d8001fadb3f55b59b3e64d48e16ca58ea689ec58473db04a63",
+      "size_bytes": 11053,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "status_documentation_updated"
+    },
+    {
+      "path": "article/my_template/sections/06-ameacas.tex",
+      "sha256": "136c3cf3243cb07c7724757562c9233c64b381e73cff13e7c19fbece30980cf9",
+      "size_bytes": 1917,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/my_template/sections/07-conclusao.tex",
+      "sha256": "f45a020d9b62b6164c64cbfad34fd7fd76f438d7d8bf2a4173a70113f4967225",
+      "size_bytes": 1963,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/my_template/tables/legacy_enriched/classificacoes.csv",
+      "sha256": "99148c0301d8bac25d12ab3ceff86d82da5024a404ff1bbd66d795b2ad530961",
+      "size_bytes": 866,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/my_template/tables/legacy_enriched/classificacoes.tex",
+      "sha256": "74029f50b546a6e992817d60580fb50ffd7f568073c4c3279d94b345fe273a17",
+      "size_bytes": 1142,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/my_template/tables/legacy_enriched/comparacao.csv",
+      "sha256": "f13c0624b41b5fe4521600d3c5d4893c8ce1b2f54c8a5343774183c6c64ca5fc",
+      "size_bytes": 1022,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/my_template/tables/legacy_enriched/comparacao.tex",
+      "sha256": "57bd7b3a47614de6e964f33e070d3fcd6a1299679d9715774f75143fafb4a76c",
+      "size_bytes": 1784,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/my_template/tables/legacy_enriched/operacional.csv",
+      "sha256": "f8aaa4c673f8c4af30c268f6d751403cf4b8d2a0acbc54c2015951b0878e18b9",
+      "size_bytes": 1038,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/my_template/tables/legacy_enriched/operacional.tex",
+      "sha256": "d4634cc45e2a0f062c1025b05e36110398c747d4795b68c95217620be8613bb4",
+      "size_bytes": 1337,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "article/my_template/tables/legacy_enriched/provenance.json",
+      "sha256": "5ef2589de6c7edb95e333c4e284759ccec356c440d31e25cf861122b173e1af8",
+      "size_bytes": 12239,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "config/experiments/legacy_enriched.toml",
+      "sha256": "1921f800e2293bbfafc09f12adcd21c04119aa5675b32476a91d4697511bfb90",
+      "size_bytes": 1995,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "status_documentation_updated"
+    },
+    {
+      "path": "config/tariffs.toml",
+      "sha256": "522bdc3bb96820f47e7527771b4b7af06a85b86dc63430c1dba4ae26ff4a4e5f",
+      "size_bytes": 2203,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "data/results/article_comparison_metrics.csv",
+      "sha256": "1097a04b851c98a34341bc4cde6e0cf0e126ce532f749cfe7456af531dbc1ea6",
+      "size_bytes": 943,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "data/results/article_comparison_metrics.json",
+      "sha256": "7d9eb49f52d354ba3eb1c05caf89751c289d5a1dc10c21bb3e2406dceab48095",
+      "size_bytes": 4934,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "examples/portfolios/portfolios.json",
+      "sha256": "10e3ca1aadeb56297e917fe08cf6fac0a301e968d59661f6f27565f5e921722e",
+      "size_bytes": 78332,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    },
+    {
+      "path": "examples/sample_portfolio.json",
+      "sha256": "c8841b4c15e08eae78fc9389a33b3977c4997931826c05d7cc711c78b04cbf61",
+      "size_bytes": 435,
+      "hash_scope": "bytes_at_baseline_commit",
+      "working_tree_state_at_audit": "unchanged"
+    }
+  ],
+  "unavailable_artifacts_named_by_provenance": [
+    {
+      "path": "data/results/enriched_20260512T054520Z_bb-dividendos-2025-q3.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/results/enriched_20260512T054520Z_btg-10sim-2026-05.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/results/enriched_20260512T054520Z_btg-analise-tecnica-2026-05.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/results/enriched_20260512T054520Z_btg-dividendos-2026-05.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/results/enriched_20260512T054520Z_btg-small-caps-2026-05.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/results/enriched_20260512T054520Z_xp-carteira-valor-2026-01.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/results/enriched_20260512T054520Z_xp-small-caps-2026-05.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/results/enriched_20260512T054520Z_xp-top-acoes-2025-11.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/results/enriched_20260512T054520Z_xp-top-acoes-2026-01.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/results/enriched_20260512T054520Z_xp-top-acoes-2026-04.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/results/retry_enriched_xp_top_acoes_b4h.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/results/enriched_real_full_remaining_retry_20260512T131305Z_agora-arrojada-2026-01.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/results/enriched_real_full_remaining_retry_20260512T131305Z_agora-arrojada-2026-04.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/results/enriched_real_full_remaining_retry_20260512T131305Z_agora-arrojada-2026-05.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/results/enriched_real_full_remaining_retry_20260512T131305Z_agora-dividendos-2026.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/results/enriched_real_full_remaining_retry_20260512T131305Z_agora-top-10-2024-10.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/results/enriched_real_full_remaining_retry_20260512T131305Z_agora-top10-2026-01.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/results/enriched_real_full_remaining_retry_20260512T131305Z_agora-top10-2026-03.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/results/enriched_real_full_remaining_retry_20260512T131305Z_agora-top10-2026-05.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/results/enriched_real_full_remaining_retry_20260512T131305Z_bb-5mais-2024-09.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/results/enriched_real_full_remaining_retry_20260512T131305Z_bb-5mais-2026-01.json",
+      "kind": "individual_results",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_20260512T054520Z_bb-dividendos-2025-q3.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_20260512T054520Z_btg-10sim-2026-05.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_20260512T054520Z_btg-analise-tecnica-2026-05.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_20260512T054520Z_btg-dividendos-2026-05.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_20260512T054520Z_btg-small-caps-2026-05.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_20260512T054520Z_xp-carteira-valor-2026-01.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_20260512T054520Z_xp-small-caps-2026-05.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_20260512T054520Z_xp-top-acoes-2025-11.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_20260512T054520Z_xp-top-acoes-2026-01.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_20260512T054520Z_xp-top-acoes-2026-04.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/retry_enriched_xp_top_acoes_b4h.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_real_full_remaining_retry_20260512T131305Z_agora-arrojada-2026-01.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_real_full_remaining_retry_20260512T131305Z_agora-arrojada-2026-04.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_real_full_remaining_retry_20260512T131305Z_agora-arrojada-2026-05.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_real_full_remaining_retry_20260512T131305Z_agora-dividendos-2026.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_real_full_remaining_retry_20260512T131305Z_agora-top-10-2024-10.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_real_full_remaining_retry_20260512T131305Z_agora-top10-2026-01.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_real_full_remaining_retry_20260512T131305Z_agora-top10-2026-03.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_real_full_remaining_retry_20260512T131305Z_agora-top10-2026-05.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_real_full_remaining_retry_20260512T131305Z_bb-5mais-2024-09.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_real_full_remaining_retry_20260512T131305Z_bb-5mais-2026-01.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    },
+    {
+      "path": "data/traces/enriched_real_full_remaining_retry_20260512T131305Z_bb-5mais-2026-05.sqlite3",
+      "kind": "sqlite_trace",
+      "status": "unavailable_in_audited_checkout"
+    }
+  ]
+}

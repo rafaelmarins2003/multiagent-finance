@@ -1,0 +1,231 @@
+{
+  "format": "diagnosis-contract-examples/1",
+  "status": "proposed_semantic_examples_not_runtime_inputs",
+  "notice": "All assets, statistics and policy limits are synthetic. Limits illustrate semantics; they are not financial recommendations or validated investor profiles. Apply case overrides to base by ID. Base constraints are templates; required_constraints selects the case's assessment plan. Evidence admissibility is stipulated. Expected checks are met, violated or undetermined for the listed required constraints only.",
+  "base": {
+    "scope": {
+      "kind": "equity_sleeve",
+      "weights_basis": "reported_slice",
+      "complete_for_declared_scope": true,
+      "equity_fraction_of_total": 0.1,
+      "total_basis": "investable_financial_assets",
+      "all_equity_holdings_included": true
+    },
+    "holdings": [
+      {"ticker": "AAAA3", "weight": 0.4},
+      {"ticker": "BBBB3", "weight": 0.35},
+      {"ticker": "CCCC3", "weight": 0.25}
+    ],
+    "evidence_sources": {
+      "fixture_holdings": "The resolved case's synthetic holdings and completeness declaration.",
+      "fixture_volatility": "A stipulated portfolio statistic for the equity slice over 2025-09-10 through 2026-09-09; no actual price series or LLM output is represented.",
+      "fixture_scope": "The resolved case's explicit declaration of total equity allocation and valuation basis.",
+      "fixture_policy": "An explicit synthetic investor policy, amended only by the case's constraint limit overrides."
+    },
+    "observations": {
+      "position_max": {
+        "metric": "max_position_weight",
+        "value": 0.4,
+        "unit": "fraction",
+        "scope": "reported_slice",
+        "evidence_state": "sufficient",
+        "evidence_refs": ["fixture_holdings"],
+        "method": "maximum of complete supplied position weights"
+      },
+      "portfolio_volatility": {
+        "metric": "annualized_portfolio_volatility",
+        "value": 0.3,
+        "unit": "annualized_fraction",
+        "scope": "reported_slice",
+        "evidence_state": "sufficient",
+        "evidence_refs": ["fixture_volatility"],
+        "method": "synthetic stipulated estimate, not computed from per-asset volatilities"
+      },
+      "total_equity_share": {
+        "metric": "equity_fraction_of_total",
+        "value": 0.1,
+        "unit": "fraction",
+        "scope": "investable_financial_assets",
+        "evidence_state": "sufficient",
+        "evidence_refs": ["fixture_scope"],
+        "method": "explicit complete-equity-allocation declaration"
+      }
+    },
+    "constraints": {
+      "position_cap": {
+        "observation_id": "position_max",
+        "operator": "le",
+        "limit": 0.5,
+        "unit": "fraction",
+        "scope": "reported_slice",
+        "source_ref": "fixture_policy",
+        "policy_version": "synthetic-1"
+      },
+      "volatility_cap": {
+        "observation_id": "portfolio_volatility",
+        "operator": "le",
+        "limit": 0.4,
+        "unit": "annualized_fraction",
+        "scope": "reported_slice",
+        "source_ref": "fixture_policy",
+        "policy_version": "synthetic-1"
+      },
+      "equity_cap": {
+        "observation_id": "total_equity_share",
+        "operator": "le",
+        "limit": 0.2,
+        "unit": "fraction",
+        "scope": "investable_financial_assets",
+        "source_ref": "fixture_policy",
+        "policy_version": "synthetic-1"
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "D01_permissive_limits",
+      "purpose": "A material measured volatility can meet an explicitly permissive policy.",
+      "required_constraints": ["position_cap", "volatility_cap"],
+      "expected_checks": {"position_cap": "met", "volatility_cap": "met"},
+      "expected_alignment": "no_violations_found",
+      "expected_coverage": "complete"
+    },
+    {
+      "case_id": "D02_restrictive_volatility",
+      "purpose": "Change only the volatility limit; preserve every observation from D01.",
+      "required_constraints": ["position_cap", "volatility_cap"],
+      "constraint_limit_overrides": {"volatility_cap": 0.2},
+      "expected_checks": {"position_cap": "met", "volatility_cap": "violated"},
+      "expected_alignment": "violations_found",
+      "expected_coverage": "complete"
+    },
+    {
+      "case_id": "D03_volatility_missing",
+      "purpose": "Keep the established position check when portfolio volatility is unavailable.",
+      "required_constraints": ["position_cap", "volatility_cap"],
+      "observation_overrides": {"portfolio_volatility": {"value": null, "evidence_state": "missing_input", "evidence_refs": []}},
+      "expected_checks": {"position_cap": "met", "volatility_cap": "undetermined"},
+      "expected_alignment": "undetermined",
+      "expected_coverage": "partial"
+    },
+    {
+      "case_id": "D04_violation_with_missing_evidence",
+      "purpose": "A known position-limit violation survives another unresolved assessment.",
+      "required_constraints": ["position_cap", "volatility_cap"],
+      "constraint_limit_overrides": {"position_cap": 0.3},
+      "observation_overrides": {"portfolio_volatility": {"value": null, "evidence_state": "missing_input", "evidence_refs": []}},
+      "expected_checks": {"position_cap": "violated", "volatility_cap": "undetermined"},
+      "expected_alignment": "violations_found",
+      "expected_coverage": "partial"
+    },
+    {
+      "case_id": "D05_all_equities_are_whole_portfolio",
+      "purpose": "An explicitly all-equity whole portfolio breaches a declared 20% total-equity cap.",
+      "required_constraints": ["equity_cap"],
+      "scope_overrides": {"kind": "whole_investment_portfolio", "equity_fraction_of_total": 1.0},
+      "observation_overrides": {"total_equity_share": {"value": 1.0}},
+      "expected_checks": {"equity_cap": "violated"},
+      "expected_alignment": "violations_found",
+      "expected_coverage": "complete"
+    },
+    {
+      "case_id": "D06_same_weights_small_equity_sleeve",
+      "purpose": "The same relative stock weights in an explicitly complete 10% equity allocation meet that allocation cap only.",
+      "required_constraints": ["equity_cap"],
+      "expected_checks": {"equity_cap": "met"},
+      "expected_alignment": "no_violations_found",
+      "expected_coverage": "complete"
+    },
+    {
+      "case_id": "D07_equity_fraction_unknown",
+      "purpose": "An unknown total allocation prevents the total-equity check while preserving the within-slice position check.",
+      "required_constraints": ["position_cap", "equity_cap"],
+      "scope_overrides": {"equity_fraction_of_total": null},
+      "observation_overrides": {"total_equity_share": {"value": null, "evidence_state": "scope_unknown", "evidence_refs": []}},
+      "expected_checks": {"position_cap": "met", "equity_cap": "undetermined"},
+      "expected_alignment": "undetermined",
+      "expected_coverage": "partial"
+    },
+    {
+      "case_id": "D08_no_declared_constraints",
+      "purpose": "Available observations alone cannot justify an alignment pass without a policy to assess.",
+      "required_constraints": [],
+      "expected_checks": {},
+      "expected_alignment": "undetermined",
+      "expected_coverage": "none"
+    },
+    {
+      "case_id": "D09_stale_required_statistic",
+      "purpose": "A numeric value remains unusable if the assessment policy marks its evidence stale.",
+      "required_constraints": ["position_cap", "volatility_cap"],
+      "observation_overrides": {"portfolio_volatility": {"evidence_state": "stale_input"}},
+      "expected_checks": {"position_cap": "met", "volatility_cap": "undetermined"},
+      "expected_alignment": "undetermined",
+      "expected_coverage": "partial"
+    },
+    {
+      "case_id": "D10_inclusive_limit_boundary",
+      "purpose": "A less-than-or-equal cap includes equality; no unstated safety margin is introduced.",
+      "required_constraints": ["position_cap"],
+      "constraint_limit_overrides": {"position_cap": 0.4},
+      "expected_checks": {"position_cap": "met"},
+      "expected_alignment": "no_violations_found",
+      "expected_coverage": "complete"
+    },
+    {
+      "case_id": "D11_news_missing",
+      "purpose": "Missing news does not obstruct a weight-based check.",
+      "required_constraints": ["position_cap"],
+      "constraint_limit_overrides": {"position_cap": 0.3},
+      "optional_evidence": {"news": "missing"},
+      "expected_checks": {"position_cap": "violated"},
+      "expected_alignment": "violations_found",
+      "expected_coverage": "complete"
+    },
+    {
+      "case_id": "D12_news_available",
+      "purpose": "The position verdict and coverage match D11 when optional news becomes available.",
+      "required_constraints": ["position_cap"],
+      "constraint_limit_overrides": {"position_cap": 0.3},
+      "optional_evidence": {"news": "available"},
+      "expected_checks": {"position_cap": "violated"},
+      "expected_alignment": "violations_found",
+      "expected_coverage": "complete"
+    }
+  ],
+  "illustrative_findings_for_D04": {
+    "alignment": {
+      "status": "violations_found",
+      "scope": "reported_slice",
+      "required_constraints": ["position_cap", "volatility_cap"]
+    },
+    "constraint_checks": [
+      {
+        "constraint_id": "position_cap",
+        "status": "violated",
+        "observation_ids": ["position_max"],
+        "observed_value": 0.4,
+        "operator": "le",
+        "limit": 0.3,
+        "unit": "fraction",
+        "scope": "reported_slice",
+        "evidence_refs": ["fixture_holdings", "fixture_policy"],
+        "explanation": "The largest position is 40% of the reported equity slice; the declared limit for this slice is 30%.",
+        "unresolved_requirements": []
+      },
+      {
+        "constraint_id": "volatility_cap",
+        "status": "undetermined",
+        "observation_ids": ["portfolio_volatility"],
+        "evidence_refs": ["fixture_policy"],
+        "explanation": "The policy exists, but a usable portfolio volatility estimate for the required scope and window is unavailable.",
+        "unresolved_requirements": ["missing_input:portfolio_volatility"]
+      }
+    ],
+    "evidence_coverage": {
+      "required_constraint_checks": "partial",
+      "decidable": 1,
+      "required_applicable": 2
+    }
+  }
+}

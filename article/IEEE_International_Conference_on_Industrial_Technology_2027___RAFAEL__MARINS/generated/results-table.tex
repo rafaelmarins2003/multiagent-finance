@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\caption{All conditions, 456 planned items each. DS: DeepSeek; GLM: robustness model. Token medians use only items with complete usage. Calls include failed attempts and linked resumes. E/NR denotes execution errors / unexecuted items.}
+\label{tab:main-results}\centering\small
+\begin{tabular}{lllrrrrrr}\toprule
+Arm & Model & Input & Exact /456 & Exact (\%) & No citation gate (\%) & Median tokens & Calls & E/NR \\\midrule
+R0 & DS & notes & 456 & 100.00 & 100.00 & 0.0 & 0 & 0/0 \\
+B1 & DS & notes & 405 & 88.82 & 93.64 & 3,782.5 & 462 & 0/0 \\
+B2 ($k=2$) & DS & notes & 405 & 88.82 & 94.74 & 8,089.0 & 922 & 0/0 \\
+B2 ($k=3$) & DS & notes & 397 & 87.06 & 93.42 & 13,111.0 & 1380 & 0/0 \\
+X1 & DS & notes & 414 & 90.79 & 94.52 & 6,578.0 & 1026 & 4/0 \\
+B3h & DS & notes & 424 & 92.98 & 92.98 & 7,926.0 & 1781 & 0/0 \\
+B4h & DS & notes & 419 & 91.89 & 91.89 & 9,986.0 & 3155 & 1/0 \\
+B1 & DS & structured & 417 & 91.45 & 96.93 & 3,156.5 & 457 & 0/0 \\
+B3h & DS & structured & 447 & 98.03 & 98.03 & 7,116.0 & 1787 & 0/0 \\
+B1 & GLM & notes & 412 & 90.35 & 93.20 & 4,366.5 & 474 & 0/0 \\
+B3h & GLM & notes & 387 & 84.87 & 86.62 & 8,598.5 & 1630 & 1/40 \\
+\bottomrule\end{tabular}
+\end{table*}

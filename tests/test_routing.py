@@ -33,7 +33,21 @@ def heterogeneous_env(monkeypatch):
 
 
 def test_baseline_names_expose_topology_and_route_independently():
-    assert set(BASELINE_NAMES) == {"b1", "b2", "b3h", "b3r", "b4h", "b4r"}
+    assert set(BASELINE_NAMES) == {
+        "r0", "b1", "b2", "x1", "b3h", "b3r", "b3n", "b3i", "b3s", "b4h", "b4r",
+    }
+    # The M10 interventions vary one factor each, and say which one.
+    assert get_baseline_spec("b3n").ablation == "merged_roles"
+    assert get_baseline_spec("b3i").ablation == "isolated_evidence"
+    assert get_baseline_spec("b3s").ablation == "" and get_baseline_spec("b3s").self_consistency
+    assert get_baseline_spec("b3h").ablation == "" and not get_baseline_spec("b3h").enable_debate
+    # The external method is a single-agent arm; its refinement is its own dimension.
+    assert get_baseline_spec("x1").self_refine is True
+    assert get_baseline_spec("x1").topology == "single"
+    assert get_baseline_spec("b1").self_refine is False
+    # The rule control has no model and no role, so nothing can claim one was called.
+    assert get_baseline_spec("r0").topology == "rules"
+    assert get_baseline_spec("r0").roles == () and get_baseline_spec("r0").route_kind == "none"
     assert get_baseline_spec("b3h").route_kind == "homogeneous"
     assert get_baseline_spec("b3r").route_kind == "heterogeneous"
     assert get_baseline_spec("b3h").enable_debate is False

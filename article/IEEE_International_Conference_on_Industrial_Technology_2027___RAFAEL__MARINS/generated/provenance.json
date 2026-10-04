@@ -1,0 +1,11 @@
+{
+  "report_sha256": "82e65e2b842ec6c2bb46a76ebaf609303c517c1198f292709de337f834e92b2b",
+  "diagnostics_sha256": "fc9312aeba8ef32d30481f2c1913a98e12a939f0a8d1c070a3f6ff32ced97cb4",
+  "generator_sha256": "c4a484c6fce96efb8199411e0ec3cd87e7fb45fb6d83412a84aa24030e5033ff",
+  "files": {
+    "conditions.csv": "6cc39e3f9d146bdc6a4f91db02e7d03f988a6cda2134e04d02c0d46af48bcc56",
+    "results.md": "3e17e512b9ad3fa8167dab39b0f850ed9558113a86020b1c90b908b07d751728",
+    "results-table.tex": "9343ded821ef5bb52e36e51ab4bac852335a70c468061ab2ecd8dd8ad563b678",
+    "values.tex": "6bfa06c7257c96ccc3f2fc519fa9ee2c26ffaf3739eb26885d057610f0a203e0"
+  }
+}

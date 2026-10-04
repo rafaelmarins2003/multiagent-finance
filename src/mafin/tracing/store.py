@@ -27,7 +27,6 @@ def _json_or_none(value: Any) -> str | None:
     return stable_json(value)
 
 
-MAX_STORED_PROMPT_CHARS = 200_000
 
 # Colunas acrescentadas depois que bancos já existiam. `ensure_schema` as aplica
 # por migração para que traces antigos continuem legíveis.
@@ -38,6 +37,10 @@ _ADDED_COLUMNS = {
         ("prompt", "TEXT"),
         ("prompt_truncated", "INTEGER"),
         ("backoff_seconds", "REAL"),
+        ("attempt_id", "TEXT"),
+        ("invocation_id", "TEXT"),
+        ("attempt_index", "INTEGER"),
+        ("telemetry_json", "TEXT"),
     ),
 }
 
@@ -118,6 +121,10 @@ class SQLiteTraceStore:
                 """
             )
             self._migrate(conn)
+            conn.execute(
+                "CREATE UNIQUE INDEX IF NOT EXISTS idx_attempt_id ON llm_calls(attempt_id) "
+                "WHERE attempt_id IS NOT NULL"
+            )
 
     @staticmethod
     def _migrate(conn: sqlite3.Connection) -> None:
@@ -174,7 +181,7 @@ class SQLiteTraceStore:
         with sqlite3.connect(self.db_path, timeout=30) as conn:
             conn.execute(
                 """
-                INSERT OR REPLACE INTO experiment_runs (
+                INSERT INTO experiment_runs (
                     run_id, baseline, case_id, created_at, input_hash,
                     model_route_json, metadata_json, manifest_id
                 )
@@ -213,14 +220,18 @@ class SQLiteTraceStore:
         usage_metadata: dict[str, Any] | None = None,
         response_metadata: dict[str, Any] | None = None,
         backoff_seconds: float = 0.0,
+        attempt_id: str | None = None,
+        invocation_id: str | None = None,
+        attempt_index: int | None = None,
+        telemetry: dict[str, Any] | None = None,
     ) -> None:
         usage_metadata = usage_metadata or {}
         raw_response_json = _json_or_none(raw_response)
         response_chars = len(raw_response_json or "")
-        # O hash continua sendo do texto completo: truncar é uma decisão de
-        # armazenamento e não pode alterar a identidade do prompt.
-        stored_prompt = prompt[:MAX_STORED_PROMPT_CHARS]
-        truncated = len(prompt) > MAX_STORED_PROMPT_CHARS
+        # The full prompt is stored; `prompt_truncated` stays for older databases,
+        # whose prompts were capped at 200,000 characters.
+        stored_prompt = prompt
+        truncated = False
         with sqlite3.connect(self.db_path, timeout=30) as conn:
             conn.execute(
                 """
@@ -231,10 +242,11 @@ class SQLiteTraceStore:
                     system_prompt_chars, response_chars, raw_response_json,
                     parsed_response_json, error, input_tokens, output_tokens,
                     total_tokens, response_metadata_json, created_at,
-                    system_prompt, prompt, prompt_truncated, backoff_seconds
+                    system_prompt, prompt, prompt_truncated, backoff_seconds,
+                    attempt_id, invocation_id, attempt_index, telemetry_json
                 )
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-                        ?, ?, ?, ?)
+                        ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     run_id,
@@ -264,6 +276,7 @@ class SQLiteTraceStore:
                     stored_prompt,
                     int(truncated),
                     round(float(backoff_seconds), 6),
+                    attempt_id, invocation_id, attempt_index, _json_or_none(telemetry),
                 ),
             )
 
@@ -283,7 +296,7 @@ class SQLiteTraceStore:
         with sqlite3.connect(self.db_path, timeout=30) as conn:
             conn.execute(
                 """
-                INSERT OR REPLACE INTO baseline_results (
+                INSERT INTO baseline_results (
                     run_id, baseline, case_id, status, elapsed_seconds,
                     diagnosis_json, execution_summary_json, result_json, error, created_at
                 )

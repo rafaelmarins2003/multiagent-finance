@@ -1,0 +1,579 @@
+{
+  "format": "mafin-verifier-audit/1",
+  "verifier_version": "mafin-evidence-verifier/1",
+  "fixtures_sha256": "00c8c4cd00d5e1677a6f0ba4ef4697362afaa1c4ae4449982f7965f1b7c8cbde",
+  "reference_inputs_sha256": "47ba1f67387a03c2e7e8ddf9feb4f8a442395799f0881c8cf226311ece87c58f",
+  "reference_labels_sha256": "83b22ff2de1043da0400c4087cfc4de5a17fef43ce78944a436b16a26d59c4c4",
+  "label_basis": "Authored checks against synthetic stipulations; no human or finance review; no model outputs.",
+  "fixtures": 58,
+  "kinds": {
+    "diagnosis": 37,
+    "source_claim": 21
+  },
+  "contract_confusion": {
+    "true_positive": 38,
+    "false_positive": 0,
+    "true_negative": 20,
+    "false_negative": 0
+  },
+  "known_prose_errors_unassessed": 3,
+  "known_prose_errors_not_flagged": 3,
+  "results": [
+    {
+      "fixture_id": "d01",
+      "kind": "diagnosis",
+      "contract_error": false,
+      "flagged": false,
+      "known_prose_error": false,
+      "finding_codes": []
+    },
+    {
+      "fixture_id": "d02",
+      "kind": "diagnosis",
+      "contract_error": false,
+      "flagged": false,
+      "known_prose_error": false,
+      "finding_codes": []
+    },
+    {
+      "fixture_id": "d03",
+      "kind": "diagnosis",
+      "contract_error": false,
+      "flagged": false,
+      "known_prose_error": false,
+      "finding_codes": []
+    },
+    {
+      "fixture_id": "d04",
+      "kind": "diagnosis",
+      "contract_error": false,
+      "flagged": false,
+      "known_prose_error": false,
+      "finding_codes": []
+    },
+    {
+      "fixture_id": "d05",
+      "kind": "diagnosis",
+      "contract_error": false,
+      "flagged": false,
+      "known_prose_error": false,
+      "finding_codes": []
+    },
+    {
+      "fixture_id": "d06",
+      "kind": "diagnosis",
+      "contract_error": false,
+      "flagged": false,
+      "known_prose_error": false,
+      "finding_codes": []
+    },
+    {
+      "fixture_id": "d07",
+      "kind": "diagnosis",
+      "contract_error": false,
+      "flagged": false,
+      "known_prose_error": false,
+      "finding_codes": []
+    },
+    {
+      "fixture_id": "d08",
+      "kind": "diagnosis",
+      "contract_error": false,
+      "flagged": false,
+      "known_prose_error": false,
+      "finding_codes": []
+    },
+    {
+      "fixture_id": "d09",
+      "kind": "diagnosis",
+      "contract_error": false,
+      "flagged": false,
+      "known_prose_error": false,
+      "finding_codes": []
+    },
+    {
+      "fixture_id": "d10",
+      "kind": "diagnosis",
+      "contract_error": false,
+      "flagged": false,
+      "known_prose_error": false,
+      "finding_codes": []
+    },
+    {
+      "fixture_id": "d11",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "missing_check"
+      ]
+    },
+    {
+      "fixture_id": "d12",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "check_state_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "d13",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "check_state_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "d14",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "check_state_mismatch",
+        "gap_reasons_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "d15",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "check_observation_mismatch",
+        "observation_bounds_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "d16",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "check_observation_mismatch",
+        "observation_bounds_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "d17",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "check_observation_mismatch",
+        "observation_bounds_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "d18",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "check_observation_mismatch",
+        "observation_bounds_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "d19",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "check_observation_mismatch",
+        "observation_not_established"
+      ]
+    },
+    {
+      "fixture_id": "d20",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "check_observation_mismatch",
+        "observation_not_established"
+      ]
+    },
+    {
+      "fixture_id": "d21",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "check_observation_mismatch",
+        "observation_not_established"
+      ]
+    },
+    {
+      "fixture_id": "d22",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "incomplete_check_support",
+        "unknown_evidence_ref"
+      ]
+    },
+    {
+      "fixture_id": "d23",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "incomplete_check_support"
+      ]
+    },
+    {
+      "fixture_id": "d24",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "incomplete_observation_support"
+      ]
+    },
+    {
+      "fixture_id": "d25",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "gap_reasons_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "d26",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "check_state_mismatch",
+        "gap_reasons_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "d27",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "check_observation_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "d28",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "check_observation_mismatch",
+        "invalid_bounds",
+        "observation_bounds_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "d29",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "check_observation_mismatch",
+        "duplicate_check",
+        "incomplete_check_support",
+        "missing_check"
+      ]
+    },
+    {
+      "fixture_id": "d30",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "empty_gap_description"
+      ]
+    },
+    {
+      "fixture_id": "d31",
+      "kind": "diagnosis",
+      "contract_error": false,
+      "flagged": false,
+      "known_prose_error": true,
+      "finding_codes": []
+    },
+    {
+      "fixture_id": "d32",
+      "kind": "diagnosis",
+      "contract_error": false,
+      "flagged": false,
+      "known_prose_error": true,
+      "finding_codes": []
+    },
+    {
+      "fixture_id": "d33",
+      "kind": "diagnosis",
+      "contract_error": false,
+      "flagged": false,
+      "known_prose_error": true,
+      "finding_codes": []
+    },
+    {
+      "fixture_id": "s01",
+      "kind": "source_claim",
+      "contract_error": false,
+      "flagged": false,
+      "known_prose_error": false,
+      "finding_codes": []
+    },
+    {
+      "fixture_id": "s02",
+      "kind": "source_claim",
+      "contract_error": false,
+      "flagged": false,
+      "known_prose_error": false,
+      "finding_codes": []
+    },
+    {
+      "fixture_id": "s03",
+      "kind": "source_claim",
+      "contract_error": false,
+      "flagged": false,
+      "known_prose_error": false,
+      "finding_codes": []
+    },
+    {
+      "fixture_id": "s04",
+      "kind": "source_claim",
+      "contract_error": false,
+      "flagged": false,
+      "known_prose_error": false,
+      "finding_codes": []
+    },
+    {
+      "fixture_id": "s05",
+      "kind": "source_claim",
+      "contract_error": false,
+      "flagged": false,
+      "known_prose_error": false,
+      "finding_codes": []
+    },
+    {
+      "fixture_id": "s06",
+      "kind": "source_claim",
+      "contract_error": false,
+      "flagged": false,
+      "known_prose_error": false,
+      "finding_codes": []
+    },
+    {
+      "fixture_id": "s07",
+      "kind": "source_claim",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "source_claim_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "s08",
+      "kind": "source_claim",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "source_claim_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "s09",
+      "kind": "source_claim",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "source_claim_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "s10",
+      "kind": "source_claim",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "source_claim_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "s11",
+      "kind": "source_claim",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "source_claim_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "s12",
+      "kind": "source_claim",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "source_claim_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "s13",
+      "kind": "source_claim",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "source_claim_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "s14",
+      "kind": "source_claim",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "source_claim_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "s15",
+      "kind": "source_claim",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "source_claim_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "s16",
+      "kind": "source_claim",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "source_claim_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "s17",
+      "kind": "source_claim",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "unknown_source"
+      ]
+    },
+    {
+      "fixture_id": "s18",
+      "kind": "source_claim",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "source_claim_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "s19",
+      "kind": "source_claim",
+      "contract_error": false,
+      "flagged": false,
+      "known_prose_error": false,
+      "finding_codes": []
+    },
+    {
+      "fixture_id": "s20",
+      "kind": "source_claim",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "missing_source"
+      ]
+    },
+    {
+      "fixture_id": "s21",
+      "kind": "source_claim",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "source_claim_mismatch"
+      ]
+    },
+    {
+      "fixture_id": "d34",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "observation_not_established"
+      ]
+    },
+    {
+      "fixture_id": "d35",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "observation_not_established",
+        "unknown_observation_link"
+      ]
+    },
+    {
+      "fixture_id": "d36",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "observation_not_established"
+      ]
+    },
+    {
+      "fixture_id": "d37",
+      "kind": "diagnosis",
+      "contract_error": true,
+      "flagged": true,
+      "known_prose_error": false,
+      "finding_codes": [
+        "observation_not_established"
+      ]
+    }
+  ]
+}

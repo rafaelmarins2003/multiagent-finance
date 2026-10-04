@@ -5,6 +5,7 @@ from collections.abc import Callable
 from typing import Any
 
 from mafin.config import LLM_MAX_CONCURRENCY
+from mafin.tracing.execution import execution_node
 
 
 def _empty_runtime_metrics() -> dict[str, Any]:
@@ -23,7 +24,8 @@ def instrument_node(
             reset()
 
         started = time.perf_counter()
-        update = runner.run(state)
+        with execution_node(name):
+            update = runner.run(state)
         elapsed = time.perf_counter() - started
 
         consume = getattr(runner, "consume_runtime_metrics", None)
@@ -61,7 +63,8 @@ def summarize_execution(state: dict[str, Any]) -> dict[str, Any]:
     debate_status = state.get("debate_status", {})
     return {
         "execution_summary": {
-            "total_node_latency_seconds": round(total_latency, 6),
+            # Sum over nodes; under concurrency this is not wall time (M01-D07).
+            "node_seconds_sum": round(total_latency, 6),
             "total_llm_calls": total_calls,
             "calls_by_model": calls_by_model,
             "debate_rounds_completed": debate_status.get("rounds_completed", 0),

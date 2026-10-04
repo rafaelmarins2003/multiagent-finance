@@ -146,12 +146,14 @@ def get_model_route(preset: str | None = None) -> ModelRoute:
 
 
 DEFAULT_TEMPERATURE = 0.2
+# B2 samples at a higher temperature than B1; see M01-D04 before calling it an ablation.
+SELF_CONSISTENCY_TEMPERATURE = 0.4
 ROUTES = get_model_route()
 
 
 BaselineName = Literal["b1", "b2", "b3h", "b3r", "b4h", "b4r"]
-RouteKind = Literal["single", "homogeneous", "heterogeneous"]
-Topology = Literal["single", "specialists"]
+RouteKind = Literal["single", "homogeneous", "heterogeneous", "none"]
+Topology = Literal["single", "specialists", "rules"]
 AblationFactor = Literal["debate", "route", "self_consistency"]
 
 
@@ -168,11 +170,18 @@ class BaselineSpec:
     route_kind: RouteKind
     enable_debate: bool = False
     self_consistency: bool = False
+    self_refine: bool = False
+    #: Declared intervention on the decomposition (M10): "" runs it as designed,
+    #: "merged_roles" gives every check to one analyst, "isolated_evidence" keeps the
+    #: roles but restricts each analyst's view to its own family's records.
+    ablation: str = ""
     description: str = ""
 
     @property
     def roles(self) -> tuple[str, ...]:
         """Papéis efetivamente executados, na ordem de execução."""
+        if self.topology == "rules":
+            return ()
         if self.topology == "single":
             return (SINGLE_ROLE,)
         roles = [*SPECIALIST_ROLES]
@@ -183,6 +192,12 @@ class BaselineSpec:
 
 
 BASELINE_SPECS: dict[str, BaselineSpec] = {
+    "r0": BaselineSpec(
+        name="r0",
+        topology="rules",
+        route_kind="none",
+        description="Controle determinístico por regras, sem LLM (M09).",
+    ),
     "b1": BaselineSpec(
         name="b1",
         topology="single",
@@ -194,7 +209,22 @@ BASELINE_SPECS: dict[str, BaselineSpec] = {
         topology="single",
         route_kind="single",
         self_consistency=True,
-        description="LLM única com raciocínio estruturado e self-consistency.",
+        description=(
+            "LLM única com self-consistency. Em pacotes v2 é só a variação de número "
+            "de amostras sobre b1 (mesmo prompt e temperatura), com agregação por "
+            "restrição; o caminho v1 mantém raciocínio estruturado e temperatura "
+            "própria e não é comparável com o v2."
+        ),
+    ),
+    "x1": BaselineSpec(
+        name="x1",
+        topology="single",
+        route_kind="single",
+        self_refine=True,
+        description=(
+            "Self-Refine (Madaan et al., 2023) adaptado ao contrato v2: o mesmo modelo "
+            "gera, critica a própria resposta e revisa (M09/L09)."
+        ),
     ),
     "b3h": BaselineSpec(
         name="b3h",
@@ -207,6 +237,36 @@ BASELINE_SPECS: dict[str, BaselineSpec] = {
         topology="specialists",
         route_kind="heterogeneous",
         description="Especialistas e moderador, sem debate, roteamento por papel.",
+    ),
+    "b3n": BaselineSpec(
+        name="b3n",
+        topology="specialists",
+        route_kind="homogeneous",
+        ablation="merged_roles",
+        description=(
+            "Ablação de papéis (M10): um único analista responde todos os checks e o "
+            "moderador monta o registro; a informação é a mesma de b3h."
+        ),
+    ),
+    "b3i": BaselineSpec(
+        name="b3i",
+        topology="specialists",
+        route_kind="homogeneous",
+        ablation="isolated_evidence",
+        description=(
+            "Ablação de informação (M10): os mesmos papéis de b3h, mas cada analista "
+            "vê apenas os registros da sua família."
+        ),
+    ),
+    "b3s": BaselineSpec(
+        name="b3s",
+        topology="specialists",
+        route_kind="homogeneous",
+        self_consistency=True,
+        description=(
+            "Controle de inferência extra (M10): amostras independentes por família, "
+            "agregadas por restrição, sem interação; orçamento comparável ao de b4h."
+        ),
     ),
     "b4h": BaselineSpec(
         name="b4h",
@@ -248,6 +308,10 @@ def get_baseline_spec(name: str) -> BaselineSpec:
 def get_baseline_route(name: str, *, single_model: str | None = None) -> ModelRoute:
     """Rota resolvida do baseline, sem consultar `MODEL_ROUTE_PRESET`."""
     spec = get_baseline_spec(name)
+    if spec.topology == "rules":
+        # Um controle sem chamada de modelo não tem rota; forjar uma afirmaria um
+        # modelo que nunca foi chamado.
+        return ModelRoute.homogeneous("none", preset="none")
     if spec.topology == "single":
         return ModelRoute.homogeneous(single_model or DEFAULT_LLM, preset="single")
     return get_model_route(spec.route_kind)
@@ -261,7 +325,9 @@ def resolve_baseline_route(name: str, *, single_model: str | None = None) -> dic
     """
     spec = get_baseline_spec(name)
     route = get_baseline_route(name, single_model=single_model)
-    if spec.topology == "single":
+    if spec.topology == "rules":
+        roles = {}
+    elif spec.topology == "single":
         roles = {SINGLE_ROLE: single_model or DEFAULT_LLM}
     else:
         role_models = route.as_dict()

@@ -9,8 +9,9 @@ class GraphState(TypedDict, total=False):
     permitindo que múltiplos agentes em paralelo escrevam sem conflito.
     """
 
-    portfolio: list[dict[str, Any]]  # [{ticker, weight, sector}]
+    portfolio: list[dict[str, Any]]  # v1: [{ticker, weight, sector}]
     profile: dict[str, Any]
+    diagnosis_input: dict[str, Any] | None  # v2 packet (mafin-diagnosis-input/2)
     market_data: dict[str, Any]
     fundamental_data: dict[str, Any]
     sentiment_data: dict[str, Any]

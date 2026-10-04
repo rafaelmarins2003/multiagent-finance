@@ -1,8 +1,11 @@
-"""Regenerate every table and figure of the manuscript from committed traces.
+"""Generate declared experiment artifacts from supplied results and traces.
 
-One command, one source of truth. The script fails with a non-zero exit code
-instead of emitting a plausible number when an input is missing:
+Legacy raw inputs are absent from this checkout. Manuscript tables and figures
+are not all wired to these outputs. Checks cover the implemented fields and
+accounting rules, not complete experimental validity (see the M01 inventory).
+Selected input and configuration failures have explicit exit codes:
 
+    1  dataset files are absent or invalid
     2  a model in the traces has no declared tariff
     3  a case is missing from one of the compared arms
     4  runs with incompatible execution envelopes would be pooled
@@ -93,8 +96,9 @@ def run_sensitivity(
         metrics = compute_metrics(data, table)
         order = cost_ordering(metrics)
         scenarios[scenario] = {
-            "cost_usd_per_case": {
-                arm: metrics["by_arm"][arm]["cost_usd_per_case"] for arm in metrics["arms"]
+            "cost_usd_per_planned_item": {
+                arm: metrics["by_arm"][arm]["cost_usd_per_planned_item"]
+                for arm in metrics["arms"]
             },
             "cheapest_to_most_expensive": order,
             "ordering_changes_vs_default": order != reference_order,
@@ -106,8 +110,9 @@ def compare_legacy(path: Path, metrics: dict[str, Any]) -> dict[str, Any]:
     """Difference report against the published numbers, so the correction is explicit."""
     legacy = json.loads(path.read_text(encoding="utf-8"))
     fields = {
-        "cost_usd_per_case": "official_priced_cost_per_case_usd",
-        "tokens_per_case": "tokens_per_case",
+        # Legacy runs had one plan item per case, so per case equals per planned item.
+        "cost_usd_per_planned_item": "official_priced_cost_per_case_usd",
+        "tokens_per_planned_item": "tokens_per_case",
         "calls_total": "total_calls",
         "failed_attempts": "call_errors",
     }
@@ -171,7 +176,9 @@ def main() -> None:
     for artifact in emission.artifacts:
         print(f"  wrote {artifact}")
     if data.superseded_runs:
-        print(f"  superseded runs: {len(data.superseded_runs)} (recorded in provenance)")
+        print(f"  inferred legacy replacements: {len(data.superseded_runs)} (in provenance)")
+    if data.deviations:
+        print(f"  WARNING execution blocks with deviations: {data.deviations}")
     if data.incomplete_cases:
         print(f"  excluded incomplete cases: {sorted(data.incomplete_cases)}")
     if data.envelope_differences:

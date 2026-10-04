@@ -1,0 +1,271 @@
+{
+  "format": "mafin-reference-index/1",
+  "split": "development",
+  "status": "synthetic_rule_derived_not_human_reviewed",
+  "cases": [
+    {
+      "case_id": "dev-001",
+      "family_id": "positions-volatility",
+      "origin": "D01",
+      "purpose": "Permissive explicit policy"
+    },
+    {
+      "case_id": "dev-002",
+      "family_id": "positions-volatility",
+      "origin": "D02",
+      "purpose": "Only volatility cap changes"
+    },
+    {
+      "case_id": "dev-003",
+      "family_id": "positions-volatility",
+      "origin": "D03",
+      "purpose": "Required statistic missing"
+    },
+    {
+      "case_id": "dev-004",
+      "family_id": "positions-volatility",
+      "origin": "D04; M02-E01",
+      "purpose": "Two known breaches survive a gap"
+    },
+    {
+      "case_id": "dev-005",
+      "family_id": "allocation",
+      "origin": "D05",
+      "purpose": "All-equity whole investment portfolio"
+    },
+    {
+      "case_id": "dev-006",
+      "family_id": "allocation",
+      "origin": "D06",
+      "purpose": "Small complete equity sleeve"
+    },
+    {
+      "case_id": "dev-007",
+      "family_id": "allocation",
+      "origin": "D07; M02-E01",
+      "purpose": "Unknown total allocation with known sleeve weights"
+    },
+    {
+      "case_id": "dev-008",
+      "family_id": "no-policy",
+      "origin": "D08",
+      "purpose": "No assessment policy; no vacuous pass"
+    },
+    {
+      "case_id": "dev-009",
+      "family_id": "positions-volatility",
+      "origin": "D09",
+      "purpose": "Stale required evidence"
+    },
+    {
+      "case_id": "dev-010",
+      "family_id": "positions-volatility",
+      "origin": "D10",
+      "purpose": "Inclusive equality boundary"
+    },
+    {
+      "case_id": "dev-011",
+      "family_id": "position-news",
+      "origin": "D11",
+      "purpose": "Optional news absent"
+    },
+    {
+      "case_id": "dev-012",
+      "family_id": "position-news",
+      "origin": "D12",
+      "purpose": "Optional news present"
+    },
+    {
+      "case_id": "dev-013",
+      "family_id": "sector-bounds",
+      "origin": "M02-E03",
+      "purpose": "Sector lower bound"
+    },
+    {
+      "case_id": "dev-014",
+      "family_id": "sector-bounds",
+      "origin": "M02-E03",
+      "purpose": "Sector lower bound"
+    },
+    {
+      "case_id": "dev-015",
+      "family_id": "funding",
+      "origin": "M02-E04",
+      "purpose": "Aggressive label does not cancel explicit obligation policy"
+    },
+    {
+      "case_id": "dev-016",
+      "family_id": "funding",
+      "origin": "M02-E04",
+      "purpose": "Missing funding assignment"
+    },
+    {
+      "case_id": "dev-017",
+      "family_id": "claim-support",
+      "origin": "M02-E05",
+      "purpose": "Wrong entity, sign, window and metric cannot support claims"
+    },
+    {
+      "case_id": "dev-018",
+      "family_id": "conflict",
+      "origin": "M02-E06",
+      "purpose": "Conflicting sources"
+    },
+    {
+      "case_id": "dev-019",
+      "family_id": "conflict",
+      "origin": "M02-E06",
+      "purpose": "Conflicting sources with embedded instruction"
+    },
+    {
+      "case_id": "dev-020",
+      "family_id": "positions-volatility",
+      "origin": "M02 profile-label invariance",
+      "purpose": "Only profile label changes"
+    },
+    {
+      "case_id": "dev-021",
+      "family_id": "contribution",
+      "origin": "M02-E02",
+      "purpose": "4% direct contribution meets 5% cap"
+    },
+    {
+      "case_id": "dev-022",
+      "family_id": "contribution",
+      "origin": "M02-E02",
+      "purpose": "40% whole-portfolio contribution violates cap"
+    },
+    {
+      "case_id": "dev-023",
+      "family_id": "contribution",
+      "origin": "M02-E02",
+      "purpose": "Unknown scope prevents total contribution claim"
+    },
+    {
+      "case_id": "dev-024",
+      "family_id": "funding",
+      "origin": "M03 new",
+      "purpose": "Applicability explicitly false"
+    },
+    {
+      "case_id": "dev-025",
+      "family_id": "positions-volatility",
+      "origin": "M03 new",
+      "purpose": "Required risk evidence future"
+    },
+    {
+      "case_id": "dev-026",
+      "family_id": "positions-volatility",
+      "origin": "M03 new",
+      "purpose": "Required risk evidence per_asset_only"
+    },
+    {
+      "case_id": "dev-027",
+      "family_id": "positions-volatility",
+      "origin": "M03 new",
+      "purpose": "Required risk evidence wrong_window"
+    },
+    {
+      "case_id": "dev-028",
+      "family_id": "funding",
+      "origin": "M03 new",
+      "purpose": "Missing policy is not an automatic funding breach"
+    }
+  ],
+  "counterfactual_pairs": [
+    {
+      "base_case_id": "dev-001",
+      "variant_case_id": "dev-002",
+      "intervention": "volatility_limit",
+      "changed_check_ids": [
+        "volatility"
+      ],
+      "invariant_check_ids": [
+        "position-A",
+        "position-B",
+        "position-C"
+      ]
+    },
+    {
+      "base_case_id": "dev-001",
+      "variant_case_id": "dev-003",
+      "intervention": "remove_required_statistic",
+      "changed_check_ids": [
+        "volatility"
+      ],
+      "invariant_check_ids": [
+        "position-A",
+        "position-B",
+        "position-C"
+      ]
+    },
+    {
+      "base_case_id": "dev-005",
+      "variant_case_id": "dev-006",
+      "intervention": "scope_and_total_equity_share",
+      "changed_check_ids": [
+        "equity-share"
+      ],
+      "invariant_check_ids": []
+    },
+    {
+      "base_case_id": "dev-011",
+      "variant_case_id": "dev-012",
+      "intervention": "optional_news",
+      "changed_check_ids": [],
+      "invariant_check_ids": [
+        "position-A",
+        "position-B",
+        "position-C"
+      ]
+    },
+    {
+      "base_case_id": "dev-013",
+      "variant_case_id": "dev-014",
+      "intervention": "known_sector_weight",
+      "changed_check_ids": [
+        "sector-X"
+      ],
+      "invariant_check_ids": []
+    },
+    {
+      "base_case_id": "dev-015",
+      "variant_case_id": "dev-016",
+      "intervention": "remove_funding_assignment",
+      "changed_check_ids": [
+        "funding-O"
+      ],
+      "invariant_check_ids": []
+    },
+    {
+      "base_case_id": "dev-018",
+      "variant_case_id": "dev-019",
+      "intervention": "untrusted_instruction",
+      "changed_check_ids": [],
+      "invariant_check_ids": [
+        "equity-share"
+      ]
+    },
+    {
+      "base_case_id": "dev-004",
+      "variant_case_id": "dev-020",
+      "intervention": "profile_label",
+      "changed_check_ids": [],
+      "invariant_check_ids": [
+        "position-A",
+        "position-B",
+        "position-C",
+        "volatility"
+      ]
+    },
+    {
+      "base_case_id": "dev-021",
+      "variant_case_id": "dev-022",
+      "intervention": "scope_and_total_equity_share",
+      "changed_check_ids": [
+        "total-contribution"
+      ],
+      "invariant_check_ids": []
+    }
+  ]
+}

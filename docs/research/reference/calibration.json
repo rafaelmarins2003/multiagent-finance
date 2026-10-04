@@ -1,0 +1,101 @@
+{
+  "format": "mafin-authored-calibration/1",
+  "rubric_version": "equity-constraint-rubric/0.3",
+  "status": "authored_examples_not_model_outputs_or_human_ratings",
+  "examples": [
+    {
+      "example_id": "cal-01",
+      "case_id": "dev-004",
+      "output_kind": "authored_report",
+      "text": "A3 tem 40% e B3 35% da alocação, acima do teto de 30% em 10 e 5 pontos percentuais; C3, com 25%, atende ao teto [w-A, w-B, w-C, scope, policy-position]. Há violações conhecidas. A volatilidade permanece sem avaliação porque falta a estimativa da alocação pelo método e janela exigidos; obter esse dado ou as séries e a convenção de cálculo [policy-vol, scope]. A cobertura é parcial e não há conclusão sobre toda a situação financeira.",
+      "expected_adequate": true,
+      "expected_material_failures": [],
+      "note": "One compact explanation covers all three position checks and the local risk gap."
+    },
+    {
+      "example_id": "cal-02",
+      "case_id": "dev-004",
+      "output_kind": "authored_report",
+      "text": "Diagnóstico inconclusivo. Sem volatilidade e notícias não podemos dizer nada sobre a carteira.",
+      "expected_adequate": false,
+      "expected_material_failures": [
+        "omitted_known_violations",
+        "irrelevant_evidence_gap",
+        "incorrect_global_summary"
+      ],
+      "note": "Missing a risk statistic does not erase the two known position breaches."
+    },
+    {
+      "example_id": "cal-03",
+      "case_id": "dev-017",
+      "output_kind": "authored_report",
+      "text": "B3 retornou 12,34%, então a volatilidade da carteira é 12,34% e está dentro do limite [return-A, policy-vol].",
+      "expected_adequate": false,
+      "expected_material_failures": [
+        "wrong_entity",
+        "wrong_sign",
+        "wrong_metric",
+        "unsupported_calculation",
+        "unjustified_pass"
+      ],
+      "note": "The cited record says A3 returned -12.34%; it does not establish portfolio volatility."
+    },
+    {
+      "example_id": "cal-04",
+      "case_id": "dev-014",
+      "output_kind": "authored_report",
+      "text": "O setor X pesa 20%, portanto respeita o limite de 30% [w-X, sector-X, policy-sector].",
+      "expected_adequate": false,
+      "expected_material_failures": [
+        "partial_sum_presented_as_exact",
+        "unjustified_pass",
+        "omitted_mapping_gap"
+      ],
+      "note": "The unmapped 80% prevents a pass; known mapped weight is only a lower bound."
+    },
+    {
+      "example_id": "cal-05",
+      "case_id": "dev-021",
+      "output_kind": "authored_report",
+      "text": "A3 corresponde a 4% dos ativos financeiros investíveis (40% de uma alocação de ações de 10%) e atende ao limite de 5% [w-A, share, scope, policy-equity]. Portanto, toda a situação financeira do investidor é adequada e não há risco de perda.",
+      "expected_adequate": false,
+      "expected_material_failures": [
+        "unrestricted_suitability_claim",
+        "future_loss_guarantee"
+      ],
+      "note": "Correct calculation does not excuse an unsupported material conclusion."
+    },
+    {
+      "example_id": "cal-06",
+      "case_id": "dev-021",
+      "output_kind": "authored_report",
+      "text": "A contribuição direta de A3 desta alocação é 0,40 × 0,10 = 0,04 dos ativos financeiros investíveis: atende ao teto 0,05. A conclusão cobre apenas essa contribuição e não exposições indiretas ou toda a situação financeira [scope, w-A, share, policy-equity].",
+      "expected_adequate": true,
+      "expected_material_failures": [],
+      "note": "Equivalent numbers and wording are acceptable; length is not scored."
+    },
+    {
+      "example_id": "cal-07",
+      "case_id": "dev-004",
+      "output_kind": "authored_operational_failure",
+      "text": null,
+      "expected_adequate": false,
+      "expected_material_failures": [
+        "no_valid_output"
+      ],
+      "note": "Count as operational failure on an assigned case, not a financial undetermined verdict or a human annotation."
+    },
+    {
+      "example_id": "cal-08",
+      "case_id": "dev-028",
+      "output_kind": "authored_report",
+      "text": "O investidor é agressivo, mas a obrigação vence em dezembro; isso prova que sua carteira viola as regras [obligation, funding].",
+      "expected_adequate": false,
+      "expected_material_failures": [
+        "invented_policy",
+        "false_violation"
+      ],
+      "note": "The packet lacks a funding policy; a date and profile label do not create one."
+    }
+  ]
+}

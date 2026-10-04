@@ -42,7 +42,10 @@ def build_graph(
     debate = DebateOrchestrator(routes)
     moderator = ModeratorAgent(routes.moderator)
 
-    def metadata_node(_state: GraphState) -> dict:
+    def metadata_node(state: GraphState) -> dict:
+        if state.get("diagnosis_input") is not None:
+            # The legacy roles read v1 fields; M09 defines the v2 decomposition.
+            raise ValueError("The specialist graph does not implement mafin-diagnosis-input/2.")
         return {
             "model_route": routes.as_dict(),
             "execution_variant": execution_variant,

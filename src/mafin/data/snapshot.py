@@ -2,6 +2,9 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
+from mafin.diagnosis.adapters import diagnosis_graph_state
+from mafin.diagnosis.inputs import DiagnosisInput
+
 
 class DataSourceRecord(BaseModel):
     name: str
@@ -35,8 +38,13 @@ class PortfolioDataSnapshot(BaseModel):
     news_policy: dict[str, Any] = Field(default_factory=dict)
     sources: list[DataSourceRecord] = Field(default_factory=list)
     data_gaps: list[str] = Field(default_factory=list)
+    # Optional v2 packet. Market fields above stay v1 context: they are not v2
+    # evidence records until an explicit conversion adds them to the packet.
+    diagnosis_input: DiagnosisInput | None = None
 
     def to_graph_state(self) -> dict[str, Any]:
+        if self.diagnosis_input is not None:
+            return diagnosis_graph_state(self.diagnosis_input)
         return {
             "portfolio": self.portfolio,
             "profile": self.profile,

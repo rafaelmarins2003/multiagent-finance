@@ -1,0 +1,12 @@
+Condition,Exact /456,Exact %,Without citations %,OK,Error,Not run,Calls,Median output tokens (known items),Unknown token items,Total output tokens,Observed output tokens (lower bound)
+r0.k1.notes.deepseek-v4.1-flash,456,100.00,100.00,456,0,0,0,0.0,0,0,0
+b1.k1.notes.deepseek-v4.1-flash,405,88.82,93.64,456,0,0,462,"3,782.5",0,2166937,2166937
+b2.k2.notes.deepseek-v4.1-flash,405,88.82,94.74,456,0,0,922,"8,089.0",1,unknown,4273615
+b2.k3.notes.deepseek-v4.1-flash,397,87.06,93.42,456,0,0,1380,"13,111.0",1,unknown,6575866
+x1.k1.notes.deepseek-v4.1-flash,414,90.79,94.52,452,4,0,1026,"6,578.0",1,unknown,4323213
+b3h.k1.notes.deepseek-v4.1-flash,424,92.98,92.98,456,0,0,1781,"7,926.0",2,unknown,3766272
+b4h.k1.notes.deepseek-v4.1-flash,419,91.89,91.89,455,1,0,3155,"9,986.0",1,unknown,5263605
+b1.k1.structured.deepseek-v4.1-flash,417,91.45,96.93,456,0,0,457,"3,156.5",0,1706338,1706338
+b3h.k1.structured.deepseek-v4.1-flash,447,98.03,98.03,456,0,0,1787,"7,116.0",1,unknown,3514726
+b1.k1.notes.glm-5.3-flash,412,90.35,93.20,456,0,0,474,"4,366.5",2,unknown,2530151
+b3h.k1.notes.glm-5.3-flash,387,84.87,86.62,415,1,40,1630,"8,598.5",2,unknown,3862451

@@ -1,0 +1,106 @@
+\section{Task and Benchmark}
+\subsection{Diagnosis Contract}
+A case contains holdings, an allocation-scope declaration, explicit policies,
+dated evidence records, an assessment plan, and a diagnosis cutoff. Scope states
+whether the allocation represents the whole portfolio or an equity sleeve;
+whole-asset exposure additionally requires the relevant total-equity share.
+Evidence records have stable identifiers, provenance fields, units, and temporal
+information. No method retrieves additional data during diagnosis.
+
+The output separates quantitative observations, alignment checks, and evidence
+gaps. Each planned check receives exactly one state: \emph{met}, \emph{violated},
+\emph{undetermined}, or \emph{not applicable}, together with its evidence IDs and
+applicable gap reasons. A summary is derived from these checks by code rather than
+chosen by the model. Execution failure is an operational outcome, never an
+\emph{undetermined} judgment.
+
+Table~\ref{tab:example} illustrates the distinction. A known violation remains
+reportable even if a different assessment lacks a denominator. Likewise, missing
+optional news cannot erase a known concentration breach. When admissible partial
+evidence already establishes a lower bound above a cap, the check can be violated
+without every component being known. Profile labels alone do not create numerical
+constraints: changing ``conservative'' to ``aggressive'' without changing an
+explicit policy must not change the answer.
+
+\begin{table}[t]
+\caption{Illustrative contract example, not an experimental result. Holdings are
+40\%, 35\%, and 25\% of an equity sleeve; its share of total assets is unknown.}
+\label{tab:example}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{@{}X X@{}}
+\toprule
+Check and evidence & Required interpretation \\
+\midrule
+Position A: sleeve cap 30\%; observed weight 40\% & Violated; cite the weight and cap. \\
+Total equity: cap 20\% of total assets; total-equity share absent & Undetermined; record the missing denominator evidence. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Admissibility depends on the entity, unit, denominator, availability date, cutoff,
+and any required measurement window. Conflicting equally admissible records and
+missing required inputs follow written gap conventions. These are rules for the
+benchmark, not assertions about universally appropriate investment policies.
+
+\subsection{Synthetic Construction and Partition}
+Release 0.2 contains 339 cases derived from 85 portfolios
+(Table~\ref{tab:split}). The seeded generator uses three to eight synthetic equity
+holdings per portfolio. Every price-independent quantity, policy, obligation,
+instrument code, and source date is stipulated; no real investor sample or live
+market dataset is used. Diagnosis dates range from February 2 to August 31, 2026,
+and admissibility rules use declared ages and windows. These dates describe the
+generated scenarios, not external data-collection periods.
+
+\begin{table}[t]
+\caption{Benchmark release 0.2. Variants of each portfolio remain in one split.}
+\label{tab:split}
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Split & Portfolios & Cases & Planned checks \\
+\midrule
+Development & 26 & 103 & 699 \\
+Pilot & 21 & 84 & 604 \\
+Final & 38 & 152 & 1,144 \\
+\midrule
+Total & 85 & 339 & 2,447 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Composition families combine position caps with sector, equity-allocation,
+direct-contribution, volatility, or funding checks; a separate development family
+covers unknown scope. The split is a fixed partition by composition and portfolio,
+not a random sample from a population of investors. Final portfolios occupy six
+compositions: positions with contribution (4); sector and equity (6); sector and
+funding (6); equity and funding (6); contribution and volatility (8); and volatility
+and funding (8). Final cases can lack a required total-equity share, but the
+unknown-scope packet family is development-only.
+
+Each portfolio has a base case and up to three variants. The release contains 254
+pairs spanning eight interventions. Profile-label, optional-news, and untrusted-
+instruction changes require invariance. Policy-limit, share, conflicting-source,
+and inadmissible-required-evidence changes require specified transitions. For
+required-evidence removal, reference states are recomputed because partial bounds
+may leave a decision unchanged. Thus the task tests both response to explicit
+constraint changes and resistance to irrelevant context; it does not infer risk
+tolerance from a profile label.
+
+\subsection{References and Evidence Presentation}
+Construction labels are checked through a separate rule re-derivation, while the
+runtime deterministic control is another implementation. References are fixed
+independently of evaluated LLM answers; no model vote or LLM judge supplies them.
+All implementations nevertheless share an author-defined specification. This is
+not independent expert annotation, and common specification errors remain possible.
+
+The principal presentation replaces structured evidence fields with source-linked
+English notes. The assessment plan, including limits and policy links, remains
+structured alongside scope, profile context, and cutoff; policy evidence becomes
+text with the other evidence records.
+A secondary presentation exposes structured evidence directly. Notes are rendered
+from finite templates: a template-aware extractor recovers 100\% of the release's
+note records. This construction is an explicit limitation, not evidence of robust
+extraction from natural financial documents. Release manifests record the generator
+version, seed 20260914, split membership, and file checksums.

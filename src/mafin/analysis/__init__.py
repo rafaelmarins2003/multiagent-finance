@@ -1,3 +1,4 @@
+from mafin.analysis.blocks import collect, declared_variations
 from mafin.analysis.dataset import (
     DatasetError,
     EnvelopeMismatchError,
@@ -10,10 +11,30 @@ from mafin.analysis.dataset import (
 )
 from mafin.analysis.metrics import METRICS, UnknownMetricError, compute_metrics, cost_ordering
 from mafin.analysis.report import emit_all
+from mafin.analysis.scoring import (
+    GATES,
+    CaseScore,
+    CheckScore,
+    Reference,
+    ScoringError,
+    convention_family,
+    counterfactual_scores,
+    drop_checks,
+    load_reference,
+    paired_difference,
+    precision_projection,
+    rate_interval,
+    repetition_stability,
+    score_run,
+    summarize,
+)
 from mafin.analysis.tariffs import TariffError, UnpricedModelError, load_tariffs, scenario_names
 
 __all__ = [
+    "GATES",
     "METRICS",
+    "CaseScore",
+    "CheckScore",
     "DatasetError",
     "EnvelopeMismatchError",
     "ExperimentData",
@@ -23,11 +44,25 @@ __all__ = [
     "TariffError",
     "UnknownMetricError",
     "UnpricedModelError",
+    "Reference",
+    "ScoringError",
+    "collect",
     "compute_metrics",
+    "convention_family",
+    "counterfactual_scores",
+    "drop_checks",
     "cost_ordering",
+    "declared_variations",
     "emit_all",
     "load_experiment",
     "load_experiment_spec",
+    "load_reference",
     "load_tariffs",
+    "paired_difference",
+    "precision_projection",
+    "rate_interval",
+    "repetition_stability",
+    "score_run",
+    "summarize",
     "scenario_names",
 ]

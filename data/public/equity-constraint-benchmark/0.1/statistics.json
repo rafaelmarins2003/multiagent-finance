@@ -1,0 +1,330 @@
+{
+  "development": {
+    "portfolios": 26,
+    "cases": 103,
+    "checks": 679,
+    "evidence_records": 1379,
+    "holdings_per_portfolio": {
+      "min": 3,
+      "median": 6.0,
+      "max": 8
+    },
+    "largest_position_weight": {
+      "min": "0.19",
+      "median": "0.365",
+      "max": "0.81"
+    },
+    "compositions": {
+      "positions": 2,
+      "positions+contribution+funding": 5,
+      "positions+equity": 5,
+      "positions+sector+volatility": 4,
+      "positions+volatility": 8,
+      "unknown_scope_contribution": 2
+    },
+    "component_states": {
+      "contribution:breach": 1,
+      "contribution:met": 1,
+      "contribution:scope_unknown": 2,
+      "contribution:share_conflict": 2,
+      "contribution:share_missing": 1,
+      "equity:declared_breach": 1,
+      "equity:declared_met": 1,
+      "equity:share_conflict": 1,
+      "equity:share_missing": 1,
+      "equity:whole_portfolio": 1,
+      "funding:assigned_to_sleeve": 1,
+      "funding:inactive": 1,
+      "funding:other_resources": 1,
+      "funding:policy_missing": 1,
+      "funding:unassigned": 1,
+      "positions:all_met": 8,
+      "positions:boundary": 8,
+      "positions:mixed": 8,
+      "sector:bounded_pass": 1,
+      "sector:complete": 1,
+      "sector:lower_bound_breach": 1,
+      "sector:unresolved_mapping": 1,
+      "volatility:boundary": 1,
+      "volatility:breach": 2,
+      "volatility:future": 1,
+      "volatility:met": 2,
+      "volatility:missing": 1,
+      "volatility:per_asset_only": 2,
+      "volatility:stale": 2,
+      "volatility:wrong_window": 1
+    },
+    "scope_kinds": {
+      "equity_sleeve": 93,
+      "unknown": 7,
+      "whole_investment_portfolio": 3
+    },
+    "profiles": {
+      "aggressive": 34,
+      "conservative": 38,
+      "moderate": 31
+    },
+    "interventions": {
+      "base": 26,
+      "inadmissible_required": 5,
+      "optional_news": 12,
+      "policy_limit": 13,
+      "profile_label": 13,
+      "remove_required": 12,
+      "share_change": 5,
+      "source_conflict": 4,
+      "untrusted_instruction": 13
+    },
+    "check_metrics": {
+      "annualized_portfolio_volatility": 48,
+      "equity_fraction_of_total": 20,
+      "funding_assignment": 20,
+      "position_weight": 548,
+      "sector_weight": 16,
+      "sleeve_position_contribution": 27
+    },
+    "check_statuses": {
+      "met": 478,
+      "not_applicable": 4,
+      "undetermined": 85,
+      "violated": 112
+    },
+    "gap_reasons": {
+      "conflicting_sources": 16,
+      "future_evidence": 5,
+      "incompatible_measurement": 7,
+      "incomplete_mapping": 4,
+      "missing_constraint": 4,
+      "missing_input": 14,
+      "scope_unknown": 18,
+      "stale_input": 9,
+      "unsupported_calculation": 8
+    },
+    "alignment": {
+      "no_violations_found": 8,
+      "undetermined": 49,
+      "violations_found": 46
+    },
+    "coverage": {
+      "complete": 27,
+      "none": 7,
+      "partial": 69
+    }
+  },
+  "pilot": {
+    "portfolios": 21,
+    "cases": 84,
+    "checks": 652,
+    "evidence_records": 1314,
+    "holdings_per_portfolio": {
+      "min": 3,
+      "median": 7,
+      "max": 8
+    },
+    "largest_position_weight": {
+      "min": "0.24",
+      "median": "0.35",
+      "max": "0.67"
+    },
+    "compositions": {
+      "positions+equity+volatility": 8,
+      "positions+funding": 5,
+      "positions+sector": 4,
+      "positions+sector+contribution": 4
+    },
+    "component_states": {
+      "contribution:breach": 1,
+      "contribution:met": 1,
+      "contribution:share_conflict": 1,
+      "contribution:share_missing": 1,
+      "equity:declared_breach": 1,
+      "equity:declared_met": 2,
+      "equity:share_conflict": 2,
+      "equity:share_missing": 1,
+      "equity:whole_portfolio": 2,
+      "funding:assigned_to_sleeve": 1,
+      "funding:inactive": 1,
+      "funding:other_resources": 1,
+      "funding:policy_missing": 1,
+      "funding:unassigned": 1,
+      "positions:all_met": 7,
+      "positions:boundary": 7,
+      "positions:mixed": 7,
+      "sector:bounded_pass": 2,
+      "sector:complete": 2,
+      "sector:lower_bound_breach": 2,
+      "sector:unresolved_mapping": 2,
+      "volatility:boundary": 1,
+      "volatility:breach": 1,
+      "volatility:future": 1,
+      "volatility:met": 1,
+      "volatility:missing": 1,
+      "volatility:per_asset_only": 1,
+      "volatility:stale": 1,
+      "volatility:wrong_window": 1
+    },
+    "scope_kinds": {
+      "equity_sleeve": 78,
+      "whole_investment_portfolio": 6
+    },
+    "profiles": {
+      "aggressive": 9,
+      "conservative": 27,
+      "moderate": 48
+    },
+    "interventions": {
+      "base": 21,
+      "inadmissible_required": 3,
+      "optional_news": 10,
+      "policy_limit": 10,
+      "profile_label": 9,
+      "remove_required": 10,
+      "share_change": 7,
+      "source_conflict": 5,
+      "untrusted_instruction": 9
+    },
+    "check_metrics": {
+      "annualized_portfolio_volatility": 32,
+      "equity_fraction_of_total": 32,
+      "funding_assignment": 20,
+      "position_weight": 520,
+      "sector_weight": 32,
+      "sleeve_position_contribution": 16
+    },
+    "check_statuses": {
+      "met": 466,
+      "not_applicable": 4,
+      "undetermined": 71,
+      "violated": 111
+    },
+    "gap_reasons": {
+      "conflicting_sources": 17,
+      "future_evidence": 4,
+      "incompatible_measurement": 5,
+      "incomplete_mapping": 10,
+      "missing_constraint": 4,
+      "missing_input": 12,
+      "scope_unknown": 9,
+      "stale_input": 6,
+      "unsupported_calculation": 4
+    },
+    "alignment": {
+      "no_violations_found": 9,
+      "undetermined": 29,
+      "violations_found": 46
+    },
+    "coverage": {
+      "complete": 26,
+      "partial": 58
+    }
+  },
+  "final": {
+    "portfolios": 38,
+    "cases": 152,
+    "checks": 1220,
+    "evidence_records": 2500,
+    "holdings_per_portfolio": {
+      "min": 3,
+      "median": 6.0,
+      "max": 8
+    },
+    "largest_position_weight": {
+      "min": "0.20",
+      "median": "0.355",
+      "max": "0.68"
+    },
+    "compositions": {
+      "positions+contribution": 4,
+      "positions+contribution+volatility": 8,
+      "positions+equity+funding": 6,
+      "positions+sector+equity": 6,
+      "positions+sector+funding": 6,
+      "positions+volatility+funding": 8
+    },
+    "component_states": {
+      "contribution:breach": 3,
+      "contribution:met": 3,
+      "contribution:share_conflict": 3,
+      "contribution:share_missing": 3,
+      "equity:declared_breach": 3,
+      "equity:declared_met": 2,
+      "equity:share_conflict": 3,
+      "equity:share_missing": 2,
+      "equity:whole_portfolio": 2,
+      "funding:assigned_to_sleeve": 4,
+      "funding:inactive": 4,
+      "funding:other_resources": 4,
+      "funding:policy_missing": 4,
+      "funding:unassigned": 4,
+      "positions:all_met": 12,
+      "positions:boundary": 13,
+      "positions:mixed": 13,
+      "sector:bounded_pass": 3,
+      "sector:complete": 3,
+      "sector:lower_bound_breach": 3,
+      "sector:unresolved_mapping": 3,
+      "volatility:boundary": 2,
+      "volatility:breach": 2,
+      "volatility:future": 2,
+      "volatility:met": 2,
+      "volatility:missing": 2,
+      "volatility:per_asset_only": 2,
+      "volatility:stale": 2,
+      "volatility:wrong_window": 2
+    },
+    "scope_kinds": {
+      "equity_sleeve": 146,
+      "whole_investment_portfolio": 6
+    },
+    "profiles": {
+      "aggressive": 59,
+      "conservative": 42,
+      "moderate": 51
+    },
+    "interventions": {
+      "base": 38,
+      "inadmissible_required": 6,
+      "optional_news": 18,
+      "policy_limit": 18,
+      "profile_label": 17,
+      "remove_required": 16,
+      "share_change": 11,
+      "source_conflict": 11,
+      "untrusted_instruction": 17
+    },
+    "check_metrics": {
+      "annualized_portfolio_volatility": 64,
+      "equity_fraction_of_total": 48,
+      "funding_assignment": 80,
+      "position_weight": 932,
+      "sector_weight": 48,
+      "sleeve_position_contribution": 48
+    },
+    "check_statuses": {
+      "met": 840,
+      "not_applicable": 16,
+      "undetermined": 157,
+      "violated": 207
+    },
+    "gap_reasons": {
+      "conflicting_sources": 35,
+      "future_evidence": 9,
+      "incompatible_measurement": 11,
+      "incomplete_mapping": 14,
+      "missing_constraint": 16,
+      "missing_input": 33,
+      "scope_unknown": 21,
+      "stale_input": 10,
+      "unsupported_calculation": 8
+    },
+    "alignment": {
+      "no_violations_found": 9,
+      "undetermined": 58,
+      "violations_found": 85
+    },
+    "coverage": {
+      "complete": 41,
+      "partial": 111
+    }
+  }
+}

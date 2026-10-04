@@ -1,0 +1,87 @@
+\section{Experimental Protocol}
+\subsection{Frozen Matrix and Execution}
+The protocol was privately frozen on September 22, 2026, before final inference;
+it was not publicly preregistered. The final matrix has 11 conditions with three
+repetitions of all 152 cases, or 456 scheduled items per condition and 5,016 overall.
+Seven conditions use notes and the primary hosted model,
+\texttt{deepseek-v4.1-flash}: R0, B1, B2 at $k=2$ and $k=3$, X1, B3h, and B4h.
+R0's block carries this condition metadata but invokes no model. B1 and B3h also
+run with notes using \texttt{glm-5.3-flash}, and with structured evidence using the
+primary model. These conditions retain separate analysis identities.
+
+LLM calls enable reasoning and use temperature 0.2, a per-attempt output cap of
+16,384 tokens, a 600-s timeout, and a JSON schema embedded in the prompt with local
+parsing. At most two attempts, including the first, are allowed per call, with
+capped exponential backoff from 8 to 90 s without jitter. Execution permits one
+concurrent call per block and three concurrent blocks. Case order is randomized
+with fixed block seeds and recorded schedule hashes. Hosted inference seeds are
+not requested, and model tags are mutable because the provider exposes no weight
+digest. These facts limit exact replay even when inputs and source are fixed.
+
+The frozen recovery policy allows up to three linked block resumes for failed or
+unanswered items. Successful items cannot be selectively replaced. All attempts
+remain in the expenditure record, while the last linked outcome determines the
+item's score. Quota stops, overloads, interruptions, and amendments must be reported
+with final completion counts. Collection uses an isolated source checkout and
+records its hash, manifests, prompts, and traces. A repository test suite verifies
+software behavior; passing it is not evidence that hosted runs reproduce identically.
+
+\subsection{Primary Outcome}
+The unit is a planned $(\text{case},\text{condition},\text{repetition})$ item.
+Its binary reference-exact indicator is one only if the raw record passes six
+gates: structural validity; exactly one correct state for every planned check;
+coverage of a complete reference support set per check with no unknown evidence
+IDs; matching gap reasons; matching identities and bounds for every asserted
+observation; and a matching derived summary. An omitted observation does not fail
+the assertion gate by itself and is reported separately. Extra valid citations
+are descriptive rather than automatically erroneous. This endpoint does not
+establish correctness of unrestricted explanatory prose.
+
+Failed or unexecuted items score zero in the planned denominator and are reported
+separately as operational outcomes. Appropriate \emph{undetermined} answers can
+pass every gate. The accompanying state confusion matrix distinguishes false
+violations, missed violations, unsupported decisions, and unnecessary abstentions.
+A packet-bound verifier is evaluated as a detector on raw records; it does not
+repair the primary endpoint. Citation-gate and conflict-convention sensitivity
+analyses expose dependence on author-defined support rules.
+
+Let $y_{a c r}$ indicate an exact diagnosis for method $a$, case $c$, and repetition
+$r$. With $C=152$ and $R=3$, the primary contrast on primary-model notes is
+\begin{equation}
+\widehat{\Delta}=\frac{1}{C}\sum_{c=1}^{C}
+\left(\frac{1}{R}\sum_{r=1}^{R}y_{\mathrm{B3h},c,r}
+-\frac{1}{R}\sum_{r=1}^{R}y_{\mathrm{B1},c,r}\right).
+\end{equation}
+The analysis averages repetitions before pairing and resamples the 38 portfolios
+as clusters, retaining their cases together. It uses 10,000 bootstrap draws
+(seed 20260915) and a 95\% percentile interval. Repetitions and paired variants do
+not create additional independent portfolios. No practical-effect margin was
+adopted, so an interval containing zero does not demonstrate equivalence.
+
+\subsection{Secondary Analyses and Resources}
+A single prespecified family contains 12 contrasts: B3h minus B1 without the
+citation gate; each of the six LLM configurations minus R0 on primary-model notes;
+notes minus structured evidence for B1 and B3h; robustness minus primary model for
+B1 and B3h; and X1 minus B1. Portfolio-level paired sign swaps provide two-sided
+$p$-values, with 100,000 Monte Carlo draws at 38 portfolios (seed 20260922) and the
+$(b+1)/(100000+1)$ correction for $b$ equally or more extreme draws. Holm adjustment
+controls the prespecified family's error rate at 0.05~\cite{holm1979multiple}.
+The null requires joint within-portfolio exchangeability, not merely equal means.
+Bootstrap intervals remain unadjusted and descriptive for these contrasts.
+
+Counterfactual transitions and invariance are summarized within repetition for
+pairs with two valid records; unusable pairs are reported. These metrics describe
+a method's consistency with itself, not whether a changed answer is correct.
+Reference-based accuracy must be read alongside them. Component errors, verifier
+findings, and cases whose reference includes an undetermined check provide
+prespecified descriptive views.
+
+The common per-attempt cap does not equalize aggregate inference budgets. Quality
+is therefore shown beside measured generated tokens, including reported reasoning
+tokens, failed attempts, and linked resumes. Unknown usage remains unknown rather
+than zero. The fixed B1/B2 sample-count sweep provides resource points; no
+post-result interpolation selects an equal-token winner. Input tokens and call
+counts are recorded separately. Execution durations include internal retries and
+linked attempts; provider-reset waits are reported as calendar time. Mean, median,
+and P95 latency are distinguished. No unsupported per-token monetary price is
+imputed to a subscription service.
